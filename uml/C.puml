@@ -83,10 +83,38 @@ package dnd {
     }
 
 
-}
+    package monstres {
+        class Monstre {
+            - m_nom : String
+            - m_espece : String
+            - m_pointsDeVie : int
+            - m_force : int
+            - m_dextérité : int
+            - m_classeArmure : int
+            - m_initiative : int
+            - m_attaque : String
+            - m_porteeAttaque : int
+            + <<create>> Monstre(nom: String, espece: String, pointsDeVie: int, force: int, dexterite: int, classeArmure: int, initiative: int, attaque: String, porteeAttaque: int)
+            + attaquer(cible: Personnage) : String
+            + seDeplacer(distance: int) : String
+            + getPseudo() : String
+        }
 
+        class Dragon extends Monstre {
+            + <<create>> Dragon(nom: String)
+            + attaquer(cible: Personnage) : String
+            + getPseudo() : String
+        }
 
+        class Gobelin extends Monstre {
+            + <<create>> Gobelin(nom: String)
+            + attaquer(cible: Personnage) : String
+            + getPseudo() : String
+        }
 
 
 Personnage o-- "1" Race : "a pour race"
+Personnage o-- "1" Equipement : "possède un équipement"
+
+
 @enduml

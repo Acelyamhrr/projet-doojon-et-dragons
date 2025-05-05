@@ -54,6 +54,14 @@ package dnd {
             + voler(cible: Personnage) : String
             + getPseudo() : String
         }
+
+        enum Race {
+                HUMAIN
+                NAIN
+                ELFE
+                HALFELIN
+        }
+
     }
 
     package equipements {
@@ -80,5 +88,5 @@ package dnd {
 
 
 
-
+Personnage o-- "1" Race : "a pour race"
 @enduml

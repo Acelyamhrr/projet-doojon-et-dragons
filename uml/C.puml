@@ -1,0 +1,84 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize Bold
+skinparam style stricuml
+hide empty members
+
+package dnd {
+
+    class Narrateur {
+        - m_texte : String
+        + <<create>> Narrateur()
+        + ajouterLignes(ligne: String)
+        + raconterHistoire()
+    }
+
+    package personnages {
+        abstract class Personnage <<abstract>> {
+            - m_nom : String
+            - m_race : Race
+            - m_classe : Classe
+            - m_pointsDeVie : int
+            - m_force : int
+            - m_dextérité : int
+            - m_vitesse : int
+            - m_initiative : int
+            + <<create>> Personnage(nom: String, race: Race, classe: Classe)
+            + sePresenter() : String
+            + attaquer(cible: Personnage) : String
+            + seDeplacer(distance: int) : String
+            + {abstract} getPseudo() : String
+        }
+
+        class Guerrier extends Personnage {
+            + <<create>> Guerrier(nom: String, race: Race)
+            + attaquer(cible: Personnage) : String
+            + getPseudo() : String
+        }
+
+        class Magicien extends Personnage {
+            + <<create>> Magicien(nom: String, race: Race)
+            + lancerSort(cible: Personnage) : String
+            + getPseudo() : String
+        }
+
+        class Clerc extends Personnage {
+            + <<create>> Clerc(nom: String, race: Race)
+            + soigner(cible: Personnage) : String
+            + getPseudo() : String
+        }
+
+        class Roublard extends Personnage {
+            + <<create>> Roublard(nom: String, race: Race)
+            + voler(cible: Personnage) : String
+            + getPseudo() : String
+        }
+    }
+
+    package equipements {
+        abstract class Equipement <<abstract>> {
+            - nom : String
+            + <<create>> Equipement(nom: String)
+        }
+
+        class Arme extends Equipement {
+            - degats : String
+            - portée : int
+            + <<create>> Arme(nom: String, degats: String, portée: int)
+        }
+
+        class Armure extends Equipement {
+            - classeArmure : int
+            + <<create>> Armure(nom: String, classeArmure: int)
+        }
+    }
+
+
+}
+
+
+
+
+
+@enduml

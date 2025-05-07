@@ -112,9 +112,54 @@ package dnd {
             + getPseudo() : String
         }
 
+    }
+
+    package Donjon{
+
+
+          interface Affichable {
+            + getSymbole() : String
+          }
+
+          class AfficheurDonjon {
+            + afficherDonjon(donjon : Donjon, tour : int, joueurActuel : Joueur) : void
+            - afficherEntetes() : void
+            - afficherTour(tour : int, joueurActuel : Joueur) : void
+            - afficherCarte(carte : Carte) : void
+            - getSymbole(case : Case) : String
+          }
+
+          class Donjon {
+            - carte : Carte
+            - joueurs : List<Joueur>
+            - monstres : List<Monstre>
+            + getCarte() : Carte
+            + getJoueurs() : List<Joueur>
+            + getMonstres() : List<Monstre>
+          }
+
+          class Carte {
+            - cases : Case[][]
+            + getCase(x : int, y : int) : Case
+          }
+
+          class Case {
+            - x : int
+            - y : int
+            - contenu : Affichable
+            - estObstacle : boolean
+            + getContenu() : Affichable
+          }
+
+    }
+
 
 Personnage o-- "1" Race : "a pour race"
 Personnage o-- "1" Equipement : "possède un équipement"
+AfficheurDonjon --> Donjon
+Donjon --> Carte
+Carte --> Case
+Case --> Affichable
 
 
 @enduml

@@ -1,12 +1,12 @@
-import Donjon.Donjon;
-
+import affichage.AffichageMonstre;
+import donjon.Donjon;
+import affichage.AffichageCarte;
+import java.util.Scanner;
 public class Main {
     public static void main(String args[]){
-
-        System.out.println("Bienvenue dans DOOnjon et Dragons");
-        Donjon donjon = new Donjon("Caverne Obscure");
-        donjon.configurerMonstres();
-
+        AffichageMonstre affichageMonstre = new AffichageMonstre("Dragon");
+        AffichageCarte affichage = new AffichageCarte();
+        affichage.afficherMap();
     }
 
 

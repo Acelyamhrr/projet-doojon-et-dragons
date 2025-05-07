@@ -1,4 +1,4 @@
-package Donjon;
+package affichage;
 
 import monstres.Dragon;
 import monstres.Monstre;
@@ -7,12 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-
-public class Donjon {
+public class AffichageMonstre {
     private String nom;
     private List<Monstre> monstres;
 
-    public Donjon(String nom) {
+    public AffichageMonstre(String nom) {
         this.nom = nom;
         this.monstres = new ArrayList<>();
     }

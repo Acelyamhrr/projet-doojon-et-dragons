@@ -1,20 +1,43 @@
 package personnages;
 
+import equipements.*;
+
+import java.util.ArrayList;
 import java.util.Random;
 
-public class Personnage {
-    private String nom;
-    private Race race;
-    private int pointsDeVie;
-    private int force;
-    private int dexterite;
-    private int vitesse;
-    private int initiative;
+public abstract class Personnage {
+    private String m_nom;
+    private Race m_race;
+    private int m_pointsDeVie;
+    private int m_force;
+    private int m_dexterite;
+    private int m_vitesse;
+    private int m_initiative;
+    private ArrayList<Equipement> equipements;
+    private Arme armeEquipee;
+    private Armure armureEquipee;
+
 
     public Personnage(String nom, Race race) {
-        this.nom = nom;
-        this.race = race;
+        this.m_nom = nom;
+        this.m_race = race;
+        this.equipements = new ArrayList<>();
         this.initialiserCaracteristiques();
+        equiperDeBase();
+    }
+
+    public Personnage(String nom, Race race, int pointsDeVie) {
+        this.m_nom = nom;
+        this.m_race = race;
+        this.initialiserCaracteristiques();
+        this.equipements = new ArrayList<>();
+        this.m_pointsDeVie = pointsDeVie;
+        equiperDeBase();
+    }
+
+    public void ajouterEquipement(Equipement equipement) {
+        equipements.add(equipement);
+        System.out.println(equipement.getNom() + " a été ajouté.");
     }
 
     // méthode pour intit les caractéristiques du pero
@@ -23,33 +46,33 @@ public class Personnage {
         //génération aléatoire d'une val de base (4d4 + 3 points + points par rapport aux races)
         int points = rnd.nextInt(4) + rnd.nextInt(4) + rnd.nextInt(4) + rnd.nextInt(4) + 3;
 
-        switch (race) {
+        switch (m_race) {
             case HUMAIN -> {
-                force = points + 2;
-                dexterite = points + 2;
-                vitesse = points + 2;
-                initiative = points + 2;
+                m_force = points + 2;
+                m_dexterite = points + 2;
+                m_vitesse = points + 2;
+                m_initiative = points + 2;
             }
 
             case NAIN -> {
-                force = points + 6;
-                dexterite = points;
-                vitesse = points;
-                initiative = points;
+                m_force = points + 6;
+                m_dexterite = points;
+                m_vitesse = points;
+                m_initiative = points;
             }
 
             case ELFE -> {
-                force = points;
-                dexterite = points + 6;
-                vitesse = points;
-                initiative = points;
+                m_force = points;
+                m_dexterite = points + 6;
+                m_vitesse = points;
+                m_initiative = points;
             }
 
             case HALFELIN -> {
-                force = points;
-                dexterite = points + 4;
-                vitesse = points + 2;
-                initiative = points;
+                m_force = points;
+                m_dexterite = points + 4;
+                m_vitesse = points + 2;
+                m_initiative = points;
             }
         }
     }
@@ -57,6 +80,8 @@ public class Personnage {
     // pour afficher le perso
     @Override
     public String toString() {
-        return "Personnage: " + nom + "\nRace: " + race + "\nPoints de vie: " + pointsDeVie + "\nForce: " + force + "\nDexterite: " + dexterite + "\nVitesse: " + vitesse + "\nInitiative: " + initiative;
+        return "Personnage: " + m_nom + "\nRace: " + m_race + "\nPoints de vie: " + m_pointsDeVie + "\nForce: " + m_force + "\nDexterite: " + m_dexterite + "\nVitesse: " + m_vitesse + "\nInitiative: " + m_initiative + "\nEquipements: " + equipements + "\n";
     }
+
+    protected abstract void equiperDeBase();
 }

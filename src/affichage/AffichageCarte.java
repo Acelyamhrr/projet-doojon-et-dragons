@@ -2,11 +2,13 @@ package affichage;
 import java.util.Scanner;
 import donjon.Donjon;
 public class AffichageCarte {
-    public AffichageCarte (){};
+    private final Scanner scanner;
+
+    public AffichageCarte (Scanner scanner){
+        this.scanner = scanner;
+    };
 
     public void afficherMap(){
-        System.out.println("Bienvenue dans DOOnjon et Dragons");
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println("=== Création du Donjon ===");
         System.out.print("Hauteur du donjon : ");
@@ -18,16 +20,17 @@ public class AffichageCarte {
         Donjon donjon = new Donjon(hauteur, largeur);
 
         System.out.println("\nEntrez les positions des obstacles (ligne colonne), -1 pour arrêter :");
-        while (true) {
-            System.out.print("Obstacle ligne (0 à " + (hauteur - 1) + ") : ");
-            int ligne = scanner.nextInt()-1;
+        System.out.println("\nEntrez les positions des obstacles (ligne colonne), -1 pour arrêter :");
+    while (true) {
+        System.out.print("Obstacle ligne (1 à " + hauteur + ") ou -1 pour arrêter : ");
+        int ligne = scanner.nextInt();
+        if (ligne == -1) break;
 
-            if (ligne == -2) break;
+        System.out.print("Obstacle colonne (1 à " + largeur + ") : ");
+        int colonne = scanner.nextInt();
 
-            System.out.print("Obstacle colonne (0 à " + (largeur - 1) + ") : ");
-            int colonne = scanner.nextInt()-1;
-            donjon.ajouterObstacle(ligne, colonne);
-        }
+        donjon.ajouterObstacle(ligne - 1, colonne - 1);
+    }
 
         System.out.println("\n=== Donjon généré ===");
         donjon.afficher();

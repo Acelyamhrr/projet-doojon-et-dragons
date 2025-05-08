@@ -10,9 +10,11 @@ import java.util.Scanner;
 public class AffichageMonstre {
     private String nom;
     private List<Monstre> monstres;
+    private Scanner scanner;
 
-    public AffichageMonstre(String nom) {
+    public AffichageMonstre(String nom, Scanner scanner) {
         this.nom = nom;
+        this.scanner = scanner;
         this.monstres = new ArrayList<>();
     }
 
@@ -23,7 +25,6 @@ public class AffichageMonstre {
 
     // Configuration des monstres pour le maitre du jeux
     public void configurerMonstres() {
-        Scanner scanner = new Scanner(System.in);
 
         System.out.println("Configuration des monstres pour le donjon : " + nom);
         while (true) {

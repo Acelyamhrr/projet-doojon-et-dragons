@@ -80,7 +80,12 @@ public abstract class Personnage {
     // pour afficher le perso
     @Override
     public String toString() {
-        return "Personnage: " + m_nom + "\nRace: " + m_race + "\nPoints de vie: " + m_pointsDeVie + "\nForce: " + m_force + "\nDexterite: " + m_dexterite + "\nVitesse: " + m_vitesse + "\nInitiative: " + m_initiative + "\nEquipements: " + equipements + "\n";
+        StringBuilder equip = new StringBuilder();
+        for (Equipement equipement : equipements) {
+        equip.append(equipement.toString()).append("\n");
+        }
+
+        return "Personnage: " + m_nom + "\nRace: " + m_race + "\nPoints de vie: " + m_pointsDeVie + "\nForce: " + m_force + "\nDexterite: " + m_dexterite + "\nVitesse: " + m_vitesse + "\nInitiative: " + m_initiative + "\nEquipements: " + equip + "\n";
     }
 
     protected abstract void equiperDeBase();

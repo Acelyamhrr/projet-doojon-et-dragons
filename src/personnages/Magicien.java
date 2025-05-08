@@ -10,7 +10,7 @@ public class Magicien extends Personnage {
 
      @Override
     protected void equiperDeBase() {
-        ajouterEquipement(new Arme("Bâton", 3, 0)); // Un bâton avec un bonus d'attaque
-        ajouterEquipement(new Arme("Fronde", 2, 0)); // Une fronde avec un bonus d'attaque
+        ajouterEquipement(new Arme("Bâton")); // Un bâton avec un bonus d'attaque
+        ajouterEquipement(new Arme("Fronde")); // Une fronde avec un bonus d'attaque
     }
 }

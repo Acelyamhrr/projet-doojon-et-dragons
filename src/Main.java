@@ -1,3 +1,5 @@
+import affichage.AffichageCarte;
+import affichage.AffichageMonstre;
 import personnages.*;
 
 import java.util.Scanner;
@@ -49,5 +51,12 @@ public class Main {
         System.out.println("\n" + personnage);
         scanner.close();
 
+        AffichageMonstre affichageMonstre = new AffichageMonstre("Dragon");
+        AffichageCarte affichage = new AffichageCarte();
+        affichage.afficherMap();
     }
+
+
+    // Le Maître du Jeu configure les monstres
+
 }

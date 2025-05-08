@@ -25,8 +25,8 @@ public class AffichageMonstre {
 
     // Configuration des monstres pour le maitre du jeux
     public void configurerMonstres() {
+        System.out.println("********************************************************************************\nConfiguration des monstres pour le donjon : " + nom + "\n********************************************************************************");
 
-        System.out.println("Configuration des monstres pour le donjon : " + nom);
         while (true) {
             System.out.print("Entrez l'espèce du monstre (Dragon / Gobelin / Quit pour arrêter) : ");
             String espece = scanner.nextLine();

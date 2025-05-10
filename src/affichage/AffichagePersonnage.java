@@ -20,13 +20,13 @@ public class AffichagePersonnage {
 
         Boolean continuer = true;
         while (continuer) {
-            System.out.println("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : ");
+            System.out.print("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : ");
             String nom = scanner.nextLine();
 
             // choix de la race
             Race race = null;
             while (race == null) {
-                System.out.println("\nChoisissez votre race parmi : \n1-Humain \n2-Nain \n3-Elfe \n4-Halfelin\n>");
+                System.out.print("\nChoisissez votre race parmi : \n1-Humain \n2-Nain \n3-Elfe \n4-Halfelin\n>");
                 int choix = scanner.nextInt();
                 scanner.nextLine();
                 switch (choix) {
@@ -41,7 +41,7 @@ public class AffichagePersonnage {
             // choix de la classe
             Personnage personnage = null;
             while (personnage == null) {
-                System.out.println("\nChoisissez votre classe :\n1-Guerrier \n2-Clerc \n3-Magicien \n4-Roublard\n>");
+                System.out.print("\nChoisissez votre classe :\n1-Guerrier \n2-Clerc \n3-Magicien \n4-Roublard\n>");
                 int choix = scanner.nextInt();
                 scanner.nextLine();
                 switch (choix) {

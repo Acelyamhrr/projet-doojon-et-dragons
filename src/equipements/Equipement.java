@@ -1,14 +1,14 @@
 package equipements;
 
 public abstract class Equipement {
-    private final String nom;
+    private final String m_nom;
 
     public Equipement(String nom) {
-        this.nom = nom;
+        this.m_nom = nom;
     }
 
     public String getNom() {
-        return nom;
+        return m_nom;
     }
 
 

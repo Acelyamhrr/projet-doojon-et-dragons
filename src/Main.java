@@ -1,6 +1,4 @@
-import affichage.AffichageCarte;
-import affichage.AffichageMonstre;
-import affichage.AffichagePersonnage;
+import affichage.*;
 import personnages.*;
 
 import java.util.ArrayList;
@@ -10,11 +8,10 @@ public class Main {
     public static void main(String args[]){
         Scanner scanner = new Scanner(System.in);       // scanner global pour tout
         System.out.println("********************************************************************************\nCréation de la partie\n********************************************************************************");
-        System.out.println("Bienvenue dans DOOnjon et Dragons !");
+        System.out.println("BIENVENUE DANS DOONJON ET DRAGONS !");
 
         // CRÉATION DES PERSONNAGES
         AffichagePersonnage affichagePersonnage = new AffichagePersonnage(scanner);
-        affichagePersonnage.afficher();
         ArrayList<Personnage> personnages = affichagePersonnage.afficher();
         System.out.println("Tous les personnages créés :");
         for (Personnage p : personnages) {

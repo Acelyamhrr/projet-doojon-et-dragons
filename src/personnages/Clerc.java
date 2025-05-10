@@ -10,10 +10,10 @@ public class Clerc extends Personnage {
     }
 
     @Override
-    protected void equiperDeBase() {
-        ajouterEquipement(new Arme("Masse d'armes")); // Une masse d'armes avec un bonus d'attaque
-        ajouterEquipement(new Armure("Armure d'écailles")); // Armure d'écailles avec un bonus de défense
-        ajouterEquipement(new Arme("Arbalète légère")); // Une arbalète légère avec un bonus d'attaque
-        }
+    public void equiperDeBase() {
+        ajouterEquipement(new Arme("Masse d'armes"));
+        ajouterEquipement(new Armure("Armure d'écailles"));
+        ajouterEquipement(new Arme("Arbalète légère"));
+    }
 
 }

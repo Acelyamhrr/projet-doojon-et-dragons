@@ -16,34 +16,25 @@ public abstract class Personnage {
     private int m_dexterite;
     private int m_vitesse;
     private int m_initiative;
-    private ArrayList<Equipement> equipements;
-    private Arme armeEquipee;
-    private Armure armureEquipee;
-
-
-    public Personnage(String nom, Race race) {
-        this.m_nom = nom;
-        this.m_race = race;
-        this.equipements = new ArrayList<>();
-        this.initialiserCaracteristiques();
-        equiperDeBase();
-    }
+    private ArrayList<Equipement> m_equipements;
+    private Arme m_armeEquipee;
+    private Armure m_armureEquipee;
 
     public Personnage(String nom, Race race, int pointsDeVie) {
         this.m_nom = nom;
         this.m_race = race;
         this.initialiserCaracteristiques();
-        this.equipements = new ArrayList<>();
+        this.m_equipements = new ArrayList<>();
         this.m_pointsDeVie = pointsDeVie;
         equiperDeBase();
     }
 
     public void ajouterEquipement(Equipement equipement) {
-        equipements.add(equipement);
+        m_equipements.add(equipement);
     }
 
     // méthode pour intit les caractéristiques du pero
-    private void initialiserCaracteristiques() {
+    public void initialiserCaracteristiques() {
         txtCaracteristiques.append("Calcul des caractéristiques :\n");
 
         Random rnd = new Random();
@@ -106,44 +97,45 @@ public abstract class Personnage {
     public String toString() {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("Personnage: ").append(m_nom).append("\n");
-        sb.append("Race: ").append(m_race).append("\n");
+        sb.append("=== FICHE DU PERSONNAGE ===\n");
+        sb.append("Nom     : ").append(m_nom).append("\n");
+        sb.append("Race    : ").append(m_race).append("\n\n");
 
-        sb.append("\n").append(txtCaracteristiques);
+        sb.append(">>> Caractéristiques\n");
+        sb.append(txtCaracteristiques).append("\n");
 
-        sb.append("Équipement initial :\n");
+        sb.append(">>> Équipement\n");
 
-        if (armureEquipee != null) {
-            sb.append("  - Armure : ").append(armureEquipee).append("\n");
-        } else {
-            sb.append("  - Armure : aucune\n");
-        }
+        sb.append("• Armure : ");
+        sb.append(m_armureEquipee != null ? m_armureEquipee : "aucune").append("\n");
 
-        if (armeEquipee != null) {
-            sb.append("  - Arme : ").append(armeEquipee).append("\n");
-        } else {
-            sb.append("  - Arme : aucune\n");
-        }
+        sb.append("• Arme   : ");
+        sb.append(m_armeEquipee != null ? m_armeEquipee : "aucune").append("\n");
 
-        sb.append("  - Inventaire : ");
-        if (equipements.isEmpty()) {
-            sb.append("aucun\n");
-        } else {
-            for (Equipement equipement : equipements) {
-                if (equipement != armeEquipee && equipement != armureEquipee) {
-                    sb.append(equipement).append(" | ");
+        sb.append("• Inventaire : ");
+        boolean aAutresEquipements = false;
+        for (Equipement e : m_equipements) {
+            if (e != m_armeEquipee && e != m_armureEquipee) {
+                if (!aAutresEquipements) {
+                    sb.append("\n");
+                    aAutresEquipements = true;
                 }
+                sb.append("   - [")
+                  .append(e.getClass().getSimpleName())
+                  .append("] ")
+                  .append(e)
+                  .append("\n");
             }
-            sb.append("\n");
-    }
+        }
+        if (!aAutresEquipements) {
+            sb.append("aucun\n");
+        }
 
+        sb.append("============================\n");
         return sb.toString();
-
     }
 
-
-
-    protected abstract void equiperDeBase();
+    public abstract void equiperDeBase();
 
     public String getNom() {
         return m_nom;

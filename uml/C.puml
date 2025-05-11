@@ -1,165 +1,210 @@
 @startuml
-
+'https://plantuml.com/class-diagram
 skinparam classAttributeIconSize 0
-skinparam classFontSize Bold
-skinparam style stricuml
+skinparam classFontStyle Bold
+skinparam style strictuml
 hide empty members
 
-package dnd {
+package personnages {
 
-    class Narrateur {
-        - m_texte : String
-        + <<create>> Narrateur()
-        + ajouterLignes(ligne: String)
-        + raconterHistoire()
+    abstract class Personnage <<abstract>> {
+        - m_nom : String
+        - m_pointsDeVie : Integer
+        - m_force : Integer
+        - m_dexterite : Integer
+        - m_vitesse : Integer
+        - m_initiative : Integer
+
+        + <<create>> Personnage(nom: String, race: Race, pointsDeVie: Integer)
+        + ajouterEquipement(equipement: Equipement)
+        + initialiserCaracteristiques()
+        + toString() : String
+        + {abstract} equiperDeBase()
+        + getNom() : String
     }
 
-    package personnages {
-        abstract class Personnage <<abstract>> {
-            - m_nom : String
-            - m_race : Race
-            - m_classe : Classe
-            - m_pointsDeVie : int
-            - m_force : int
-            - m_dextérité : int
-            - m_vitesse : int
-            - m_initiative : int
-            + <<create>> Personnage(nom: String, race: Race, classe: Classe)
-            + sePresenter() : String
-            + attaquer(cible: Personnage) : String
-            + seDeplacer(distance: int) : String
-            + {abstract} getPseudo() : String
-        }
-
-        class Guerrier extends Personnage {
-            + <<create>> Guerrier(nom: String, race: Race)
-            + attaquer(cible: Personnage) : String
-            + getPseudo() : String
-        }
-
-        class Magicien extends Personnage {
-            + <<create>> Magicien(nom: String, race: Race)
-            + lancerSort(cible: Personnage) : String
-            + getPseudo() : String
-        }
-
-        class Clerc extends Personnage {
-            + <<create>> Clerc(nom: String, race: Race)
-            + soigner(cible: Personnage) : String
-            + getPseudo() : String
-        }
-
-        class Roublard extends Personnage {
-            + <<create>> Roublard(nom: String, race: Race)
-            + voler(cible: Personnage) : String
-            + getPseudo() : String
-        }
-
-        enum Race {
-                HUMAIN
-                NAIN
-                ELFE
-                HALFELIN
-        }
-
+    class Clerc extends Personnage {
+        + <<create>> Clerc(nom: String, race: Race)
+        + equiperDeBase()
     }
 
-    package equipements {
-        abstract class Equipement <<abstract>> {
-            - nom : String
-            + <<create>> Equipement(nom: String)
-        }
+    class Guerrier extends Personnage {
+        + <<create>> Guerrier(nom: String, race: Race)
+        + equiperDeBase()
+    }
 
-        class Arme extends Equipement {
-            - degats : String
-            - portée : int
-            + <<create>> Arme(nom: String, degats: String, portée: int)
-        }
+    class Magicien extends Personnage {
+        + <<create>> Magicien(nom: String, race: Race)
+        + equiperDeBase()
+    }
 
-        class Armure extends Equipement {
-            - classeArmure : int
-            + <<create>> Armure(nom: String, classeArmure: int)
-        }
+    class Roublard extends Personnage {
+        + <<create>> Roublard(nom: String, race: Race)
+        + equiperDeBase()
+    }
+
+    enum Race <<enumerate>> {
+        HUMAIN
+        NAIN
+        ELFE
+        HALFELIN
+    }
+}
+
+package equipements {
+    abstract class Equipement <<abstract>> {
+        - m_nom : String
+        + <<create>> Equipement(nom: String)
+        + getNom() : String
+    }
+
+    class Armure extends Equipement {
+        - m_classeArmure : Integer
+        - m_estLourde : Boolean
+        + <<create>> Armure(nom: String)
+        + getClasseArmure() : Integer
+        + estLourde() : Boolean
+        + getMalusVitesse() : Integer
+        + toString() : String
+    }
+
+    class Arme extends Equipement {
+        - m_degats : Integer
+        - m_portee : Integer
+        - m_estArmeDeGuerre : Boolean
+        - m_estDistance : Boolean
+        + <<create>> Arme(nom: String)
+        + getDegats() : Integer
+        + getPortee() : Integer
+        + estArmeDeGuerre() : Boolean
+        + estDistance() : Boolean
+        + getBonusForce() : Integer
+        + getMalusVitesse() : Integer
+        + toString() : String
+    }
+}
+
+package monstres {
+    class Monstre {
+        - m_nom : String
+        - m_espece : String
+        - m_pointsDeVie : Integer
+        - m_force : Integer
+        - m_dexterite : Integer
+        - m_classeArmure : Integer
+        - m_initiative : Integer
+        - m_attaque : String
+        - m_porteeAttaque : Integer
+        + <<create>> Monstre(nom: String, espece: String, pointsDeVie: Integer, force: Integer, dexterite: Integer, classeArmure: Integer, porteeAttaque: Integer, initiative: Integer, attaque: String)
+        + attaquer(cible: String) : String
+        + seDeplacer(distance: Integer) : String
+        + getPseudo() : String
+    }
+
+    class Dragon extends Monstre {
+        + <<create>> Dragon(nom: String, espece: String, pointsDeVie: Integer, force: Integer, dexterite: Integer, classeArmure: Integer, porteeAttaque: Integer, initiative: Integer, attaque: String)
+        + attaquer(cible: String) : String
+    }
+
+    class Gobelin extends Monstre {
+        + <<create>> Gobelin()
+    }
+}
+
+package affichage {
+    class AffichagePersonnage {
+        + {static} numeroJoueur: Integer
+        + <<create>> AffichagePersonnage()
+        + afficher() : Personnage[*]
+    }
+
+    class AffichageMonstre {
+        - nom : String
+        + <<create>> AffichageMonstre(nom: String)
+        + ajouterMonstre(monstre: Monstre)
+        + configurerMonstres()
+        + afficherMonstres()
+    }
+
+    class AffichageCarte {
+        + <<create>> AffichageCarte()
+        + afficherMap() : void
+    }
+}
+
+package donjon {
+
+    class Position {
+        - int ligne
+        - int colonne
+        + Position(int ligne, int colonne)
+        + int getLigne()
+        + int getColonne()
+        + boolean equals(Object obj)
+    }
+
+    class Donjon {
+        - Carte carte
+        - List<Affichable> entites
+        + Donjon(int hauteur, int largeur)
+        + void ajouterObstacle(int ligne, int colonne)
+        + void ajouterAffichable(Affichable a)
+        + void afficher()
+    }
+
+    class Case {
+        - boolean obstacle
+        - Affichable contenu
+        + boolean estObstacle()
+        + void placerObstacle()
+        + void retirerObstacle()
+        + Affichable getContenu()
+        + void setContenu(Affichable contenu)
+        + void vider()
+        + String getAffichage()
+    }
+
+    class Carte {
+        - int hauteur
+        - int largeur
+        - Case[][] grille
+        + Carte(int hauteur, int largeur)
+        + void placerObstacle(int ligne, int colonne)
+        + void ajouterAffichable(Affichable a)
+        + void afficher()
+    }
+
+    interface Affichable {
+        + String getAffichage()
+        + Position getPosition()
     }
 
 
-    package monstres {
-        class Monstre {
-            - m_nom : String
-            - m_espece : String
-            - m_pointsDeVie : int
-            - m_force : int
-            - m_dextérité : int
-            - m_classeArmure : int
-            - m_initiative : int
-            - m_attaque : String
-            - m_porteeAttaque : int
-            + <<create>> Monstre(nom: String, espece: String, pointsDeVie: int, force: int, dexterite: int, classeArmure: int, initiative: int, attaque: String, porteeAttaque: int)
-            + attaquer(cible: Personnage) : String
-            + seDeplacer(distance: int) : String
-            + getPseudo() : String
-        }
+    Donjon --> Carte
+    Donjon --> Affichable
+    Carte --> Case
+    Carte --> Affichable
+    Case --> Affichable
+    Carte --> Position
+    Affichable --> Position
+}
 
-        class Dragon extends Monstre {
-            + <<create>> Dragon(nom: String)
-            + attaquer(cible: Personnage) : String
-            + getPseudo() : String
-        }
+class Main {
+    + {static} main(args: String[*]) : void
+}
 
-        class Gobelin extends Monstre {
-            + <<create>> Gobelin(nom: String)
-            + attaquer(cible: Personnage) : String
-            + getPseudo() : String
-        }
+Personnage .> Race : <<use>>
+Personnage "1..*" o--> "1..*\n - m_equipements" Equipement : a pour équipements >
+Personnage "1" o--> "1\n - m_armeEquipee" Arme : a pour arme équipée
+Personnage "1" o--> "1\n - m_armureEquipee" Armure : a pour armure équipée
+AffichageMonstre "1..*" o--> "1..*\n - monstres" Monstre : créer des monstres >
+AffichagePersonnage "1..*" o--> "1..*\n - personnage" Personnage : créer des personnages >
 
-    }
+personnages.Personnage ..|> donjon.Affichable : <<implements>>
+monstres.Monstre ..|> donjon.Affichable : <<implements>>
+affichage.AffichageCarte ..> donjon.Donjon : <<use>>
 
-    package Donjon{
-
-
-          interface Affichable {
-            + getSymbole() : String
-          }
-
-          class AfficheurDonjon {
-            + afficherDonjon(donjon : Donjon, tour : int, joueurActuel : Joueur) : void
-            - afficherEntetes() : void
-            - afficherTour(tour : int, joueurActuel : Joueur) : void
-            - afficherCarte(carte : Carte) : void
-            - getSymbole(case : Case) : String
-          }
-
-          class Donjon {
-            - carte : Carte
-            - joueurs : List<Joueur>
-            - monstres : List<Monstre>
-            + getCarte() : Carte
-            + getJoueurs() : List<Joueur>
-            + getMonstres() : List<Monstre>
-          }
-
-          class Carte {
-            - cases : Case[][]
-            + getCase(x : int, y : int) : Case
-          }
-
-          class Case {
-            - x : int
-            - y : int
-            - contenu : Affichable
-            - estObstacle : boolean
-            + getContenu() : Affichable
-          }
-
-    }
-
-
-Personnage o-- "1" Race : "a pour race"
-Personnage o-- "1" Equipement : "possède un équipement"
-AfficheurDonjon --> Donjon
-Donjon --> Carte
-Carte --> Case
-Case --> Affichable
-
-
+Main .> AffichagePersonnage : <<use>>
+Main .> AffichageMonstre : <<use>>
+Main .> AffichageCarte : <<use>>
 @enduml

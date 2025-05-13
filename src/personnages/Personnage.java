@@ -120,11 +120,7 @@ public abstract class Personnage {
                     sb.append("\n");
                     aAutresEquipements = true;
                 }
-                sb.append("   - [")
-                  .append(e.getClass().getSimpleName())
-                  .append("] ")
-                  .append(e)
-                  .append("\n");
+                sb.append("   - [").append(e.getTypeEquipement()).append("] ").append(e).append("\n");
             }
         }
         if (!aAutresEquipements) {
@@ -139,5 +135,85 @@ public abstract class Personnage {
 
     public String getNom() {
         return m_nom;
+    }
+
+    public int getDexterite() {
+        return m_dexterite;
+    }
+
+    public void setInitiative(int initiative) {
+        this.m_initiative = initiative;
+    }
+
+    public void attaquer(Personnage cible) {
+
+        if (m_armeEquipee == null) {
+            System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
+            return;
+        }
+
+        Random rnd = new Random();
+        int jetAttaque = rnd.nextInt(20) + 1; // 1d20
+        int bonus = m_armeEquipee.estDistance() ? m_dexterite : m_force;
+        int totalAttaque = jetAttaque + bonus;
+
+        System.out.println(m_nom + " attaque " + cible.getNom() + " avec " + m_armeEquipee);
+        System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
+
+        if (totalAttaque >= cible.getClasseArmure()) {
+            int degats = m_armeEquipee.calculerDegats();
+            cible.subirDegats(degats);
+            System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
+        } else {
+            System.out.println(m_nom + " rate son attaque.");
+        }
+    }
+
+    public void subirDegats(int degats) {
+        m_pointsDeVie -= degats;
+        System.out.println(m_nom + " subit " + degats + " dégâts.");
+
+        if (m_pointsDeVie <= 0) {
+            System.out.println(m_nom + " est **vaincu** !");
+        }
+    }
+
+    public void seDeplacer(int distance) {
+        int maxDeplacement = m_vitesse / 3;
+
+        if (distance > maxDeplacement) {
+            System.out.println(m_nom + " ne peut pas se déplacer aussi loin !");
+        } else {
+            System.out.println(m_nom + " se déplace de " + distance + " cases.");
+        }
+    }
+
+    public void ramasserEquipement(Equipement e) {
+        m_equipements.add(e);
+        System.out.println(m_nom + " a ramassé : " + e.getNom());
+    }
+
+    public int getClasseArmure() {
+        return m_armureEquipee != null ? m_armureEquipee.getClasseArmure() : 0;
+    }
+
+    public void equiper(Equipement e) {
+        if ("Arme".equals(e.getTypeEquipement()) && m_armeEquipee == null) {
+            m_armeEquipee = (Arme) e;
+            System.out.println(m_nom + " équipe une nouvelle arme : " + e.getNom());
+        } else if ("Armure".equals(e.getTypeEquipement()) && m_armureEquipee == null) {
+            m_armureEquipee = (Armure) e;
+            System.out.println(m_nom + " équipe une nouvelle armure : " + e.getNom());
+        } else {
+            System.out.println("Impossible d'équiper cet objet.");
+        }
+    }
+
+    public int getPointsDeVie() {
+        return m_pointsDeVie;
+    }
+
+    public int getInitiative() {
+       return m_initiative;
     }
 }

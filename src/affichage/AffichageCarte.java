@@ -8,7 +8,7 @@ public class AffichageCarte {
         this.scanner = scanner;
     };
 
-    public void afficherMap(){
+    public Donjon afficherMap(){
 
         System.out.println("=== Création du Donjon ===");
         System.out.print("Hauteur du donjon : ");
@@ -20,20 +20,22 @@ public class AffichageCarte {
         Donjon donjon = new Donjon(hauteur, largeur);
 
         System.out.println("\nEntrez les positions des obstacles (ligne colonne), -1 pour arrêter :");
-        System.out.println("\nEntrez les positions des obstacles (ligne colonne), -1 pour arrêter :");
-    while (true) {
-        System.out.print("Obstacle ligne (1 à " + hauteur + ") ou -1 pour arrêter : ");
-        int ligne = scanner.nextInt();
-        if (ligne == -1) break;
 
-        System.out.print("Obstacle colonne (1 à " + largeur + ") : ");
-        int colonne = scanner.nextInt();
+        while (true) {
+            System.out.print("Obstacle ligne (1 à " + hauteur + ") ou -1 pour arrêter : ");
+            int ligne = scanner.nextInt();
+            if (ligne == -1) break;
 
-        donjon.ajouterObstacle(ligne - 1, colonne - 1);
-    }
+            System.out.print("Obstacle colonne (1 à " + largeur + ") : ");
+            int colonne = scanner.nextInt();
+
+            donjon.ajouterObstacle(ligne - 1, colonne - 1);
+        }
 
         System.out.println("\n=== Donjon généré ===");
         donjon.afficher();
+
+        return donjon;
 
     }
 }

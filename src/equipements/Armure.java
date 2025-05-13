@@ -2,7 +2,7 @@ package equipements;
 
 public class Armure extends Equipement {
     private final int m_classeArmure;
-    private final Boolean m_estLourde;
+    private final boolean m_estLourde;
 
     public Armure(String nom) {
         super(nom);
@@ -32,7 +32,7 @@ public class Armure extends Equipement {
         return m_classeArmure;
     }
 
-    public Boolean estLourde() {
+    public boolean estLourde() {
         return m_estLourde;
     }
 
@@ -41,8 +41,13 @@ public class Armure extends Equipement {
     }
 
     @Override
+    public String getTypeEquipement() {
+        return "Armure";
+    }
+
+    @Override
     public String toString() {
-        return super.getNom() + " (Classe armure : " + m_classeArmure + ", " + (m_estLourde ? "lourde" : "légère") + ")";
+        return super.toString() + " (Classe armure : " + m_classeArmure + ", " + (m_estLourde ? "lourde" : "légère") + ")";
     }
 }
 

@@ -1,5 +1,7 @@
 package monstres;
 
+import donjon.Position;
+
 public class Monstre {
     private String m_nom;
     private String m_espece;
@@ -10,6 +12,7 @@ public class Monstre {
     private Integer m_initiative;
     private String m_attaque;
     private Integer m_porteeAttaque;
+
 
     public Monstre(String nom, String espece, Integer pointsDeVie,Integer force, Integer dexterite, Integer classeArmure, Integer porteeAttaque, Integer initiative, String attaque) {
         m_nom = nom;

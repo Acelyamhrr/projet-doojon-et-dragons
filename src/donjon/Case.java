@@ -2,7 +2,7 @@ package donjon;
 
 
 public class Case {
-     private boolean obstacle = false;
+    private boolean obstacle = false;
     private Affichable contenu;
 
     public boolean estObstacle() {
@@ -11,6 +11,10 @@ public class Case {
 
     public void placerObstacle() {
         this.obstacle = true;
+    }
+
+    public void placerPersonnage() {
+
     }
 
     public void retirerObstacle() {

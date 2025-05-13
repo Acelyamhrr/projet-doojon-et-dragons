@@ -133,6 +133,54 @@ package affichage {
     }
 }
 
+package donjon {
+
+    class Position {
+        - int ligne
+        - int colonne
+        + Position(int ligne, int colonne)
+        + int getLigne()
+        + int getColonne()
+        + boolean equals(Object obj)
+    }
+
+    class Donjon {
+        - Carte carte
+        - List<Affichable> entites
+        + Donjon(int hauteur, int largeur)
+        + void ajouterObstacle(int ligne, int colonne)
+        + void ajouterAffichable(Affichable a)
+        + void afficher()
+    }
+
+    class Case {
+        - boolean obstacle
+        - Affichable contenu
+        + boolean estObstacle()
+        + void placerObstacle()
+        + void retirerObstacle()
+        + Affichable getContenu()
+        + void setContenu(Affichable contenu)
+        + void vider()
+        + String getAffichage()
+    }
+
+    class Carte {
+        - int hauteur
+        - int largeur
+        - Case[][] grille
+        + Carte(int hauteur, int largeur)
+        + void placerObstacle(int ligne, int colonne)
+        + void ajouterAffichable(Affichable a)
+        + void afficher()
+    }
+
+    interface Affichable {
+        + String getAffichage()
+        + Position getPosition()
+    }
+
+
 class Main {
     + {static} main(args: String[*]) : void
 }

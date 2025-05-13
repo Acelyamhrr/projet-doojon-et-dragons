@@ -1,5 +1,7 @@
 package donjon;
 
+import personnages.Personnage;
+
 public class Carte {
     private int hauteur;
     private int largeur;
@@ -23,6 +25,10 @@ public class Carte {
     public void ajouterAffichable(Affichable a) {
         Position pos = a.getPosition();
         grille[pos.getLigne()][pos.getColonne()].setContenu(a);
+    }
+
+    public void placerPersonnage(Personnage perso, int x, int y) {
+
     }
 
     public void afficher() {

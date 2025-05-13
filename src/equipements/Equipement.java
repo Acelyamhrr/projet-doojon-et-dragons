@@ -11,5 +11,12 @@ public abstract class Equipement {
         return m_nom;
     }
 
+    public abstract String getTypeEquipement();
+
+    @Override
+    public String toString() {
+        return m_nom;
+    }
+
 
 }

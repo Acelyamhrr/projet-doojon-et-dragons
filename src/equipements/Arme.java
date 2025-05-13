@@ -1,10 +1,12 @@
 package equipements;
 
+import java.util.Random;
+
 public class Arme extends Equipement {
     private final String m_degats;
     private final int m_portee;
-    private final Boolean m_estArmeDeGuerrem_;
-    private final Boolean m_estDistance;
+    private final boolean m_estArmeDeGuerrem_;
+    private final boolean m_estDistance;
 
     public Arme(String nom) {
         super(nom);
@@ -69,8 +71,23 @@ public class Arme extends Equipement {
         return m_estArmeDeGuerrem_ ? 2 : 0;
     }
 
+    public int calculerDegats() {
+        Random rnd = new Random();
+        return switch (m_degats) {
+            case "1d4" -> rnd.nextInt(4) + 1;
+            case "1d6" -> rnd.nextInt(6) + 1;
+            case "1d8" -> rnd.nextInt(8) + 1;
+            default -> 0;
+        };
+    }
+
+    @Override
+    public String getTypeEquipement() {
+        return "Arme";
+    }
+
     @Override
     public String toString() {
-        return super.getNom() + " (dégâts: " + m_degats + ", portée: " + m_portee + (m_estDistance ? ", distance" : ", CàC") + ")";
+        return super.toString() + " (dégâts: " + m_degats + ", portée: " + m_portee + (m_estDistance ? ", distance" : ", CàC") + ")";
     }
 }

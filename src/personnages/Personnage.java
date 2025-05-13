@@ -1,11 +1,12 @@
 package personnages;
 
+import donjon.Affichable;
 import equipements.*;
 
 import java.util.ArrayList;
 import java.util.Random;
 
-public abstract class Personnage {
+public abstract class Personnage implements Affichable {
     private StringBuilder txtCaracteristiques = new StringBuilder();
 
 
@@ -19,6 +20,8 @@ public abstract class Personnage {
     private ArrayList<Equipement> m_equipements;
     private Arme m_armeEquipee;
     private Armure m_armureEquipee;
+
+    private int x, y;
 
     public Personnage(String nom, Race race, int pointsDeVie) {
         this.m_nom = nom;
@@ -214,6 +217,29 @@ public abstract class Personnage {
     }
 
     public int getInitiative() {
-       return m_initiative;
+        return m_initiative;
+    }
+
+    @Override
+    public String getAffichage() {
+        if (m_nom == null || m_nom.length() < 3) {
+            return m_nom != null ? m_nom.toUpperCase() : "";
+        }
+        return m_nom.substring(0, 3).toUpperCase();
+    }
+
+    @Override
+    public int getX() {
+        return x;
+    }
+
+    @Override
+    public int getY() {
+        return y;
+    }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 }

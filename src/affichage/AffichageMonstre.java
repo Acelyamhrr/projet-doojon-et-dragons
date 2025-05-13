@@ -14,7 +14,7 @@ public class AffichageMonstre {
     public AffichageMonstre(Scanner scanner) {
         this.scanner = scanner;
     }
-
+    /*
     // Configuration des monstres pour le maitre du jeux
     public void ArrayList<Monstre> creerMonstres() {
         System.out.println("********************************************************************************\nConfiguration des monstres pour le donjon : " + nom + "\n********************************************************************************");
@@ -76,4 +76,6 @@ public class AffichageMonstre {
             System.out.println(monstre.getPseudo());
         }
     }
+
+     */
 }

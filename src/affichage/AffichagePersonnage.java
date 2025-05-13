@@ -1,16 +1,22 @@
 package affichage;
 
 import personnages.*;
+import donjon.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AffichagePersonnage {
     private final Scanner scanner;
+    private final Donjon donjon;
+    private final Carte carte;
     private static int numeroJoueur = 1;
 
-    public AffichagePersonnage (Scanner scanner) {
+    public AffichagePersonnage (Scanner scanner, Donjon donjon, Carte carte) {
+
         this.scanner = scanner;
+        this.donjon = donjon;
+        this.carte = carte;
     }
 
     public ArrayList<Personnage> afficher() {
@@ -70,5 +76,39 @@ public class AffichagePersonnage {
             System.out.println();
         }
         return personnages;
+    }
+
+    public void afficherPlacerPersonnage(Personnage p) {
+        int x, y;
+        boolean placeTrouvee = false;
+
+        while (!placeTrouvee) {
+            System.out.println("Ou souhaité vous placer le personnage \"" + p.getNom() + "\" ?");
+            System.out.print("  Ligne 0 à " + (donjon.getCarte().getHauteur() - 1) + " : ");
+            x = scanner.nextInt();
+            System.out.print("  Colonne 0 à " + (donjon.getCarte().getLargeur() - 1) + " : ");
+            y = scanner.nextInt();
+
+            // vérifié que c'est dans les limite de la carte
+            if (carte.dansLimites(x, y))  {
+
+                // vérifie si la case est libre
+                if (donjon.getCarte().getCase(x, y).estLibre()) {
+                    p.setPosition(x, y);
+
+                    // Ajout du personnage a la carte et à la liste
+                    if (donjon.ajouterEntite(p)) {
+                        System.out.println("Personnage \"" + p.getNom() + "\" placé à (" + x + ", " + y + ").");
+                        placeTrouvee = true;
+                    } else {
+                        System.out.println("Erreur : impossible d'ajouter ce personnage à la carte.");
+                    }
+                } else {
+                    System.out.println("Cette case est déjà occupé, veuillez en choisir une autre");
+                }
+            } else {
+                System.out.println("Les coordonées sont en dehors de la carte veuillez réessayer");
+            }
+        }
     }
 }

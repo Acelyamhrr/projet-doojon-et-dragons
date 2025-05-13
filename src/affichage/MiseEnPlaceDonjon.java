@@ -1,4 +1,4 @@
-package affichage;
+/*package affichage;
 
 import donjon.Donjon;
 import personnages.Personnage;
@@ -46,5 +46,5 @@ public class MiseEnPlaceDonjon {
 
 
 
-}
+}*/
 

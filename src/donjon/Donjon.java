@@ -1,26 +1,101 @@
 package donjon;
+import equipements.*;
+import monstres.Monstre;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
+/**
+ * Le donjon contient une carte + la liste des entités.
+ */
 public class Donjon {
-    private Carte carte;
-    private List<Affichable> entites;
+    private final Carte carte;
+    private List<Affichable> entites;       // sert à trouver toutes les choses posées sur la carte (monstres, persos, équipements ..)
+    private final Random rnd = new Random();
 
     public Donjon(int hauteur, int largeur) {
         this.carte = new Carte(hauteur, largeur);
         this.entites = new ArrayList<>();
     }
 
-    public void ajouterObstacle(int ligne, int colonne) {
-        carte.placerObstacle(ligne, colonne);
+    /**
+     * Tente de trouver une case libre aléatoire sur la carte
+     */
+    private int[] trouverCaseLibre() {
+        for (int essais = 0; essais < 1000; essais ++) {
+            int x = rnd.nextInt(carte.getHauteur());
+            int y = rnd.nextInt(carte.getLargeur());
+            Case c = carte.getCase(x,y);
+            if (c.estLibre()) {
+                return new int[]{x, y};
+            }
+        }
+        return null;        // échec après trop d'essais
     }
 
-    public void ajouterAffichable(Affichable a) {
-        entites.add(a);
-        carte.ajouterAffichable(a);
+    /**
+     * Mise en place automatique d'une partie complète
+     */
+    public void miseEnPlaceAleatoire() {
+
+        // Obstacles aléatoires
+        int nbObstacle = (carte.getHauteur() * carte.getLargeur()) / 10;        // 10% de la carte
+        for (int i = 0; i<=nbObstacle; i++) {
+            int[] pos = trouverCaseLibre();
+            if (pos != null) {
+                carte.placerObstacle(pos[0], pos[1]);
+            }
+        }
+
+        // Ajouter 2 monstres
+        for (int i = 1; i <= 2; i++) {
+            Monstre m = new Monstre("M" + i, "Dragon",30, 8, 0, 10, 1, 10, "Souffle" );
+            int[] pos = trouverCaseLibre();
+            if (pos != null) {
+                m.setPosition(pos[0], pos[1]);
+                ajouterEntite(m);
+            }
+        }
+
+        // Ajouter 2 équipements
+        for (int i = 1; i <= 2; i++) {
+            Equipement e = new Arme("Épée " + i, "1d8", 1); // à adapter selon ta classe Arme
+            int[] pos = trouverCaseLibre();
+            if (pos != null) {
+                e.setPosition(pos[0], pos[1]);
+                ajouterEntite(e);
+            }
+        }
+        
+        // Afficher
+        afficher();
     }
 
+
+    /**
+     * Ajt une entité à la fois dans la liste et sur la carte
+     */
+    public boolean ajouterEntite(Affichable a) {
+        if (carte.ajouterAffichable(a)) {
+            entites.add(a);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Afficher l'état actuel du donjon
+     */
     public void afficher() {
         carte.afficher();
+    }
+
+    public Carte getCarte() {
+        return carte;
+    }
+
+    public List<Affichable> getEntites() {
+        return entites;
     }
 }

@@ -1,7 +1,11 @@
 package equipements;
 
-public abstract class Equipement {
+import donjon.Affichable;
+
+public abstract class Equipement implements Affichable {
     private final String m_nom;
+
+    private int x, y;
 
     public Equipement(String nom) {
         this.m_nom = nom;
@@ -17,6 +21,24 @@ public abstract class Equipement {
     public String toString() {
         return m_nom;
     }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public String getAffichage() {
+        return " # ";
+    }
+
 
 
 }

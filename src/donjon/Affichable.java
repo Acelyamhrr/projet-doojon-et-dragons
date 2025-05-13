@@ -1,8 +1,12 @@
 package donjon;
 
+/**
+ * Interface pour tout ce qui peut être affiché sur la carte (personnages, monstres, objets ...)
+ */
 public interface Affichable {
 
-    String getAffichage();
-    Position getPosition();
+    String getAffichage();      // ce qui sera affiché à l'écran ("Alt", "X" ...)
+    int getX();     // ligne
+    int getY();     // colonne
 
 }

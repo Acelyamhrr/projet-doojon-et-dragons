@@ -1,7 +1,6 @@
 package affichage;
 
 import donjon.Donjon;
-import donjon.Position;
 import personnages.Personnage;
 
 import java.util.ArrayList;

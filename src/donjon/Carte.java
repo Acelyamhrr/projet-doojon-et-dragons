@@ -7,10 +7,15 @@ public class Carte {
     private int largeur;
     private Case[][] grille;
 
+    // ACCEDER A UNE CASE : case = carte.getCase(5, 2);
+    // UTILISER UNE CASE : case.getContenu()
+    // VOIR CE QU'IL Y A DANS UNE CASE : case.estLibre
     public Carte(int hauteur, int largeur) {
         this.hauteur = hauteur;
         this.largeur = largeur;
         grille = new Case[hauteur][largeur];
+
+        // initialiser chaque case
         for (int i = 0; i < hauteur; i++) {
             for (int j = 0; j < largeur; j++) {
                 grille[i][j] = new Case();
@@ -18,24 +23,54 @@ public class Carte {
         }
     }
 
-    public void placerObstacle(int ligne, int colonne) {
-        grille[ligne][colonne].placerObstacle();
+    /**
+     * vérifier si une position est valide sur la carte
+     */
+    public boolean dansLimites(int x, int y) {
+        return x >= 0 && y>= 0 && x < hauteur && y < largeur;
     }
 
-    public void ajouterAffichable(Affichable a) {
-        Position pos = a.getPosition();
-        grille[pos.getLigne()][pos.getColonne()].setContenu(a);
+    /**
+     * place un obstacle sur la case
+     */
+    public boolean placerObstacle(int x, int y) {
+        if (dansLimites(x,y)) {
+            grille[x][y].placerObstacle();
+            return true;
+        }
+        return false;
     }
 
-    public void placerPersonnage(Personnage perso, int x, int y) {
-
+    /**
+     * ajoute un objet affichable sur la case, si libre
+     * @param a
+     */
+    public boolean ajouterAffichable(Affichable a) {
+        int x = a.getX();
+        int y = a.getY();
+        if (dansLimites(x,y) && grille[x][y].estLibre()) {
+            grille[x][y].placerContenu(a);
+            return true;
+        }
+        return false;
     }
 
+    /**
+     * vide une case
+     */
+    public void viderCase(int x, int y) {
+        if (dansLimites(x,y)) {
+            grille[x][y].vider();
+        }
+    }
+
+    /**
+     * affiche la carte en console avec les coordonnées
+     */
     public void afficher() {
-        // afficher les charactères ascii pour la longueur
         System.out.print("   ");
-        for (int i = 0; i < largeur; i++) {
-            System.out.printf(" %c ", (char) ('A' + i)); // cast
+        for (int col = 0; col < largeur; col++) {
+            System.out.printf(" %c ", 'A' + col);
         }
         System.out.println();
 
@@ -46,5 +81,17 @@ public class Carte {
             }
             System.out.println("|"); // afficher les limites de la grille
         }
+    }
+
+    public int getHauteur() {
+        return hauteur;
+    }
+
+    public int getLargeur() {
+        return largeur;
+    }
+
+    public Case getCase(int x, int y) {
+        return grille[x][y];
     }
 }

@@ -1,8 +1,7 @@
 package monstres;
+import donjon.Affichable;
 
-import donjon.Position;
-
-public class Monstre {
+public class Monstre implements Affichable{
     private String m_nom;
     private String m_espece;
     private Integer m_pointsDeVie;
@@ -12,6 +11,8 @@ public class Monstre {
     private Integer m_initiative;
     private String m_attaque;
     private Integer m_porteeAttaque;
+
+    private int x, y;
 
 
     public Monstre(String nom, String espece, Integer pointsDeVie,Integer force, Integer dexterite, Integer classeArmure, Integer porteeAttaque, Integer initiative, String attaque) {
@@ -39,5 +40,23 @@ public class Monstre {
     }
 
 
+    @Override
+    public String getAffichage() {
+        return "X(";
+    }
 
+    @Override
+    public int getX() {
+        return x;
+    }
+
+    @Override
+    public int getY() {
+        return y;
+    }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
 }

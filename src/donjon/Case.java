@@ -1,42 +1,55 @@
 package donjon;
 
-
+/**
+ * une case du donjon : peut contenir un obstacle ou un élément affichable
+ */
 public class Case {
     private boolean obstacle = false;
-    private Affichable contenu;
+    private Affichable contenu;     // qu'est ce qui est sur la case ? (perso, objet ...)
 
-    public boolean estObstacle() {
-        return obstacle;
-    }
-
-    public void placerObstacle() {
-        this.obstacle = true;
-    }
-
-    public void placerPersonnage() {
+    public Case() {
 
     }
 
-    public void retirerObstacle() {
-        this.obstacle = false;
+    /**
+     * vérifie si la case est libre (pas d'obstacle / contenu)
+     * @return
+     */
+    public boolean estLibre() {
+        return !obstacle && contenu == null;
+    }
+
+    public void placerObstacle()  {
+        obstacle = true;
+    }
+
+    public void placerContenu(Affichable a) {
+        contenu = a;
+    }
+
+    public void vider() {
+        contenu = null;
+    }
+
+    /**
+     * ce qui sera affiché à l'écran :
+     * - [ ] : obstacle
+     * - nom/initiale : contenu
+     * - . : vide
+     * @return
+     */
+    public String getAffichage() {
+        if (obstacle) return "[ ]";
+        if (contenu != null) return contenu.getAffichage();
+        return " . ";
     }
 
     public Affichable getContenu() {
         return contenu;
     }
 
-    public void setContenu(Affichable contenu) {
-        this.contenu = contenu;
-    }
-
-    public void vider() {
-        this.contenu = null;
-    }
-
-    public String getAffichage() {
-        if (obstacle) return "[ ]";
-        if (contenu != null) return contenu.getAffichage();
-        return " . ";
+    public boolean estObstacle() {
+        return obstacle;
     }
 
 }

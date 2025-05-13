@@ -2,32 +2,26 @@ package affichage;
 
 import monstres.Dragon;
 import monstres.Monstre;
+import personnages.Personnage;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class AffichageMonstre {
-    private String nom;
-    private List<Monstre> monstres;
-    private Scanner scanner;
+    private final Scanner scanner;
 
-    public AffichageMonstre(String nom, Scanner scanner) {
-        this.nom = nom;
+    public AffichageMonstre(Scanner scanner) {
         this.scanner = scanner;
-        this.monstres = new ArrayList<>();
-    }
-
-    // Ajouter un monstre sur la grille
-    public void ajouterMonstre(Monstre monstre) {
-        monstres.add(monstre);
     }
 
     // Configuration des monstres pour le maitre du jeux
-    public void configurerMonstres() {
+    public void ArrayList<Monstre> creerMonstres() {
         System.out.println("********************************************************************************\nConfiguration des monstres pour le donjon : " + nom + "\n********************************************************************************");
+        ArrayList<Monstre> monstres = new ArrayList<>();
 
-        while (true) {
+        boolean continuer = true;
+        while (continuer) {
             System.out.print("Entrez l'espèce du monstre (Dragon / Gobelin / Quit pour arrêter) : ");
             String espece = scanner.nextLine();
 
@@ -53,7 +47,7 @@ public class AffichageMonstre {
             System.out.print("Initiative : ");
             int initiative = scanner.nextInt();
 
-            scanner.nextLine(); // Consommer le retour à la ligne
+            scanner.nextLine();
 
             System.out.print("Type d'attaque : ");
             String attaque = scanner.nextLine();
@@ -61,17 +55,16 @@ public class AffichageMonstre {
             System.out.print("Portée de l'attaque : ");
             int porteeAttaque = scanner.nextInt();
 
-            scanner.nextLine(); // Consommer le retour à la ligne
+            scanner.nextLine();
 
             Monstre monstre;
             if (espece.equalsIgnoreCase("Dragon")) {
-                monstre = new Dragon(nom, espece, pointsDeVie, force, dexterite, classeArmure,porteeAttaque, initiative, attaque);
+                monstre = new Monstre(nom, espece, pointsDeVie, force, dexterite, classeArmure,porteeAttaque, initiative, attaque);
             } else {
 
                 monstre = new Monstre(nom, espece, pointsDeVie, force, dexterite, classeArmure,porteeAttaque, initiative, attaque);
             }
-
-            ajouterMonstre(monstre);
+            monstres.add(m);
             System.out.println("Monstre ajouté !");
         }
     }

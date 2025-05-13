@@ -3,7 +3,6 @@ import donjon.Affichable;
 
 public class Monstre implements Affichable{
     private String m_nom;
-    private String m_espece;
     private Integer m_pointsDeVie;
     private Integer m_force;
     private Integer m_dexterite;
@@ -17,7 +16,6 @@ public class Monstre implements Affichable{
 
     public Monstre(String nom, String espece, Integer pointsDeVie,Integer force, Integer dexterite, Integer classeArmure, Integer porteeAttaque, Integer initiative, String attaque) {
         m_nom = nom;
-        m_espece = espece;
         m_pointsDeVie = pointsDeVie;
         m_force = force;
         m_dexterite = dexterite;

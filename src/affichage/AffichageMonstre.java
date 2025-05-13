@@ -10,13 +10,15 @@ import java.util.Scanner;
 
 public class AffichageMonstre {
     private final Scanner scanner;
+    private String nom;
 
-    public AffichageMonstre(Scanner scanner) {
+    public AffichageMonstre(Scanner scanner, String nom) {
         this.scanner = scanner;
+        this.nom = nom;
     }
 
     // Configuration des monstres pour le maitre du jeux
-    public void ArrayList<Monstre> creerMonstres() {
+    public ArrayList<Monstre> creerMonstres() {
         System.out.println("********************************************************************************\nConfiguration des monstres pour le donjon : " + nom + "\n********************************************************************************");
         ArrayList<Monstre> monstres = new ArrayList<>();
 
@@ -64,16 +66,8 @@ public class AffichageMonstre {
 
                 monstre = new Monstre(nom, espece, pointsDeVie, force, dexterite, classeArmure,porteeAttaque, initiative, attaque);
             }
-            monstres.add(m);
+            monstres.add(monstre);
             System.out.println("Monstre ajouté !");
-        }
-    }
-
-
-    public void afficherMonstres() {
-        System.out.println("Monstres présents dans le donjon : " + nom);
-        for (Monstre monstre : monstres) {
-            System.out.println(monstre.getPseudo());
         }
     }
 }

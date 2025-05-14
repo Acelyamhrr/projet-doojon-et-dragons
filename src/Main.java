@@ -23,8 +23,13 @@ public class Main {
         AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
         afficherObstacle.affichePlacerObstacle();
 
+        AffichageEquipement affichageEquipement = new AffichageEquipement(scanner, donjon, carte);
+        affichageEquipement.afficherPlacerArme();
 
 
+
+
+        /*
         // 2 creation des personnages
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
@@ -36,6 +41,8 @@ public class Main {
         miseEnPlace.placerPersonnages();
         miseEnPlace.placerMonstres();
         // 3 placement
+
+         */
 
 
 

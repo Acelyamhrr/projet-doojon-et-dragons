@@ -25,6 +25,7 @@ public class Main {
 
         AffichageEquipement affichageEquipement = new AffichageEquipement(scanner, donjon, carte);
         affichageEquipement.afficherPlacerArme();
+        affichageEquipement.afficherPlacerArmure();
 
 
 

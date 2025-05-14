@@ -1,6 +1,6 @@
 package donjon;
 
-public interface Combattants {
+public interface Combattants extends Affichable{
     String getNom();
     int getForce();
     int getDexterite();
@@ -9,10 +9,9 @@ public interface Combattants {
     int getPorteeAttaque();
     int getDegatsAttaque();
     void subirDegats(int degats);
+    boolean estMort();
+    int getVitesse();
 
     void setInitiative(int initiative);
     int getInitiative();
-
-    String getType(); // "p" pour personnage, "m" pour monstre
-
 }

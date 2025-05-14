@@ -50,4 +50,11 @@ public class Case {
         return obstacle;
     }
 
+    public void retirerCombattant() {
+        this.vider();
+    }
+
+
+
+
 }

@@ -9,5 +9,5 @@ public interface Affichable {
     int getX();     // ligne
     int getY();     // colonne
     void setPosition(int x, int y); // position sur la carte
-
+    String getType();
 }

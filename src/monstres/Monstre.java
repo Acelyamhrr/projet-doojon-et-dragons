@@ -4,7 +4,7 @@ import donjon.Combattants;
 
 import java.awt.Color;
 
-public class Monstre implements Affichable, Combattants {
+public class Monstre implements Combattants {
     private String m_nom;
     private int porteeAttaque;
     private int degatsAttaque;
@@ -109,5 +109,18 @@ public class Monstre implements Affichable, Combattants {
     @Override
     public String getType() {
         return "m";
+    }
+
+    @Override
+    public boolean estMort() {
+        if (pointsDeVie <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int getVitesse() {
+        return vitesse;
     }
 }

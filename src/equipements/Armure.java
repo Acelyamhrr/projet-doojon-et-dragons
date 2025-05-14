@@ -36,7 +36,8 @@ public class Armure extends Equipement {
         return m_estLourde;
     }
 
-    public int getMalusVitesse() {
+    @Override
+    public int getModificateurVitesse() {
         return m_estLourde ? 4 : 0;
     }
 

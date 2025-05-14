@@ -7,16 +7,21 @@ import personnages.Personnage;
 import java.util.Random;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class GestionTour {
     private ArrayList<Combattants> combattants;
     private int indexActuel;
     private Random random;
+    private Scanner scanner;
+    private Carte carte;
 
-    public GestionTour(ArrayList<Combattants> combattants) {
+    public GestionTour(ArrayList<Combattants> combattants, Carte carte, Scanner scanner) {
         this.combattants = combattants;
+        this.scanner = scanner;
         this.random = new Random();
         this.indexActuel = 0;
+        this.carte = carte;
 
         // trier les combattants par initiative
         genererInitiative();
@@ -40,12 +45,64 @@ public class GestionTour {
         }
     }
 
-    public void seDeplacer(Combattants combattants) {
-        int distance = combattants.getDexterite() / 3;
-        System.out.println(combattants.getNom() + ", vous pouvez vous deplacer de " + distance + " cases.");
-        // CALCULER A QUELS CASES IL PEUT ALLER ET LUI PROPOSER
+    public void seDeplacer(Combattants combattant) {
+        int distanceMax = combattant.getVitesse() / 3;
+        int x = combattant.getX();
+        int y = combattant.getY();
 
+        System.out.println(combattant.getNom() + ", vous pouvez vous déplacer jusqu’à " + distanceMax + " cases.");
+        ArrayList<int[]> casesAccessibles = new ArrayList<>();
+
+        // Parcourir les cases dans le carré autour du combattant
+        for (int dx = -distanceMax; dx <= distanceMax; dx++) {      // on parcours le diamètre
+            for (int dy = -distanceMax; dy <= distanceMax; dy++) {
+                int nx = x + dx;
+                int ny = y + dy;
+
+                // Vérifie qu'on reste dans la carte
+                if (nx >= 0 && nx < carte.getLargeur() && ny >= 0 && ny < carte.getHauteur()) {
+                    int distance = Math.abs(dx) + Math.abs(dy); // distance de Manhattan
+
+                    if (distance <= distanceMax) {
+                        Case c = carte.getCases()[ny][nx]; // attention : y avant x
+
+                        if (c.estLibre()) { // pas d'obstacle, ni perso, ni monstre
+                            casesAccessibles.add(new int[]{nx, ny});
+                            System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
+                        }
+                    }
+                }
+            }
+        }
+        if (casesAccessibles.isEmpty()) {
+            System.out.println("Aucune case accessible !");
+            return;
+        }
+        System.out.print("Entrez les coordonnées X de la case choisie : ");
+        int choixX = scanner.nextInt();
+        System.out.print("Entrez les coordonnées Y de la case choisie : ");
+        int choixY = scanner.nextInt();
+
+        boolean valide = false;
+        for (int[] coord : casesAccessibles) {
+            if (coord[0] == choixX && coord[1] == choixY) {
+                valide = true;
+                break;
+            }
+        }
+
+        if (!valide) {
+            System.out.println("Déplacement invalide !");
+            return;
+        }
+        carte.getCase(x,y).retirerCombattant();
+        combattant.setPosition(choixX, choixY);
+        carte.getCase(choixX, choixY).placerCombattant(combattant);
+
+        System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
     }
+
+
 
     public void attaquer(Combattants attaquant, Combattants cible) {
         System.out.println("=== ATTAQUE ===");

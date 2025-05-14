@@ -44,6 +44,11 @@ public class Main {
         // 4 afficher le donjon
         donjon.afficher();
 
+
+        AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
+affichagePartie.demarrerPartie();
+
+
         System.out.println("Partie initialisée !");
     }
 }

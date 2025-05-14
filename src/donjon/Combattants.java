@@ -1,6 +1,6 @@
 package donjon;
 
-public interface Combattants {
+public interface Combattants extends Affichable{
     String getNom();
     int getForce();
     int getDexterite();
@@ -9,6 +9,11 @@ public interface Combattants {
     int getPorteeAttaque();
     int getDegatsAttaque();
     void subirDegats(int degats);
+    boolean estMort();
+    int getVitesse();
+    int getX();
+    int getY();
+    void setPosition(int x, int y);
 
     void setInitiative(int initiative);
     int getInitiative();

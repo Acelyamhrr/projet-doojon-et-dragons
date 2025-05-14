@@ -110,4 +110,17 @@ public class Monstre implements Affichable, Combattants {
     public String getType() {
         return "m";
     }
+
+    @Override
+    public boolean estMort() {
+        if (pointsDeVie <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int getVitesse() {
+        return vitesse;
+    }
 }

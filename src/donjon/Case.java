@@ -50,4 +50,6 @@ public class Case {
         return obstacle;
     }
 
+
+
 }

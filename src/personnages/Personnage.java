@@ -159,6 +159,14 @@ public abstract class Personnage implements Affichable, Combattants {
     }
 
     @Override
+    public boolean estMort() {
+        if (m_pointsDeVie <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public int getX() {
         return x;
     }
@@ -258,6 +266,9 @@ public abstract class Personnage implements Affichable, Combattants {
         return m_armeEquipee;
     }
 
-
+    @Override
+    public int getVitesse() {
+        return m_vitesse;
+    }
 
 }

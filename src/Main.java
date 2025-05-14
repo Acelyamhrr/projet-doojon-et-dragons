@@ -31,8 +31,7 @@ public class Main {
 
 
 
-        /*
-        // 2 creation des personnages
+
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
 
@@ -45,7 +44,7 @@ public class Main {
         miseEnPlace.placerPersonnages();
         miseEnPlace.placerMonstres();
 
-         */
+
 
 
 
@@ -56,6 +55,7 @@ public class Main {
 
 
         // 7. Lancement de la partie (combat tour par tour)
+
         AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
         affichagePartie.demarrerPartie();
 

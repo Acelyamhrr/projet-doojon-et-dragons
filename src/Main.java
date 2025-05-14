@@ -24,7 +24,15 @@ public class Main {
         AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
         afficherObstacle.affichePlacerObstacle();
 
-        // 3 creation des personnages
+        AffichageEquipement affichageEquipement = new AffichageEquipement(scanner, donjon, carte);
+        affichageEquipement.afficherPlacerArme();
+        affichageEquipement.afficherPlacerArmure();
+
+
+
+
+        /*
+        // 2 creation des personnages
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
 
@@ -37,7 +45,13 @@ public class Main {
         miseEnPlace.placerPersonnages();
         miseEnPlace.placerMonstres();
 
-        // 6 affichage initial du donjon
+         */
+
+
+
+
+
+        // 4 afficher le donjon
         donjon.afficher();
 
 

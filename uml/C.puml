@@ -8,19 +8,42 @@ hide empty members
 package personnages {
 
     abstract class Personnage <<abstract>> {
-        - m_nom : String
-        - m_pointsDeVie : Integer
-        - m_force : Integer
-        - m_dexterite : Integer
-        - m_vitesse : Integer
-        - m_initiative : Integer
+         - m_nom : String
+         - m_race : Race
+         - m_pointsDeVie : Integer
+         - m_force : Integer
+         - m_dexterite : Integer
+         - m_vitesse : Integer
+         - m_initiative : Integer
+         - m_equipements : ArrayList<Equipement>
+         - m_armeEquipee : Arme
+         - m_armureEquipee : Armure
+         - txtCaracteristiques : StringBuilder
+         - x : int
+         - y : int
+
 
         + <<create>> Personnage(nom: String, race: Race, pointsDeVie: Integer)
-        + ajouterEquipement(equipement: Equipement)
         + initialiserCaracteristiques()
         + toString() : String
         + {abstract} equiperDeBase()
+        + equiper(e: Equipement)
+        + getAffichage() : String
+        + getX() : Integer
+         + getY() : int
+        + setPosition(x: int, y: int) : void
         + getNom() : String
+        + getForce() : int
+        + getDexterite() : int
+        + getClasseArmure() : int
+        + getPointsDeVie() : int
+        + getPorteeAttaque() : int
+        + getDegatsAttaque() : int
+        + subirDegats(degats: int) : void
+        + setInitiative(initiative: int) : void
+        + getInitiative() : int
+        + getType() : String
+        + getArmeEquipee() : Arme
     }
 
     class Clerc extends Personnage {
@@ -54,8 +77,19 @@ package personnages {
 package equipements {
     abstract class Equipement <<abstract>> {
         - m_nom : String
+        - x : Integer
+        - y : Integer
+
         + <<create>> Equipement(nom: String)
         + getNom() : String
+        + {abstract} getTypeEquipement() : String
+        + toString() : String
+        + setPosition(x : Integer, y : Integer)
+        + getX() : Integer
+        + getY() : Integer
+        + getAffichage() : String
+
+
     }
 
     class Armure extends Equipement {
@@ -65,6 +99,7 @@ package equipements {
         + getClasseArmure() : Integer
         + estLourde() : Boolean
         + getMalusVitesse() : Integer
+        + getTypeEquipement() : String
         + toString() : String
     }
 
@@ -80,129 +115,201 @@ package equipements {
         + estDistance() : Boolean
         + getBonusForce() : Integer
         + getMalusVitesse() : Integer
+        + calculerDegats() : Integer
+        + getTypeEquipement : String
         + toString() : String
     }
 }
 
 package monstres {
-    class Monstre {
+    class Monstre implements Affichable, Commbatants{
         - m_nom : String
-        - m_espece : String
-        - m_pointsDeVie : Integer
-        - m_force : Integer
-        - m_dexterite : Integer
-        - m_classeArmure : Integer
-        - m_initiative : Integer
-        - m_attaque : String
-        - m_porteeAttaque : Integer
-        + <<create>> Monstre(nom: String, espece: String, pointsDeVie: Integer, force: Integer, dexterite: Integer, classeArmure: Integer, porteeAttaque: Integer, initiative: Integer, attaque: String)
-        + attaquer(cible: String) : String
-        + seDeplacer(distance: Integer) : String
-        + getPseudo() : String
+        - porteeAttaque : Integer
+        - degatsAttaque : Integer
+        - pointsDeVie : Integer
+        - vitesse : Integer
+        - force : Integer
+        - dexterite : Integer
+        - classeArmure : Integer
+        - initiative : Integer
+        - x : Integer
+        - y : Integer
+
+        + <<create>> Monstre(nom: String, porteeAttaque: Integer, degatsAttaque: Integer,
+                  pointsDeVie: Integer, vitesse: Integer, force: Integer,
+                  dexterite: Integer, classeArmure: Integer, initiative: Integer)
+        + getAffichage() : String
+        + getX() : Integer
+        + getY() : Integer
+        + setPosition(x: Integer, y: Integer)
+        + getNom() : String
+        + getForce() : Integer
+        + getDexterite() : Integer
+        + getClasseArmure() : Integer
+        + getPointsDeVie() : Integer
+        + getPorteeAttaque() : Integer
+        + getDegatsAttaque() : Integer
+        + subirDegats(degats: Integer)
+        + setInitiative(initiative: Integer)
+        + getInitiative() : Integer
+        + getType() : String
     }
 
     class Dragon extends Monstre {
-        + <<create>> Dragon(nom: String, espece: String, pointsDeVie: Integer, force: Integer, dexterite: Integer, classeArmure: Integer, porteeAttaque: Integer, initiative: Integer, attaque: String)
-        + attaquer(cible: String) : String
+        + <<create>> Dragon(nom: String)
+        + getAffichage() : String
     }
 
     class Gobelin extends Monstre {
-        + <<create>> Gobelin()
+        + <<create>> Gobelin(nom: String)
+        + getAffichage() : String
     }
 }
 
 package affichage {
-    class AffichagePersonnage {
-        + {static} numeroJoueur: Integer
-        + <<create>> AffichagePersonnage()
-        + afficher() : Personnage[*]
+    class AffichageCarte {
+        - scanner : Scanner
+
+        <<create>> AffichageCarte (scanner : Scanner)
+        + afficherMap() : Donjon
     }
 
     class AffichageMonstre {
-        - nom : String
-        + <<create>> AffichageMonstre(nom: String)
-        + ajouterMonstre(monstre: Monstre)
-        + configurerMonstres()
-        + afficherMonstres()
+        - scanner : Scanner
+        - donjon : Donjon
+        - carte : Carte
+
+        + <<create>> AffichageMonstre (scanner : Scanner, donjon : Donjon, carte : Carte)
+        + creerMonstres() : ArrayList<Monstre>
+        + afficherPlacerMonstres(m: Monstre)
     }
 
-    class AffichageCarte {
-        + <<create>> AffichageCarte()
-        + afficherMap() : void
+    class AffichagePersonnage {
+        - scanner : Scanner
+        - donjon : Donjon
+        - carte : Carte
+        - numeroJoueur : Integer
+
+        + <<create>> AffichagePersonnage(scanner : Scanner, donjon : Donjon, carte : Carte)
+        + afficher() : ArrayList<Personnage>
+        + afficherPlacerPersonnage(p : Personnage)
     }
+
+     class AfficherObstacle {
+        - scanner : Scanner
+        - donjon : Donjon
+        - carte : Carte
+
+        + <<create>> AfficherObstacle(scanner : Scanner, donjon : Donjon, carte : Carte)
+        + affichePlacerObstacle()
+     }
+
+     class MiseEnPlaceDonjon {
+         - donjon : Donjon
+         - carte : Carte
+         - personnages : ArrayList<Personnage>
+         - monstres : ArrayList<Monstre>
+         - random : Random
+         --
+         + <<create>> MiseEnPlaceDonjon(donjon : Donjon, personnages : ArrayList<Personnage>, monstres : ArrayList<Monstre>, carte : Carte)
+         + placerPersonnages()
+         + placerMonstres()
+     }
 }
 
 package donjon {
 
-    class Position {
-        - int ligne
-        - int colonne
-        + Position(int ligne, int colonne)
-        + int getLigne()
-        + int getColonne()
-        + boolean equals(Object obj)
-    }
+   enum Actions <<enumerate>> {
+        EQUIPER
+        DEPLACER
+        ATTAQUER
+        RAMASSER
+   }
 
-    class Donjon {
-        - hauteur : int
-        - largeur : int
-        - grille : Case [*]
+   interface Affichable <<interface>> {
+       + getAffichage() : String
+       + getX() : Integer
+       + getY() : Integer
+       + setPosition(x : int, y : int)
+   }
 
+   interface Combattants <<interface>> {
+       + getNom() : String
+       + getForce() : Integer
+       + getDexterite() : Integer
+       + getClasseArmure() : Integer
+       + getPointsDeVie() : Integer
+       + getPorteeAttaque() : Integer
+       + getDegatsAttaque() : Integer
+       + subirDegats(degats : Integer)
+       + setInitiative(initiative : int)
+       + getInitiative() : Integer
+       + getType() : String
+   }
+
+    class Carte {
+        - hauteur : integer
+        - largeur : integer
+        - grille : Case[][]
+        + <<create>>Carte(hauteur : integer, largeur : integer)
+        + dansLimites(x : int, y : int) : integer
+        + placerObstacle(x : int, y : int) : boolean
+        + ajouterAffichable(a : Affichable) : boolean
+        + viderCase(x : integer, y : integer)
+        + afficher()
+        + getHauteur() : integer
+        + getLargeur() : integer
+        + getCase(x : int, y : int) : Case
     }
 
     class Case {
-        - boolean obstacle
-        - Affichable contenu
-        + boolean estObstacle()
-        + void placerObstacle()
-        + void retirerObstacle()
-        + Affichable getContenu()
-        + void setContenu(Affichable contenu)
-        + void vider()
-        + String getAffichage()
+        - obstacle : boolean
+        - contenu : Affichable
+        + <<create>>Case()
+        + estLibre() : boolean
+        + placerObstacle()
+        + placerContenu(a : Affichable)
+        + vider()
+        + getAffichage() : String
+        + getContenu() : Affichable
+        + estObstacle() : boolean
     }
 
-    class Carte {
-        - int hauteur
-        - int largeur
-        - Case[][] grille
-        + Carte(int hauteur, int largeur)
-        + void placerObstacle(int ligne, int colonne)
-        + void ajouterAffichable(Affichable a)
-        + void afficher()
+    class Donjon {
+        - carte : Carte
+        - entites : List<Affichable>
+        - rnd : Random
+        + <<create>>Donjon(hauteur : Integer, largeur : Integer)
+        - trouverCaseLibre() : Integer[]
+        + miseEnPlaceAleatoire()
+        + ajouterEntite(a : Affichable) : boolean
+        + afficher()
+        + getCarte() : Carte
+        + getEntites() : List<Affichable>
     }
 
-    interface Affichable {
-        + String getAffichage()
-        + Position getPosition()
+    class GestionTour {
+        - combattants : ArrayList<Combattants>
+        - indexActuel : int
+        - random : Random
+        + <<create>>GestionTour(combattants : ArrayList<Combattants>)
+        - genererInitiative()
+        + seDeplacer(combattants : Combattants)
+        + attaquer(attaquant : Combattants, cible : Combattants)
+        + ramasserEquipement(personnage : Personnage, equipement : Equipement)
+        + equiper(personnage : Personnage)
+        + getCombattants() : ArrayList<Combattants>
+        + getCombattantActuel() : Combattants
+        + passerAuProchainTour()
     }
 
 
-    Donjon --> Carte
-    Donjon --> Affichable
-    Carte --> Case
-    Carte --> Affichable
-    Case --> Affichable
-    Carte --> Position
-    Affichable --> Position
+
 }
 
 class Main {
     + {static} main(args: String[*]) : void
 }
 
-Personnage .> Race : <<use>>
-Personnage "1..*" o--> "1..*\n - m_equipements" Equipement : a pour équipements >
-Personnage "1" o--> "1\n - m_armeEquipee" Arme : a pour arme équipée
-Personnage "1" o--> "1\n - m_armureEquipee" Armure : a pour armure équipée
-AffichageMonstre "1..*" o--> "1..*\n - monstres" Monstre : créer des monstres >
-AffichagePersonnage "1..*" o--> "1..*\n - personnage" Personnage : créer des personnages >
 
-personnages.Personnage ..|> donjon.Affichable : <<implements>>
-monstres.Monstre ..|> donjon.Affichable : <<implements>>
-affichage.AffichageCarte ..> donjon.Donjon : <<use>>
-
-Main .> AffichagePersonnage : <<use>>
-Main .> AffichageMonstre : <<use>>
-Main .> AffichageCarte : <<use>>
 @enduml

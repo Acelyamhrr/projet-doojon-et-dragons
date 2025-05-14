@@ -50,5 +50,10 @@ public class Armure extends Equipement {
     public String toString() {
         return super.toString() + " (Classe armure : " + m_classeArmure + ", " + (m_estLourde ? "lourde" : "légère") + ")";
     }
+
+    @Override
+    public String getAffichage() {
+        return " @ ";
+    }
 }
 

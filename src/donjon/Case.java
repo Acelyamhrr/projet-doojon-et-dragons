@@ -13,7 +13,6 @@ public class Case {
 
     /**
      * vérifie si la case est libre (pas d'obstacle / contenu)
-     * @return
      */
     public boolean estLibre() {
         return !obstacle && contenu == null;
@@ -36,7 +35,6 @@ public class Case {
      * - [ ] : obstacle
      * - nom/initiale : contenu
      * - . : vide
-     * @return
      */
     public String getAffichage() {
         if (obstacle) return "[ ]";

@@ -8,5 +8,6 @@ public interface Affichable {
     String getAffichage();      // ce qui sera affiché à l'écran ("Alt", "X" ...)
     int getX();     // ligne
     int getY();     // colonne
+    void setPosition(int x, int y); // position sur la carte
 
 }

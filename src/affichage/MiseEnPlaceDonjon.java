@@ -25,7 +25,9 @@ public class MiseEnPlaceDonjon {
     }
 
 
-    private void genererInitiative() {
+    private void placerPersonnages() {
+        Scanner scanner = new Scanner(System.in);
+        AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         for (Personnage p : personnages) {
             int initiative = random.nextInt(20) + 1 + p.getDexterite();
             p.setInitiative(initiative);

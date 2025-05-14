@@ -136,5 +136,6 @@ public class AffichageMonstre {
                 System.out.println("Les coordonées sont en dehors de la carte veuillez réessayer");
             }
         }
+        return monstres;
     }
 }

@@ -24,7 +24,7 @@ public class Carte {
     }
 
     /**
-     * vérifier si une position est valide sur la carte
+     * Vérifier si une position est valide sur la carte
      */
     public boolean dansLimites(int x, int y) {
         return x >= 0 && y>= 0 && x < hauteur && y < largeur;

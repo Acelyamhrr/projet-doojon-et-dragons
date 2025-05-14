@@ -59,7 +59,7 @@ public class AffichagePartie {
                         actionsRestantes--;
                         break;
                     case 2:
-                        Combattants cible = choisirCible(gestionTour, combattant);
+                        Combattants cible = choisirCible(gestionTour, combattant, scanner);
                         if (cible != null) {
                             gestionTour.attaquer(combattant, cible);
                             actionsRestantes--;
@@ -116,13 +116,40 @@ public class AffichagePartie {
         System.out.println("Fin de la partie !");
     }
 
-    private Combattants choisirCible(GestionTour gestionTour, Combattants attaquant) {
+    // choisir une cible à attaquer parmi les ennemis à portée
+    private Combattants choisirCible(GestionTour gestionTour, Combattants attaquant, Scanner scanner) {
         System.out.println("Choisissez une cible à attaquer :");
 
+        // recup portée d'attaque de l'attaquant
+        int portee = 0;
+        if (attaquant.getType().equals("p") && ((Personnage)attaquant).getArmeEquipee() != null) {
+            portee = ((Personnage)attaquant).getArmeEquipee().getPortee();
+        }
+        else if (attaquant.getType().equals("m")) {
+            portee = ((Monstre)attaquant).getPorteeAttaque();
+        }
+        else {
+            portee = 1;
+        }
+
+        // Liste des ennemis à portée
         ArrayList<Combattants> ennemis = new ArrayList<>();
         for (Combattants c : gestionTour.getCombattants()) {
-            if (!c.equals(attaquant) && !c.estMort()) {
-                if (!c.getType().equals(attaquant.getType())) {
+            if (!c.equals(attaquant) && !c.estMort() && !c.getType().equals(attaquant.getType())) {
+                // Vérification de la portée
+                int dx = attaquant.getX() - c.getX();
+                int dy = attaquant.getY() - c.getY();
+
+                // on peut aller vers la gauche et la droite
+                if (dx < 0) {
+                    dx = -dx;
+                }
+                if (dy < 0) {
+                    dy = -dy;
+                }
+
+                // Vérification de la portée
+                if (dx <= portee && dy <= portee) {
                     ennemis.add(c);
                 }
             }
@@ -138,8 +165,9 @@ public class AffichagePartie {
             System.out.println((i + 1) + ". " + e.getNom() + " (PV: " + e.getPointsDeVie() + ", Pos: " + e.getX() + "," + e.getY() + ")");
         }
 
+        System.out.print("Votre choix : ");
         int choix = scanner.nextInt();
-        scanner.nextLine(); // consomme \n
+        scanner.nextLine();
 
         if (choix >= 1 && choix <= ennemis.size()) {
             return ennemis.get(choix - 1);

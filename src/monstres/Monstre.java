@@ -4,7 +4,7 @@ import donjon.Combattants;
 
 import java.awt.Color;
 
-public class Monstre implements Affichable, Combattants {
+public class Monstre implements Combattants {
     private String m_nom;
     private int porteeAttaque;
     private int degatsAttaque;

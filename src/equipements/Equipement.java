@@ -39,6 +39,14 @@ public abstract class Equipement implements Affichable {
         return " # ";
     }
 
+    public String getType() {
+        return "eq";
+    }
+
+    public int getModificateurVitesse() {
+        return 0; // pas de modificateur de vitesse par défaut
+    }
+
 
 
 }

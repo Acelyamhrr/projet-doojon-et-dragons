@@ -1,6 +1,7 @@
 package affichage;
 
 import donjon.*;
+import equipements.Equipement;
 import personnages.Personnage;
 import monstres.Monstre;
 import java.util.ArrayList;
@@ -26,9 +27,12 @@ public class AffichagePartie {
         tousLesCombattants.addAll(personnages);
         tousLesCombattants.addAll(monstres);
 
-        GestionTour gestionTour = new GestionTour(tousLesCombattants);
+        GestionTour gestionTour = new GestionTour(tousLesCombattants, carte, scanner);
 
         boolean partieEnCours = true;
+
+        System.out.println("\n=== Début du tour ===");
+        donjon.afficher();
 
         while (partieEnCours) {
             Combattants combattant = gestionTour.getCombattantActuel();
@@ -64,9 +68,23 @@ public class AffichagePartie {
                     case 3:
                         if (combattant.getType().equals("p")) {
                             Personnage p = (Personnage) combattant;
-                            gestionTour.ramasserEquipement(p, null); // Remplacer null par équipement sur la case si dispo
+                            int x = p.getX();
+                            int y = p.getY();
+                            Case c = carte.getCase(x,y);
+                            Affichable contenu = c.getContenu();
+
+                            if (contenu != null && contenu.getType().equals("eq")) {
+                                Equipement e = (Equipement) contenu;
+                                gestionTour.ramasserEquipement(p, e);
+                                carte.viderCase(x,y);
+                            }
+                            else {
+                                gestionTour.ramasserEquipement(p,null);
+                            }
+
                             actionsRestantes--;
-                        } else {
+                        }
+                        else {
                             System.out.println("Les monstres ne ramassent pas d’équipement.");
                         }
                         break;
@@ -75,7 +93,8 @@ public class AffichagePartie {
                             Personnage p = (Personnage) combattant;
                             gestionTour.equiper(p);
                             actionsRestantes--;
-                        } else {
+                        }
+                        else {
                             System.out.println("Les monstres ne s’équipent pas.");
                         }
                         break;
@@ -86,7 +105,6 @@ public class AffichagePartie {
                         System.out.println("Choix invalide.");
                 }
 
-                // TODO : afficher la carte mise à jour
                 donjon.afficher();
             }
 
@@ -117,7 +135,7 @@ public class AffichagePartie {
 
         for (int i = 0; i < ennemis.size(); i++) {
             Combattants e = ennemis.get(i);
-            System.out.println((i + 1) + ". " + e.getNom() + " (PV: " + e.getPointsDeVie() + ")");
+            System.out.println((i + 1) + ". " + e.getNom() + " (PV: " + e.getPointsDeVie() + ", Pos: " + e.getX() + "," + e.getY() + ")");
         }
 
         int choix = scanner.nextInt();

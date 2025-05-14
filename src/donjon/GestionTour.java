@@ -54,22 +54,17 @@ public class GestionTour {
         ArrayList<int[]> casesAccessibles = new ArrayList<>();
 
         // Parcourir les cases dans le carré autour du combattant
-        for (int dx = -distanceMax; dx <= distanceMax; dx++) {      // on parcours le diamètre
+        for (int dx = -distanceMax; dx <= distanceMax; dx++) {      // on parcourt le diamètre
             for (int dy = -distanceMax; dy <= distanceMax; dy++) {
                 int nx = x + dx;
                 int ny = y + dy;
 
                 // Vérifie qu'on reste dans la carte
-                if (nx >= 0 && nx < carte.getLargeur() && ny >= 0 && ny < carte.getHauteur()) {
-                    int distance = Math.abs(dx) + Math.abs(dy); // distance de Manhattan
-
-                    if (distance <= distanceMax) {
-                        Case c = carte.getCases()[ny][nx]; // attention : y avant x
-
-                        if (c.estLibre()) { // pas d'obstacle, ni perso, ni monstre
-                            casesAccessibles.add(new int[]{nx, ny});
-                            System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
-                        }
+                if (carte.dansLimites(nx,ny)) {
+                    Case c = carte.getCase(nx, ny);
+                    if (c.estLibre()) {
+                        casesAccessibles.add(new int[]{nx, ny});
+                        System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
                     }
                 }
             }
@@ -78,9 +73,9 @@ public class GestionTour {
             System.out.println("Aucune case accessible !");
             return;
         }
-        System.out.print("Entrez les coordonnées X de la case choisie : ");
+        System.out.print("Entrez la coordonnées X de la case choisie : ");
         int choixX = scanner.nextInt();
-        System.out.print("Entrez les coordonnées Y de la case choisie : ");
+        System.out.print("Entrez la coordonnées Y de la case choisie : ");
         int choixY = scanner.nextInt();
 
         boolean valide = false;
@@ -97,12 +92,10 @@ public class GestionTour {
         }
         carte.getCase(x,y).retirerCombattant();
         combattant.setPosition(choixX, choixY);
-        carte.getCase(choixX, choixY).placerCombattant(combattant);
+        carte.ajouterAffichable(combattant);
 
         System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
     }
-
-
 
     public void attaquer(Combattants attaquant, Combattants cible) {
         System.out.println("=== ATTAQUE ===");
@@ -156,7 +149,7 @@ public class GestionTour {
 
     public void ramasserEquipement(Personnage personnage, Equipement equipement) {
         if (equipement != null) {
-            // A IMPLEMENTER
+            personnage.ajouterEquipement(equipement);
             System.out.println(personnage.getNom() + " a ramassé : " + equipement.getNom());
         }
         else {
@@ -165,8 +158,30 @@ public class GestionTour {
     }
 
     public void equiper(Personnage personnage) {
-        // A IMPLEMENTER
-        System.out.println(personnage.getNom() + " a équipé un nouvel équipement.");
+        System.out.println("Choisissez un équipement à équiper pour " + personnage.getNom() + ":");
+
+        int index = 1;
+        for (Equipement equipement : personnage.getEquipements()) {
+            System.out.println(index + ": " + equipement);
+            index++;
+        }
+
+        System.out.print("Quel equipement voulez vous equiper ? ");
+        Scanner scanner = new Scanner(System.in);
+        int choix = scanner.nextInt();
+
+        if (choix < 1 || choix > personnage.getEquipements().size()) {
+            System.out.println("Choix invalide.");
+            return;
+        }
+
+        Equipement equipementChoisi = personnage.getEquipements().get(choix - 1);
+
+        personnage.equiper(equipementChoisi);
+
+        System.out.println(personnage.getNom() + " a équipé " + equipementChoisi + ".");
+        System.out.println("Nouvelle vitesse : " + personnage.getVitesse());
+
     }
 
     public ArrayList<Combattants> getCombattants() {

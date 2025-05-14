@@ -20,35 +20,34 @@ public class Main {
         Donjon donjon = affichageCarte.afficherMap();  // contient la carte
         Carte carte = donjon.getCarte();
 
+        // 2 placement des obstacles
         AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
         afficherObstacle.affichePlacerObstacle();
 
-
-
-        // 2 creation des personnages
+        // 3 creation des personnages
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
 
+        // 4 creation des monstres
         AffichageMonstre affichageMonstre = new AffichageMonstre(scanner, donjon, carte);
         ArrayList<Monstre> monstres = affichageMonstre.creerMonstres();
 
-        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages ,monstres, carte);
+        // 5 placement des persos et monstres
+        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages, monstres, carte);
         miseEnPlace.placerPersonnages();
         miseEnPlace.placerMonstres();
-        // 3 placement
 
-
-
-
-
-        // 4 afficher le donjon
+        // 6 affichage initial du donjon
         donjon.afficher();
 
 
+        // 7. Lancement de la partie (combat tour par tour)
         AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
-affichagePartie.demarrerPartie();
+        affichagePartie.demarrerPartie();
 
 
-        System.out.println("Partie initialisée !");
+        System.out.println("\n********************************************************************************");
+        System.out.println("La partie est terminée !");
+        System.out.println("********************************************************************************");
     }
 }

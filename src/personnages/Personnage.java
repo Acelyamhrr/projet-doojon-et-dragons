@@ -7,7 +7,7 @@ import equipements.*;
 import java.util.ArrayList;
 import java.util.Random;
 
-public abstract class Personnage implements Affichable, Combattants {
+public abstract class Personnage implements Combattants {
     private StringBuilder txtCaracteristiques = new StringBuilder();
 
 
@@ -138,15 +138,38 @@ public abstract class Personnage implements Affichable, Combattants {
     public abstract void equiperDeBase();
 
     public void equiper(Equipement e) {
-        if ("Arme".equals(e.getTypeEquipement()) && m_armeEquipee == null) {
+        if ("Arme".equals(e.getTypeEquipement())) {
+            // Si le personnage a déjà une arme équipée, on la remet dans l'inventaire
+            if (m_armeEquipee != null) {
+                m_equipements.add(m_armeEquipee);       // remet l'ancienne arme dans l'inventaire
+                System.out.println(m_nom + " a remis son ancienne arme dans l'inventaire : " + m_armeEquipee.getNom());
+            }
+
+            // nouvelle arme
             m_armeEquipee = (Arme) e;
             System.out.println(m_nom + " équipe une nouvelle arme : " + e.getNom());
-        } else if ("Armure".equals(e.getTypeEquipement()) && m_armureEquipee == null) {
+
+            // modificateur de vitesse
+            m_vitesse -= m_armeEquipee.getModificateurVitesse(); // Diminue la vitesse en fonction de l'arme
+            System.out.println("Modificateur de vitesse dû à l'arme : " + m_armeEquipee.getModificateurVitesse());
+
+        }
+        else if ("Armure".equals(e.getTypeEquipement())) {
+            if (m_armureEquipee != null) {
+                m_equipements.add(m_armureEquipee);
+                System.out.println(m_nom + " a remis son ancienne armure dans l'inventaire : " + m_armureEquipee.getNom());
+            }
+
             m_armureEquipee = (Armure) e;
             System.out.println(m_nom + " équipe une nouvelle armure : " + e.getNom());
-        } else {
-            System.out.println("Impossible d'équiper cet objet.");
+
+            m_vitesse -= m_armureEquipee.getModificateurVitesse();
+            System.out.println("Modificateur de vitesse dû à l'armure : " + m_armureEquipee.getModificateurVitesse());
         }
+        else {
+            System.out.println("Cet équipement n'est pas compatible.");
+        }
+
     }
 
 
@@ -269,6 +292,10 @@ public abstract class Personnage implements Affichable, Combattants {
     @Override
     public int getVitesse() {
         return m_vitesse;
+    }
+
+    public ArrayList<Equipement> getEquipements() {
+        return m_equipements;
     }
 
 }

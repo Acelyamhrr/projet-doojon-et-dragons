@@ -67,7 +67,8 @@ public class Arme extends Equipement {
         return m_estArmeDeGuerrem_ ? 4 : 0;
     }
 
-    public int getMalusVitesse() {
+    @Override
+    public int getModificateurVitesse() {
         return m_estArmeDeGuerrem_ ? 2 : 0;
     }
 

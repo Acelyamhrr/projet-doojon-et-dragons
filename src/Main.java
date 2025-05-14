@@ -1,13 +1,49 @@
 import affichage.*;
-import monstres.*;
-import personnages.*;
 import donjon.*;
+import monstres.Monstre;
+import personnages.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String args[]) {
-    }
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
+        System.out.println("********************************************************************************");
+        System.out.println("Création de la partie");
+        System.out.println("********************************************************************************");
+        System.out.println("BIENVENUE DANS DONJON ET DRAGONS !");
+
+        // 1 creation de la carte
+        AffichageCarte affichageCarte = new AffichageCarte(scanner);
+        Donjon donjon = affichageCarte.afficherMap();  // contient la carte
+        Carte carte = donjon.getCarte();
+
+        AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
+        afficherObstacle.affichePlacerObstacle();
+
+
+
+        // 2 creation des personnages
+        AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
+        ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
+
+        AffichageMonstre affichageMonstre = new AffichageMonstre(scanner, donjon, carte);
+        ArrayList<Monstre> monstres = affichageMonstre.creerMonstres();
+
+        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages ,monstres, carte);
+        miseEnPlace.placerPersonnages();
+        miseEnPlace.placerMonstres();
+        // 3 placement
+
+
+
+
+
+        // 4 afficher le donjon
+        donjon.afficher();
+
+        System.out.println("Partie initialisée !");
+    }
 }

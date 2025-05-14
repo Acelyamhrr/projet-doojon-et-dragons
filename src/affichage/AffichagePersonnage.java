@@ -6,7 +6,7 @@ import donjon.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class AffichagePersonnage {
+public class    AffichagePersonnage {
     private final Scanner scanner;
     private final Donjon donjon;
     private final Carte carte;
@@ -19,12 +19,6 @@ public class AffichagePersonnage {
         this.carte = carte;
     }
 
-    public AffichagePersonnage(Scanner scanner) {
-        this.scanner = scanner;
-        this.donjon = null;
-        this.carte = null;
-    }
-
     public ArrayList<Personnage> afficher() {
         // choix du nom
         System.out.println("Chaque joueur doit créer son personnage.\n");
@@ -34,6 +28,7 @@ public class AffichagePersonnage {
         while (continuer) {
             System.out.print("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : ");
             String nom = scanner.next();
+            scanner.nextLine();
 
             // choix de la race
             Race race = null;
@@ -65,6 +60,8 @@ public class AffichagePersonnage {
                 }
             }
 
+
+
             // ajt personnage a la liste
             personnages.add(personnage);
 
@@ -90,10 +87,10 @@ public class AffichagePersonnage {
 
         while (!placeTrouvee) {
             System.out.println("Ou souhaité vous placer le personnage \"" + p.getNom() + "\" ?");
-            System.out.print("  Ligne 0 à " + (donjon.getCarte().getHauteur() - 1) + " : ");
-            x = scanner.nextInt();
-            System.out.print("  Colonne 0 à " + (donjon.getCarte().getLargeur() - 1) + " : ");
-            y = scanner.nextInt();
+            System.out.print("  Ligne 0 à " + carte.getHauteur() + " : ");
+            x = scanner.nextInt() - 1;
+            System.out.print("  Colonne 0 à " + carte.getLargeur() + " : ");
+            y = scanner.nextInt() - 1;
 
             // vérifié que c'est dans les limite de la carte
             if (carte.dansLimites(x, y))  {
@@ -101,6 +98,7 @@ public class AffichagePersonnage {
                 // vérifie si la case est libre
                 if (donjon.getCarte().getCase(x, y).estLibre()) {
                     p.setPosition(x, y);
+                    p.getAffichage();
 
                     // Ajout du personnage a la carte et à la liste
                     if (donjon.ajouterEntite(p)) {

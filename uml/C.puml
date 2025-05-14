@@ -144,12 +144,10 @@ package donjon {
     }
 
     class Donjon {
-        - Carte carte
-        - List<Affichable> entites
-        + Donjon(int hauteur, int largeur)
-        + void ajouterObstacle(int ligne, int colonne)
-        + void ajouterAffichable(Affichable a)
-        + void afficher()
+        - hauteur : int
+        - largeur : int
+        - grille : Case [*]
+
     }
 
     class Case {

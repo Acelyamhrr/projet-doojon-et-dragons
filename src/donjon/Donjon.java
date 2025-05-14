@@ -67,14 +67,14 @@ public class Donjon {
 
         // Ajouter 2 équipements
         for (int i = 1; i <= 2; i++) {
-            Equipement e = new Arme("Épée");
+            Equipement e = new Arme("Épée"); // à adapter selon ta classe Arme
             pos = trouverCaseLibre();
             if (pos != null) {
                 e.setPosition(pos[0], pos[1]);
                 ajouterEntite(e);
             }
         }
-        
+
         // Afficher
         afficher();
     }

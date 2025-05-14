@@ -1,6 +1,6 @@
 package monstres;
 import donjon.Affichable;
-import donjon.Combattants;
+import java.awt.Color;
 
 public class Monstre implements Affichable, Combattants {
     private String m_nom;
@@ -14,6 +14,7 @@ public class Monstre implements Affichable, Combattants {
     private int initiative;
 
     private int x, y;
+
 
     public Monstre(String nom, int porteeAttaque, int degatsAttaque,
                    int pointsDeVie, int vitesse, int force, int dexterite, int classeArmure, int initiative) {
@@ -30,7 +31,7 @@ public class Monstre implements Affichable, Combattants {
 
     @Override
     public String getAffichage() {
-        return "X(";
+        return "\u001B[31m M \u001B[0m"; // code ascii du rouge
     }
 
     @Override

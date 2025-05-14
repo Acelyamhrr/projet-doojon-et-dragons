@@ -1,5 +1,7 @@
 package monstres;
 import donjon.Affichable;
+import donjon.Combattants;
+
 import java.awt.Color;
 
 public class Monstre implements Affichable, Combattants {

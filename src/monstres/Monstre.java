@@ -1,48 +1,50 @@
 package monstres;
 import donjon.Affichable;
+import java.awt.Color;
 
 public class Monstre implements Affichable{
     private String m_nom;
-    private String m_espece;
-    private Integer m_pointsDeVie;
-    private Integer m_force;
-    private Integer m_dexterite;
-    private Integer m_classeArmure;
-    private Integer m_initiative;
-    private String m_attaque;
-    private Integer m_porteeAttaque;
+    private int porteeAttaque;
+    private int degatsAttaque;
+    private int pointsDeVie;
+    private int vitesse;
+    private int force;
+    private int dexterite;
+    private int classeArmure;
+    private int initiative;
 
     private int x, y;
 
 
-    public Monstre(String nom, String espece, Integer pointsDeVie,Integer force, Integer dexterite, Integer classeArmure, Integer porteeAttaque, Integer initiative, String attaque) {
-        m_nom = nom;
-        m_espece = espece;
-        m_pointsDeVie = pointsDeVie;
-        m_force = force;
-        m_dexterite = dexterite;
-        m_classeArmure = classeArmure;
-        m_porteeAttaque = porteeAttaque;
-        m_attaque = attaque;
-        m_initiative = initiative;
+    public Monstre(String nom, int porteeAttaque, int degatsAttaque,
+                   int pointsDeVie, int vitesse, int force, int dexterite, int classeArmure, int initiative) {
+        this.m_nom = nom;
+        this.porteeAttaque = porteeAttaque;
+        this.degatsAttaque = degatsAttaque;
+        this.pointsDeVie = pointsDeVie;
+        this.vitesse = vitesse;
+        this.force = force;
+        this.dexterite = dexterite;
+        this.classeArmure = classeArmure;
+        this.initiative = initiative;
     }
 
-    public String attaquer(String cible) { // A ajouter : enlever les pdv à la cible
-        return m_nom + " attaque " + cible + " avec " + m_attaque + " !";
+    public void attaquer(String cible) {
+        System.out.println(m_nom + " attaque " + cible + " avec une portée de " + porteeAttaque + " et inflige " + degatsAttaque + " dégâts !");
     }
 
-    public String seDeplacer(int distance) { // A ajouter : ce déplacer dans la grille
-        return m_nom + " se déplace de " + distance + " mètres.";
+    public void seDeplacer(int distance) {
+        System.out.println(m_nom + " se déplace de " + distance + " mètres.");
     }
 
-    public String getPseudo() {
-        return "Monstre: " + m_nom + " (Espèce: " + m_espece + ")";
+    public String getNom() {
+        return m_nom;
     }
 
 
     @Override
     public String getAffichage() {
-        return "X(";
+        return "\u001B[31m M \u001B[0m"; // code ascii du rouge
     }
 
     @Override

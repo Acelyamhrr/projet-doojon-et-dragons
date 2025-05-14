@@ -1,5 +1,7 @@
 package donjon;
 import equipements.*;
+import monstres.Dragon;
+import monstres.Gobelin;
 import monstres.Monstre;
 
 import java.util.ArrayList;
@@ -49,25 +51,30 @@ public class Donjon {
         }
 
         // Ajouter 2 monstres
-        for (int i = 1; i <= 2; i++) {
-            Monstre m = new Monstre("M" + i, "Dragon",30, 8, 0, 10, 1, 10, "Souffle" );
-            int[] pos = trouverCaseLibre();
-            if (pos != null) {
-                m.setPosition(pos[0], pos[1]);
-                ajouterEntite(m);
-            }
+        Monstre m1 = new Dragon("D1");
+        int[] pos = trouverCaseLibre();
+        if (pos != null) {
+            m1.setPosition(pos[0], pos[1]);
+            ajouterEntite(m1);
+        }
+
+        Monstre m2 = new Gobelin("G1");
+        pos = trouverCaseLibre();
+        if (pos != null) {
+            m2.setPosition(pos[0], pos[1]);
+            ajouterEntite(m2);
         }
 
         // Ajouter 2 équipements
         for (int i = 1; i <= 2; i++) {
             Equipement e = new Arme("Épée"); // à adapter selon ta classe Arme
-            int[] pos = trouverCaseLibre();
+            pos = trouverCaseLibre();
             if (pos != null) {
                 e.setPosition(pos[0], pos[1]);
                 ajouterEntite(e);
             }
         }
-        
+
         // Afficher
         afficher();
     }

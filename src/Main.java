@@ -1,5 +1,6 @@
 import affichage.*;
 import donjon.*;
+import monstres.Monstre;
 import personnages.*;
 
 import java.util.ArrayList;
@@ -19,13 +20,26 @@ public class Main {
         Donjon donjon = affichageCarte.afficherMap();  // contient la carte
         Carte carte = donjon.getCarte();
 
+        AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
+        afficherObstacle.affichePlacerObstacle();
+
+
+
         // 2 creation des personnages
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
 
+        AffichageMonstre affichageMonstre = new AffichageMonstre(scanner, donjon, carte);
+        ArrayList<Monstre> monstres = affichageMonstre.creerMonstres();
+
+        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages ,monstres, carte);
+        miseEnPlace.placerPersonnages();
+        miseEnPlace.placerMonstres();
         // 3 placement
-        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages, carte);
-        miseEnPlace.initialiser();
+
+
+
+
 
         // 4 afficher le donjon
         donjon.afficher();

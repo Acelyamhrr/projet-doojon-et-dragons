@@ -99,7 +99,7 @@ public class AffichagePartie {
                         }
                         break;
                     case 5:
-                        actionsRestantes = 0;
+                        gestionTour.passerAuProchainTour();
                         break;
                     default:
                         System.out.println("Choix invalide.");

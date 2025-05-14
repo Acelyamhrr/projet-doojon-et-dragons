@@ -62,7 +62,7 @@ public class GestionTour {
                 // Vérifie qu'on reste dans la carte
                 if (carte.dansLimites(nx,ny)) {
                     Case c = carte.getCase(nx, ny);
-                    if (c.estLibre()) {
+                    if (c.estLibre() && c.getContenu().getType() == "eq") {
                         casesAccessibles.add(new int[]{nx, ny});
                         System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
                     }

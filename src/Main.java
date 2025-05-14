@@ -24,38 +24,28 @@ public class Main {
         AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
         afficherObstacle.affichePlacerObstacle();
 
+        // 3 placement des equipements
         AffichageEquipement affichageEquipement = new AffichageEquipement(scanner, donjon, carte);
         affichageEquipement.afficherPlacerArme();
         affichageEquipement.afficherPlacerArmure();
 
-
-
-
-        /*
-        // 2 creation des personnages
+        // 4 creation des personnages
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
         ArrayList<Personnage> personnages = affichage.afficher();  // création + retour liste
 
-        // 4 creation des monstres
+        // 5 creation des monstres
         AffichageMonstre affichageMonstre = new AffichageMonstre(scanner, donjon, carte);
         ArrayList<Monstre> monstres = affichageMonstre.creerMonstres();
 
-        // 5 placement des persos et monstres
+        // 6 placement des persos et monstres
         MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages, monstres, carte);
         miseEnPlace.placerPersonnages();
         miseEnPlace.placerMonstres();
 
-         */
-
-
-
-
-
-        // 4 afficher le donjon
+        // 7 afficher le donjon
         donjon.afficher();
 
-
-        // 7. Lancement de la partie (combat tour par tour)
+        // 8 Lancement de la partie
         AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
         affichagePartie.demarrerPartie();
 

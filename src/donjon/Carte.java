@@ -34,7 +34,7 @@ public class Carte {
      * place un obstacle sur la case
      */
     public boolean placerObstacle(int x, int y) {
-        if (dansLimites(x,y)) {
+        if (dansLimites(x,y) && grille[x][y].estLibre()) {
             grille[x][y].placerObstacle();
             return true;
         }

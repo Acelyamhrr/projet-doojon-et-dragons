@@ -1,12 +1,13 @@
 package personnages;
 
 import donjon.Affichable;
+import donjon.Combattants;
 import equipements.*;
 
 import java.util.ArrayList;
 import java.util.Random;
 
-public abstract class Personnage implements Affichable {
+public abstract class Personnage implements Affichable, Combattants {
     private StringBuilder txtCaracteristiques = new StringBuilder();
 
 
@@ -136,70 +137,6 @@ public abstract class Personnage implements Affichable {
 
     public abstract void equiperDeBase();
 
-    public String getNom() {
-        return m_nom;
-    }
-
-    public int getDexterite() {
-        return m_dexterite;
-    }
-
-    public void setInitiative(int initiative) {
-        this.m_initiative = initiative;
-    }
-
-    public void attaquer(Personnage cible) {
-
-        if (m_armeEquipee == null) {
-            System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
-            return;
-        }
-
-        Random rnd = new Random();
-        int jetAttaque = rnd.nextInt(20) + 1; // 1d20
-        int bonus = m_armeEquipee.estDistance() ? m_dexterite : m_force;
-        int totalAttaque = jetAttaque + bonus;
-
-        System.out.println(m_nom + " attaque " + cible.getNom() + " avec " + m_armeEquipee);
-        System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
-
-        if (totalAttaque >= cible.getClasseArmure()) {
-            int degats = m_armeEquipee.calculerDegats();
-            cible.subirDegats(degats);
-            System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
-        } else {
-            System.out.println(m_nom + " rate son attaque.");
-        }
-    }
-
-    public void subirDegats(int degats) {
-        m_pointsDeVie -= degats;
-        System.out.println(m_nom + " subit " + degats + " dégâts.");
-
-        if (m_pointsDeVie <= 0) {
-            System.out.println(m_nom + " est **vaincu** !");
-        }
-    }
-
-    public void seDeplacer(int distance) {
-        int maxDeplacement = m_vitesse / 3;
-
-        if (distance > maxDeplacement) {
-            System.out.println(m_nom + " ne peut pas se déplacer aussi loin !");
-        } else {
-            System.out.println(m_nom + " se déplace de " + distance + " cases.");
-        }
-    }
-
-    public void ramasserEquipement(Equipement e) {
-        m_equipements.add(e);
-        System.out.println(m_nom + " a ramassé : " + e.getNom());
-    }
-
-    public int getClasseArmure() {
-        return m_armureEquipee != null ? m_armureEquipee.getClasseArmure() : 0;
-    }
-
     public void equiper(Equipement e) {
         if ("Arme".equals(e.getTypeEquipement()) && m_armeEquipee == null) {
             m_armeEquipee = (Arme) e;
@@ -212,13 +149,6 @@ public abstract class Personnage implements Affichable {
         }
     }
 
-    public int getPointsDeVie() {
-        return m_pointsDeVie;
-    }
-
-    public int getInitiative() {
-       return m_initiative;
-    }
 
     @Override
     public String getAffichage() {
@@ -242,4 +172,92 @@ public abstract class Personnage implements Affichable {
         this.x = x;
         this.y = y;
     }
+
+    @Override
+    public String getNom() {
+        return m_nom;
+    }
+
+    @Override
+    public int getForce() {
+        return m_force;
+    }
+
+    @Override
+    public int getDexterite() {
+        return m_dexterite;
+    }
+
+    @Override
+    public int getClasseArmure() {
+        return m_armureEquipee.getClasseArmure();
+    }
+
+    @Override
+    public int getPointsDeVie() {
+        return m_pointsDeVie;
+    }
+
+    @Override
+    public int getPorteeAttaque() {
+        if (m_armeEquipee == null) {
+            System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
+            return 0;
+        }
+
+        return m_armeEquipee.getPortee();
+    }
+
+    @Override
+    public int getDegatsAttaque() {
+        if (m_armeEquipee == null) {
+            System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
+            return 0;  // Si pas d'arme, pas d'attaque
+        }
+        String formule = m_armeEquipee.getDegats();
+        String[] parts = formule.split("d");
+        int nbDes = Integer.parseInt(parts[0]); // Nombre de dés
+        int faces = Integer.parseInt(parts[1]); // Nombre de faces du dé
+
+        int totalDegats = 0;
+        Random rnd = new Random();
+
+        // Lancer les dés
+        for (int i = 0; i < nbDes; i++) {
+            totalDegats += rnd.nextInt(faces) + 1;
+        }
+
+        return totalDegats;
+    }
+
+    @Override
+    public void subirDegats(int degats) {
+        m_pointsDeVie -= degats;
+        if (m_pointsDeVie <= 0) {
+            System.out.println(m_nom + " est **vaincu** !");
+        }
+        System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + m_pointsDeVie);
+    }
+
+    @Override
+    public void setInitiative(int initiative) {
+        this.m_initiative = initiative;
+    }
+
+    @Override
+    public int getInitiative() {
+        return m_initiative;
+    }
+
+    @Override
+    public String getType() {
+        return "m";
+    }
+
+    public Arme getArmeEquipee() {
+        return m_armeEquipee;
+    }
+
+
+
 }

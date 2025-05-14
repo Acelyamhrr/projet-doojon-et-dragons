@@ -1,7 +1,8 @@
 package monstres;
 import donjon.Affichable;
+import donjon.Combattants;
 
-public class Monstre implements Affichable{
+public class Monstre implements Affichable, Combattants {
     private String m_nom;
     private int porteeAttaque;
     private int degatsAttaque;
@@ -13,7 +14,6 @@ public class Monstre implements Affichable{
     private int initiative;
 
     private int x, y;
-
 
     public Monstre(String nom, int porteeAttaque, int degatsAttaque,
                    int pointsDeVie, int vitesse, int force, int dexterite, int classeArmure, int initiative) {
@@ -27,19 +27,6 @@ public class Monstre implements Affichable{
         this.classeArmure = classeArmure;
         this.initiative = initiative;
     }
-
-    public void attaquer(String cible) {
-        System.out.println(m_nom + " attaque " + cible + " avec une portée de " + porteeAttaque + " et inflige " + degatsAttaque + " dégâts !");
-    }
-
-    public void seDeplacer(int distance) {
-        System.out.println(m_nom + " se déplace de " + distance + " mètres.");
-    }
-    
-    public String getNom() {
-        return m_nom;
-    }
-
 
     @Override
     public String getAffichage() {
@@ -59,5 +46,65 @@ public class Monstre implements Affichable{
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;
+    }
+
+
+    @Override
+    public String getNom() {
+        return m_nom;
+    }
+
+    @Override
+    public int getForce() {
+        return force;
+    }
+
+    @Override
+    public int getDexterite() {
+        return dexterite;
+    }
+
+    @Override
+    public int getClasseArmure() {
+        return classeArmure;
+    }
+
+    @Override
+    public int getPointsDeVie() {
+        return pointsDeVie;
+    }
+
+    @Override
+    public int getPorteeAttaque() {
+        return porteeAttaque;
+    }
+
+    @Override
+    public int getDegatsAttaque() {
+        return degatsAttaque;
+    }
+
+    @Override
+    public void subirDegats(int degats) {
+        pointsDeVie -= degats;
+        if (pointsDeVie <= 0) {
+            System.out.println(m_nom + " est **vaincu** !");
+        }
+        System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + pointsDeVie);
+    }
+
+    @Override
+    public void setInitiative(int initiative) {
+        this.initiative = initiative;
+    }
+
+    @Override
+    public int getInitiative() {
+        return initiative;
+    }
+
+    @Override
+    public String getType() {
+        return "m";
     }
 }

@@ -3,6 +3,7 @@ import equipements.*;
 import monstres.Dragon;
 import monstres.Gobelin;
 import monstres.Monstre;
+import personnages.Personnage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +40,7 @@ public class Donjon {
     /**
      * Mise en place automatique d'une partie complète
      */
-    public void miseEnPlaceAleatoire() {
+    public void miseEnPlaceAleatoire(ArrayList<Personnage> personnages){
 
         // Obstacles aléatoires
         int nbObstacle = (carte.getHauteur() * carte.getLargeur()) / 10;        // 10% de la carte
@@ -65,6 +66,14 @@ public class Donjon {
             ajouterEntite(m2);
         }
 
+        // ajouter les personnages
+        for (Personnage p : personnages) {
+            pos = trouverCaseLibre();
+            if (pos != null) {
+                p.setPosition(pos[0], pos[1]);
+                ajouterEntite(p);
+            }
+        }
         // Ajouter 2 équipements
         for (int i = 1; i <= 2; i++) {
             Equipement e = new Arme("épée longue");

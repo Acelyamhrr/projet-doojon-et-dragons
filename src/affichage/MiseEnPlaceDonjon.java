@@ -58,9 +58,6 @@ public class MiseEnPlaceDonjon {
 
     }
 
-
-
-
     public void placerPersonnages() {
         Scanner scanner = new Scanner(System.in);
         AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
@@ -101,10 +98,5 @@ public class MiseEnPlaceDonjon {
             tour++;
         }
     }
-
-
-
-
-
 }
 

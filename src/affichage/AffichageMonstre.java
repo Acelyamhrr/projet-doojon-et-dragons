@@ -23,12 +23,10 @@ public class AffichageMonstre {
 
     // Configuration des monstres pour le maitre du jeux
     public ArrayList<Monstre> creerMonstres() {
-        System.out.println("********************************************************************************\nConfiguration des monstres\n********************************************************************************");
         ArrayList<Monstre> monstres = new ArrayList<>();
-
         boolean continuer = true;
 
-
+        System.out.println("********************************************************************************\nConfiguration des monstres\n********************************************************************************");
         while (continuer) {
             String nom = "";
             boolean saisieValidee = false;
@@ -61,12 +59,10 @@ public class AffichageMonstre {
                     System.out.println("Erreur : Veuillez entrer un nombre valide");
                 }
             }while(!saisieValidee);
-
             System.out.print("Créer un autre monstre ? (o/n) : ");
             String reponse = scanner.nextLine().trim().toLowerCase();
             continuer = reponse.equals("o");
             System.out.println();
-
         }
          return monstres;
     }
@@ -104,7 +100,6 @@ public class AffichageMonstre {
                 System.out.println("Les coordonnées sont en dehors de la carte veuillez réessayer");
             }
         }
-
     }
 
     private Monstre ajouterDragon(){

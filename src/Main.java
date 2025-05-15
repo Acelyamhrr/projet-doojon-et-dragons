@@ -1,53 +1,25 @@
+import affichage.*;
+import monstres.Monstre;
 import personnages.*;
 
-import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
-    public static void main(String args[]){
-        System.out.println("Bienvenue dans DOOnjon et Dragons");
+    public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        System.out.println("********************************************************************************");
+        System.out.println("Création de la partie");
+        System.out.println("********************************************************************************");
+        System.out.println("BIENVENUE DANS DONJON ET DRAGONS !");
 
-        // choix du nom
-        System.out.println("Entrez le nom de votre personnage : ");
-        String nom = scanner.nextLine();
+        ArrayList<Personnage> personnages = new ArrayList<>();
+        ArrayList<Monstre> monstres = new ArrayList<>();
 
-        // choix de la race
-        System.out.println("\nChoisissez une race : \n1-Humain \n2-Nain \n3-Elfe \n4-Halfelin\n>");
+        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(null, personnages, monstres, null);
+        miseEnPlace.generationComplete();
 
-        Race race = null;
-        while (race == null) {
-            int choix = scanner.nextInt();
-            switch (choix) {
-                case 1 -> race = Race.HUMAIN;
-                case 2 -> race = Race.NAIN;
-                case 3 -> race = Race.ELFE;
-                case 4 -> race = Race.HALFELIN;
-                default -> System.out.println("Choix invalide. Entrez un nombre entre 1 et 4 : ");
-            }
-        }
-
-        // choix de la classe
-        Personnage personnage = null;
-
-        while (personnage == null) {
-            System.out.println("\nChoisissez une classe :\n1-Guerrier \n2-Clerc \n3-Magicien \n4-Roublard\n>");
-            int choix = scanner.nextInt();
-            System.out.println("\n");
-
-            switch (choix) {
-                case 1 -> personnage = new Guerrier(nom, race);
-                case 2 -> personnage = new Magicien(nom, race);
-                case 3 -> personnage = new Clerc(nom, race);
-                case 4 -> personnage = new Roublard(nom, race);
-                default -> System.out.println("Choix invalide. Réessayez : ");
-            }
-        }
-
-        // affichage du personnage
-        System.out.println("\nPersonnage créé avec succès !");
-        System.out.println("\n" + personnage);
-        scanner.close();
-
+        System.out.println("\n********************************************************************************");
+        System.out.println("La partie est terminée !");
+        System.out.println("********************************************************************************");
     }
 }

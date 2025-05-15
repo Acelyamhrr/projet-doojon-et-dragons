@@ -1,32 +1,52 @@
 package equipements;
 
-public abstract class Equipement {
-    private String nom;
-    private int bonusAttaque;   // pour armes
-    private int bonusDefense;   // pour armures
+import donjon.Affichable;
 
-    public Equipement(String nom, int bonusAttaque, int bonusDefense) {
-        this.nom = nom;
-        this.bonusAttaque = bonusAttaque;
-        this.bonusDefense = bonusDefense;
+public abstract class Equipement implements Affichable {
+    private final String m_nom;
+
+    private int x, y;
+
+    public Equipement(String nom) {
+        this.m_nom = nom;
     }
 
     public String getNom() {
-        return nom;
+        return m_nom;
     }
 
-    public int getBonusAttaque() {
-        return bonusAttaque;
-    }
-
-    public int getBonusDefense() {
-        return bonusDefense;
-    }
+    public abstract String getTypeEquipement();
 
     @Override
     public String toString() {
-        return nom + " (Attaque: " + bonusAttaque + ", Défense: " + bonusDefense + ")";
+        return m_nom;
     }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public String getAffichage() {
+        return " # ";
+    }
+
+    public String getType() {
+        return "eq";
+    }
+
+    public int getModificateurVitesse() {
+        return 0; // pas de modificateur de vitesse par défaut
+    }
+
 
 
 }

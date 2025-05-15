@@ -38,7 +38,15 @@ public class Case {
      */
     public String getAffichage() {
         if (obstacle) return "[ ]";
-        if (contenu != null) return contenu.getAffichage();
+
+        if (contenu != null) {
+            // Si c’est un personnage ou monstre, on affiche ça en priorité
+            String type = contenu.getType();
+            if (type.equals("p") || type.equals("m")) {
+                return contenu.getAffichage();
+            }
+            return contenu.getAffichage();
+        }
         return " . ";
     }
 

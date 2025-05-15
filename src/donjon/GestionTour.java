@@ -62,7 +62,7 @@ public class GestionTour {
                 // Vérifie qu'on reste dans la carte
                 if (carte.dansLimites(nx,ny)) {
                     Case c = carte.getCase(nx, ny);
-                    if (c.estLibre() && c.getContenu().getType() == "eq") {
+                    if (!c.estObstacle() && (c.getContenu() == null || c.getContenu().getType().equals("eq"))) {
                         casesAccessibles.add(new int[]{nx, ny});
                         System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
                     }
@@ -90,11 +90,54 @@ public class GestionTour {
             System.out.println("Déplacement invalide !");
             return;
         }
-        carte.getCase(x,y).retirerCombattant();
-        combattant.setPosition(choixX, choixY);
-        carte.ajouterAffichable(combattant);
 
-        System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
+        Case caseChoisie = carte.getCase(choixX, choixY);
+        Affichable contenu = caseChoisie.getContenu();
+
+        if (contenu != null && contenu.getType().equals("eq")) {
+            System.out.println("La case où vous voulez aller contient un équipement : " + contenu.getAffichage());
+            System.out.println("Voulez-vous l'équiper ? (O/N) : ");
+            String reponse = scanner.next();
+
+            if (reponse.equals("O") || reponse.equals("o")) {
+                if (combattant.getType().equals("p")) {
+                    Personnage p = (Personnage) combattant;
+                    Equipement equipement = (Equipement) contenu;
+
+                    // On déplace d'abord le personnage
+                    carte.getCase(x, y).retirerCombattant();
+                    combattant.setPosition(choixX, choixY);
+                    carte.ajouterAffichable(combattant);
+
+                    // On ramasse et équipe
+                    p.ajouterEquipement(equipement);
+                    p.equiper(equipement);
+
+                    // On vide la case de l'équipement
+                    caseChoisie.vider();
+
+                    System.out.println(p.getNom() + " a équipé " + equipement.getNom() + " et a dépensé une action.");
+                } else if (combattant.getType().equals("m")) {
+                    System.out.println("Seuls les personnages peuvent équiper des objets.");
+                    // déplacement simple sans équipement
+                    carte.getCase(x, y).retirerCombattant();
+                    combattant.setPosition(choixX, choixY);
+                    carte.ajouterAffichable(combattant);
+                }
+            } else {
+                // Refuse d'équiper, déplacement simple
+                carte.getCase(x, y).retirerCombattant();
+                combattant.setPosition(choixX, choixY);
+                carte.ajouterAffichable(combattant);
+                System.out.println(combattant.getNom() + " s'est déplacé sans équiper l'objet.");
+            }
+        } else {
+            carte.getCase(x, y).retirerCombattant();
+            combattant.setPosition(choixX, choixY);
+            carte.ajouterAffichable(combattant);
+            System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
+
+        }
     }
 
     public void attaquer(Combattants attaquant, Combattants cible) {

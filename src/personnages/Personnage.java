@@ -282,7 +282,7 @@ public abstract class Personnage implements Combattants {
 
     @Override
     public String getType() {
-        return "m";
+        return "p";
     }
 
     public Arme getArmeEquipee() {

@@ -1,5 +1,6 @@
 package affichage;
 
+import equipements.Equipement;
 import personnages.*;
 import donjon.*;
 
@@ -60,7 +61,60 @@ public class    AffichagePersonnage {
                 }
             }
 
+            // choix des équipement a équiper
+            System.out.println("\nChoisissez votre équipement de départ :");
 
+            ArrayList<Equipement> equipements = personnage.getEquipements();
+            ArrayList<Equipement> armes = new ArrayList<>();
+            ArrayList<Equipement> armures = new ArrayList<>();
+
+            for (Equipement e : equipements) {
+                if (e.getTypeEquipement().equals("Arme")) {
+                    armes.add(e);
+                } else if (e.getTypeEquipement().equals("Armure")) {
+                    armures.add(e);
+                }
+            }
+
+            // Choix de l'arme
+            if (!armes.isEmpty()) {
+                System.out.println("\nArmes disponibles :");
+                for (int i = 0; i < armes.size(); i++) {
+                    System.out.println((i + 1) + ". " + armes.get(i));
+                }
+                System.out.print("Quelle arme souhaitez-vous équiper ? (numéro) : ");
+                int choixArme = scanner.nextInt() - 1;
+                scanner.nextLine();
+
+                if (choixArme >= 0 && choixArme < armes.size()) {
+                    personnage.equiper(armes.get(choixArme));
+                    System.out.println("Arme équipée : " + armes.get(choixArme).getNom());
+                } else {
+                    System.out.println("Aucune arme équipée.");
+                }
+            } else {
+                System.out.println("Aucune arme disponible.");
+            }
+
+            // Choix de l'armure
+            if (!armures.isEmpty()) {
+                System.out.println("\nArmures disponibles :");
+                for (int i = 0; i < armures.size(); i++) {
+                    System.out.println((i + 1) + ". " + armures.get(i));
+                }
+                System.out.print("Quelle armure souhaitez-vous équiper ? (numéro) : ");
+                int choixArmure = scanner.nextInt() - 1;
+                scanner.nextLine();
+
+                if (choixArmure >= 0 && choixArmure < armures.size()) {
+                    personnage.equiper((equipements.Armure) armures.get(choixArmure));
+                    System.out.println("Armure équipée : " + armures.get(choixArmure).getNom());
+                } else {
+                    System.out.println("Aucune armure équipée.");
+                }
+            } else {
+                System.out.println("Aucune armure disponible.");
+            }
 
             // ajt personnage a la liste
             personnages.add(personnage);

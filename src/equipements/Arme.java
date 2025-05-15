@@ -62,11 +62,7 @@ public class Arme extends Equipement {
     public boolean estDistance() {
         return m_estDistance;
     }
-
-    public int getBonusForce() {
-        return m_estArmeDeGuerrem_ ? 4 : 0;
-    }
-
+    
     @Override
     public int getModificateurVitesse() {
         return m_estArmeDeGuerrem_ ? 2 : 0;

@@ -16,6 +16,7 @@ public class MiseEnPlaceDonjon {
     private final ArrayList<Personnage> personnages;
     private final ArrayList<Monstre> monstres;
     private final Random random;
+    private Scanner scanner = new Scanner(System.in);
 
     public MiseEnPlaceDonjon(Donjon donjon, ArrayList<Personnage> personnages, ArrayList<Monstre> monstres,Carte carte) {
         this.donjon = donjon;
@@ -26,76 +27,92 @@ public class MiseEnPlaceDonjon {
     }
 
     public void initialiserDeroulement(ArrayList<Personnage> personnages){
-        int tour = 0;
-        Scanner scanner = new Scanner(System.in);
+        try {
 
-        // 1 creation de la carte
-        AffichageCarte affichageCarte = new AffichageCarte(scanner);
-        Donjon donjon = affichageCarte.afficherMap();  // contient la carte
-        Carte carte = donjon.getCarte();
-        // 2 placement des obstacles
-        AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
-        afficherObstacle.affichePlacerObstacle();
+            // 1 creation de la carte
+            AffichageCarte affichageCarte = new AffichageCarte(scanner);
+            Donjon donjon = affichageCarte.afficherMap();  // contient la carte
+            Carte carte = donjon.getCarte();
 
-        AffichageEquipement affichageEquipement = new AffichageEquipement(scanner, donjon, carte);
-        affichageEquipement.afficherPlacerArme();
-        affichageEquipement.afficherPlacerArmure();
-        // 4 creation des monstres
-        AffichageMonstre affichageMonstre = new AffichageMonstre(scanner, donjon, carte);
-        ArrayList<Monstre> monstres = affichageMonstre.creerMonstres();
-        // 5 placement des persos et monstres
-        MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages, monstres, carte);
-        miseEnPlace.placerPersonnages();
-        miseEnPlace.placerMonstres();
-        // 4 afficher le donjon
-        donjon.afficher();
+            // 2 placement des obstacles
+            AfficherObstacle afficherObstacle = new AfficherObstacle(scanner, donjon, carte);
+            afficherObstacle.affichePlacerObstacle();
 
-        // 7. Lancement de la partie (combat tour par tour)
+            AffichageEquipement affichageEquipement = new AffichageEquipement(scanner, donjon, carte);
+            affichageEquipement.afficherPlacerArme();
+            affichageEquipement.afficherPlacerArmure();
 
-         // 8 Lancement de la partie
-        AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
-        affichagePartie.demarrerPartie();
+            // 4 creation des monstres
+            AffichageMonstre affichageMonstre = new AffichageMonstre(scanner, donjon, carte);
+            ArrayList<Monstre> monstres = affichageMonstre.creerMonstres();
 
+            // 5 placement des persos et monstres
+            MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(donjon, personnages, monstres, carte);
+            miseEnPlace.placerPersonnages();
+            miseEnPlace.placerMonstres();
+
+            // 4 afficher le donjon
+            donjon.afficher();
+
+            // 7. Lancement de la partie (combat tour par tour)
+            AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
+            affichagePartie.demarrerPartie();
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors de l'initialisation de la partie : " + e.getMessage());
+        }
     }
 
     public void placerPersonnages() {
-        Scanner scanner = new Scanner(System.in);
-        AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
-        for (Personnage p : personnages) {
-            affichage.afficherPlacerPersonnage(p);
+        try {
+            AffichagePersonnage affichage = new AffichagePersonnage(scanner, donjon, carte);
+            for (Personnage p : personnages) {
+                affichage.afficherPlacerPersonnage(p);
+            }
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors du placement des personnages : " + e.getMessage());
         }
     }
 
     public void placerMonstres(){
-        Scanner scanner = new Scanner(System.in);
-        AffichageMonstre affichage = new AffichageMonstre(scanner, donjon, carte);
-        for (Monstre m : monstres) {
-            affichage.afficherPlacerMonstres(m);
+        try {
+            AffichageMonstre affichage = new AffichageMonstre(scanner, donjon, carte);
+            for (Monstre m : monstres) {
+                affichage.afficherPlacerMonstres(m);
+            }
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors du placement des monstres : " + e.getMessage());
         }
     }
 
     public void generationComplete(){
-        Scanner scanner = new Scanner(System.in);
-        AffichageCarte affichage = new AffichageCarte(scanner);
-        AffichagePersonnage affichagePersonnage = new AffichagePersonnage(scanner, donjon, carte);
-        ArrayList<Personnage> personnages = affichagePersonnage.afficher();
+        try {
+            AffichageCarte affichage = new AffichageCarte(scanner);
+            AffichagePersonnage affichagePersonnage = new AffichagePersonnage(scanner, donjon, carte);
+            ArrayList<Personnage> personnages = affichagePersonnage.afficher();
 
-        int tour = 0;
-        while(tour < 3){
-            if(affichage.genereationAutomatique()){
-                AffichageCarte affichageCarte = new AffichageCarte(scanner);
-                Donjon donjon = affichageCarte.afficherMap();  // contient la carte
-                Carte carte = donjon.getCarte();
-                ArrayList<Monstre> monstres = donjon.miseEnPlaceAleatoire(personnages);
+            int tour = 0;
+            while (tour < 3) {
+                if (affichage.genereationAutomatique()) {
+                    AffichageCarte affichageCarte = new AffichageCarte(scanner);
+                    Donjon donjon = affichageCarte.afficherMap();  // contient la carte
+                    Carte carte = donjon.getCarte();
+                    ArrayList<Monstre> monstres = donjon.miseEnPlaceAleatoire(personnages);
 
-                  // 8 Lancement de la partie
-                AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
-                affichagePartie.demarrerPartie();
+                    // 8 Lancement de la partie
+                    AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
+                    affichagePartie.demarrerPartie();
 
-            }else{
-                initialiserDeroulement(personnages);
+                } else {
+                    initialiserDeroulement(personnages);
+                }
+                tour++;
             }
-            tour++;
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors de la génération complète du donjon : " + e.getMessage());
         }
     }
 }

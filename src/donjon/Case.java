@@ -6,7 +6,8 @@ package donjon;
 public class Case {
     private boolean obstacle = false;
     private Affichable contenu;     // qu'est ce qui est sur la case ? (perso, objet ...)
-
+    private Affichable nonVisible;
+    
     public Case() {
     }
 
@@ -23,6 +24,10 @@ public class Case {
 
     public void placerContenu(Affichable a) {
         contenu = a;
+    }
+
+    public void placerNonVisible(Affichable a) {
+        this.nonVisible = a;
     }
 
     public void vider() {
@@ -52,6 +57,7 @@ public class Case {
     public Affichable getContenu() {
         return contenu;
     }
+    public Affichable getNonVisible() {return nonVisible;}
 
     public boolean estObstacle() {
         return obstacle;

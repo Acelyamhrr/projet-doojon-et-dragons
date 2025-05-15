@@ -33,10 +33,10 @@ public class AffichageMonstre {
             int choix = 0;
             do {
                 try {
-                    System.out.print("Entrez l'espèce du monstre \n1) Dragon \n2) Gobelin \n3) customiser votre monstre \n => ");
+                    System.out.print("Entrez l'espèce du monstre \n1) Dragon \n2) Gobelin \n3) customiser votre monstre \n4) Afficher les fiches de Dragon et Gobelin => ");
                     choix = scanner.nextInt();
                     scanner.nextLine();
-                    if (choix < 1 || choix > 3) {
+                    if (choix < 1 || choix > 4) {
                         System.out.println("Veuillez entrer un nombre entre 1 et 3");
                     } else {
                         saisieValidee = true;
@@ -53,6 +53,7 @@ public class AffichageMonstre {
                         case 1 -> {monstres.add(ajouterDragon());}
                         case 2 -> {monstres.add(ajouterGobelin());}
                         case 3 -> { monstres.add(ajouterNouveauMonstre());}
+                        case 4 -> {afficherMenuMonstre();}
                     }
                     saisieValidee = true;
                 }catch (Exception e){
@@ -155,5 +156,45 @@ public class AffichageMonstre {
             saisieValidee = true;
         }
         return monstre;
+    }
+
+    public void afficherMenuMonstre() {
+        System.out.println("Tapez 'x' pour afficher les caractéristiques d'un Dragon et d'un Gobelin.");
+        String rep = scanner.next();
+        scanner.nextLine();
+
+        if (rep.equals("x")) {
+            Dragon dragon = new Dragon("Dragon");
+            Gobelin gobelin = new Gobelin("Gobelin");
+            afficherFiche(dragon);
+            afficherFiche(gobelin);
+        }
+    }
+
+    private void afficherFiche(Monstre monstre) {
+        String nom = monstre.getNom();
+        int pv = monstre.getPointsDeVie();
+        int attaque = monstre.getDegatsAttaque();
+        int portee = monstre.getPorteeAttaque();
+        int defense = monstre.getDexterite();
+        int vitesse = monstre.getVitesse();
+        int force = monstre.getForce();;
+        int classe = monstre.getClasseArmure();
+
+        String encadre =
+                        "+---------------------------+\n" +
+                        String.format("| %-25s |\n", nom.toUpperCase()) +
+                        "+---------------------------+\n" +
+                        String.format("| PV       : %-13d |\n", pv) +       // chaine dont la longueur totale est de 12
+                        String.format("| Attaque  : %-13d |\n", attaque) +
+                        String.format("| Portée   : %-13d |\n", portee) +
+                        String.format("| Défense  : %-13d |\n", defense) +
+                        String.format("| Vitesse  : %-13s |\n", vitesse) +
+                        String.format("| Force    : %-13s |\n", force) +
+                        String.format("| Classe   : %-13s |\n", classe) +
+
+                        "+---------------------------+\n";
+
+        System.out.println(encadre);
     }
 }

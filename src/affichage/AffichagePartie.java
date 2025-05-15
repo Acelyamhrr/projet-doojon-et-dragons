@@ -7,6 +7,10 @@ import monstres.Monstre;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Classe pour gerer la boucle de jeu (les parties)
+ * Gère les tours des personnages et des monstres, les actions possibles, et l'affichage
+ */
 public class AffichagePartie {
     private Scanner scanner;
     private Donjon donjon;
@@ -22,13 +26,15 @@ public class AffichagePartie {
         this.monstres = monstres;
     }
 
+    /**
+     * Lance la partie, affiche le donjon et gère les tours jusqu'à la fin du donjon.
+     */
     public void demarrerPartie() {
         ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
         tousLesCombattants.addAll(personnages);
         tousLesCombattants.addAll(monstres);
 
         GestionTour gestionTour = new GestionTour(tousLesCombattants, carte, scanner);
-
         boolean partieEnCours = true;
 
         System.out.println("\n=== Début du tour ===");
@@ -36,101 +42,138 @@ public class AffichagePartie {
 
         while (partieEnCours) {
             Combattants combattant = gestionTour.getCombattantActuel();
-
-            System.out.println("\n----------------------------------------");
-            System.out.println("C'est au tour de : " + combattant.getNom());
-            System.out.println("Points de vie : " + combattant.getPointsDeVie());
-
-            int actionsRestantes = 3;
-            while (actionsRestantes > 0) {
-                System.out.println("Actions restantes : " + actionsRestantes);
-                System.out.println("1. Se déplacer");
-                System.out.println("2. Attaquer");
-                System.out.println("3. Ramasser un équipement");
-                System.out.println("4. S'équiper");
-                System.out.println("5. Fin du tour");
-
-                int choix = scanner.nextInt();
-                scanner.nextLine(); // pour consommer le retour à la ligne
-
-                switch (choix) {
-                    case 1:
-                        gestionTour.seDeplacer(combattant);
-                        actionsRestantes--;
-                        break;
-                    case 2:
-                        Combattants cible = choisirCible(gestionTour, combattant, scanner);
-                        if (cible != null) {
-                            gestionTour.attaquer(combattant, cible);
-                            actionsRestantes--;
-                        }
-                        break;
-                    case 3:
-                        if (combattant.getType().equals("p")) {
-                            Personnage p = (Personnage) combattant;
-                            int x = p.getX();
-                            int y = p.getY();
-                            Case c = carte.getCase(x,y);
-                            Affichable contenu = c.getContenu();
-
-                            if (contenu != null && contenu.getType().equals("eq")) {
-                                Equipement e = (Equipement) contenu;
-                                gestionTour.ramasserEquipement(p, e);
-                                carte.viderCase(x,y);
-                            }
-                            else {
-                                gestionTour.ramasserEquipement(p,null);
-                            }
-
-                            actionsRestantes--;
-                        }
-                        else {
-                            System.out.println("Les monstres ne ramassent pas d’équipement.");
-                        }
-                        break;
-                    case 4:
-                        if (combattant.getType().equals("p")) {
-                            Personnage p = (Personnage) combattant;
-                            gestionTour.equiper(p);
-                            actionsRestantes--;
-                        }
-                        else {
-                            System.out.println("Les monstres ne s’équipent pas.");
-                        }
-                        break;
-                    case 5:
-                        gestionTour.passerAuProchainTour();
-                        break;
-                    default:
-                        System.out.println("Choix invalide.");
-                }
-
-                donjon.afficher();
-            }
-
-            gestionTour.passerAuProchainTour();
-
+            jouerTour(combattant, gestionTour);
             partieEnCours = !verifierFinPartie(gestionTour);
         }
 
-        System.out.println("Fin de la partie !");
+        System.out.println("Fin de la partie");
     }
 
-    // choisir une cible à attaquer parmi les ennemis à portée
+    /**
+     * Gère les actions possibles pendant le tour d'un combattant.
+     * @param combattant Le combattant jouant le tour.
+     * @param gestionTour La classe de gestion des tours.
+     */
+    private void jouerTour(Combattants combattant, GestionTour gestionTour) {
+        System.out.println("\n----------------------------------------");
+        System.out.println("C'est au tour de : " + combattant.getNom());
+        System.out.println("Points de vie : " + combattant.getPointsDeVie());
+
+        int actionsRestantes = 3;
+
+        while (actionsRestantes > 0) {
+            afficherMenu(actionsRestantes);
+            int choix = lireEntier("=>");
+
+            switch (choix) {
+                case 1 -> {
+                    gestionTour.seDeplacer(combattant);
+                    actionsRestantes--;
+                }
+                case 2 -> {
+                    Combattants cible = choisirCible(gestionTour, combattant, scanner);
+                    if (cible != null) {
+                        gestionTour.attaquer(combattant, cible);
+                        actionsRestantes--;
+                    }
+                }
+                case 3 -> {
+                    if (combattant.getType().equals("p")) {
+                        actionsRestantes--;
+                        ramasserEquipement((Personnage) combattant, gestionTour);
+                    } else {
+                        System.out.println("Les monstres ne ramassent pas d’équipement.");
+                    }
+                }
+                case 4 -> {
+                    if (combattant.getType().equals("p")) {
+                        gestionTour.equiper((Personnage) combattant);
+                        actionsRestantes--;
+                    } else {
+                        System.out.println("Les monstres ne s’équipent pas.");
+                    }
+                }
+                case 5 -> {
+                    voirContenuCase();
+                }
+                case 6 -> {
+                    gestionTour.passerAuProchainTour();
+                    return;
+                }
+                default -> {
+                    System.out.println("Choix invalide.");
+                }
+            }
+            donjon.afficher();
+        }
+        gestionTour.passerAuProchainTour();
+    }
+
+    /**
+     * Gerer les erreurs lors des lectures des entiers
+     * @param message
+     * @return
+     */
+    private int lireEntier(String message) {
+        while (true) {
+            try {
+                System.out.print(message);
+                return scanner.nextInt();
+            } catch (Exception e) {
+                System.out.println("Entrée invalide. Veuillez entrer un nombre entier.");
+                scanner.nextLine();
+            }
+        }
+    }
+
+
+    /**
+     * Affiche le menu des actions dispo pour le joueur.
+     * @param actions Nombre d'actions qui reste pour le joueur.
+     */
+    private void afficherMenu(int actions) {
+        System.out.println("Actions restantes : " + actions);
+        System.out.println("1. Se déplacer");
+        System.out.println("2. Attaquer");
+        System.out.println("3. Ramasser un équipement");
+        System.out.println("4. S'équiper");
+        System.out.println("5. Voir le contenu d'une case (vos actions restantes ne seront pas décrémentées)");
+        System.out.println("6. Fin du tour");
+    }
+
+    /**
+     * Permet à un perso de ramasser un équipement présent sur sa case.
+     * @param perso Le perso actif
+     * @param gestionTour Gestion du tour
+     */
+    private void ramasserEquipement(Personnage perso, GestionTour gestionTour ) {
+        int x = perso.getX();
+        int y = perso.getY();
+        Case c = carte.getCase(x,y);
+        Affichable contenu = c.getContenu();
+
+        if (contenu != null && contenu.getType().equals("eq")) {
+            Equipement e = (Equipement) contenu;
+            gestionTour.ramasserEquipement(perso, e);
+            carte.viderCase(x,y);
+        }
+        else {
+            gestionTour.ramasserEquipement(perso, null);
+        }
+    }
+
+    /**
+     * Affiche les ennemis à portée et permet de sélectionner une cible pour l'attaque
+     * @param gestionTour Gestion du tour
+     * @param attaquant Qui est en train d'attaquer
+     * @param scanner
+     * @return Cible choisie, ou null si pas de cible valide.
+     */
     private Combattants choisirCible(GestionTour gestionTour, Combattants attaquant, Scanner scanner) {
         System.out.println("Choisissez une cible à attaquer :");
 
         // recup portée d'attaque de l'attaquant
-        int portee = 0;
-        if (attaquant.getType().equals("p") && ((Personnage)attaquant).getArmeEquipee() != null) {
-            portee = ((Personnage)attaquant).getArmeEquipee().getPortee();
-        }
-        else if (attaquant.getType().equals("m")) {
-            portee = ((Monstre)attaquant).getPorteeAttaque();
-        }
-        else {
-            portee = 1;
-        }
+        int portee = calculerPortee(attaquant);
 
         // Liste des ennemis à portée
         ArrayList<Combattants> ennemis = new ArrayList<>();
@@ -165,9 +208,7 @@ public class AffichagePartie {
             System.out.println((i + 1) + ". " + e.getNom() + " (PV: " + e.getPointsDeVie() + ", Pos: " + e.getX() + "," + e.getY() + ")");
         }
 
-        System.out.print("Votre choix : ");
-        int choix = scanner.nextInt();
-        scanner.nextLine();
+        int choix = lireEntier("=>");
 
         if (choix >= 1 && choix <= ennemis.size()) {
             return ennemis.get(choix - 1);
@@ -177,6 +218,25 @@ public class AffichagePartie {
         }
     }
 
+    /**
+     * Calcule la portée d'attaque du combattant par rapport aux types ...
+     * @param attaquant Celui qui attaque
+     * @return Portee max de son attaque
+     */
+    private int calculerPortee(Combattants attaquant) {
+      if (attaquant.getType().equals("p") && ((Personnage) attaquant).getArmeEquipee() != null) {
+            return ((Personnage) attaquant).getArmeEquipee().getPortee();
+      } else if (attaquant.getType().equals("m")) {
+          return ((Monstre) attaquant).getPorteeAttaque();
+      }
+      return 1;   // par défaut
+    }
+
+    /**
+     * Vérifie si la partie est finis
+     * @param gestionTour Gestion de la partie
+     * @return true si la partie est finis, sinon false.
+     */
     private boolean verifierFinPartie(GestionTour gestionTour) {
         boolean personnagesVivants = false;
         boolean monstresVivants = false;
@@ -203,4 +263,66 @@ public class AffichagePartie {
 
         return false;
     }
+
+    /**
+     * Affiche le contenu visible ET non-visible d'une case donnée en param
+     * NE CONSOMME PAS D4ACTIONS
+     */
+    private void voirContenuCase() {
+        int x, y;
+
+        while (true) {
+            x = lireEntier("Entrez la ligne : ");
+            y = lireEntier("Entrez la colonne : ");
+
+            if (carte.dansLimites(x, y)) {
+                break;
+            }
+            System.out.println("COORDONNÉES HORS LIMITES. Veuillez réessayer.");
+        }
+
+        // Une fois les coordonnées valides saisies, on affiche le contenu
+        Case c = carte.getCase(x, y);
+        System.out.println("Contenu de la case (" + x + "," + y + ") :");
+
+
+        boolean vide = true;
+
+        Affichable contenu = c.getContenu();
+        if (c.getContenu() != null) {
+            System.out.println("- " + contenu.getType());
+            vide = false;
+        }
+
+        Affichable contenuInvisible = c.getNonVisible();
+        if (contenuInvisible != null) {
+            System.out.println("- " + contenuInvisible.getType());
+            vide = false;
+        }
+        if (vide) {
+            System.out.println("La case est vide.");
+        }
+    }
+
+    /**
+     * pour savoir si ce sont les persos qui ont remportés la partie.
+     * @return true si victoire des personnages, false sinon.
+     */
+    public boolean getGagnant() {
+        boolean personnagesVivants = false;
+        boolean monstresVivants = false;
+        for (Personnage p : personnages) {
+            if (!p.estMort()) {
+                personnagesVivants = true;
+            }
+        }
+        for (Monstre m : monstres) {
+            if (!m.estMort()) {
+                monstresVivants = true;
+            }
+        }
+        // Victoire des personnages si au moins 1 personnage vivant et 0 monstre vivant
+        return personnagesVivants && !monstresVivants;
+    }
+
 }

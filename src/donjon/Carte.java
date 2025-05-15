@@ -58,6 +58,7 @@ public class Carte {
         // si la case contient un équipement et on place un combattant
         if (c.getContenu() != null && c.getContenu().getType().equals("eq") && (a.getType().equals("m") || (a.getType().equals("p")))){
             this.nonVisible = c.getContenu();       // on stocke l'équipement dans nonVisible
+            c.placerNonVisible(nonVisible);
             c.vider();
         }
 

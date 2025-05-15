@@ -15,22 +15,11 @@ public class Main {
         System.out.println("********************************************************************************");
         System.out.println("BIENVENUE DANS DONJON ET DRAGONS !");
 
-
         ArrayList<Personnage> personnages = new ArrayList<>();
         ArrayList<Monstre> monstres = new ArrayList<>();
 
         MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(null, personnages, monstres, null);
         miseEnPlace.generationComplete();
-
-
-
-
-
-
-
-
-
-
 
         System.out.println("\n********************************************************************************");
         System.out.println("La partie est terminée !");

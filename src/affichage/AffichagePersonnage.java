@@ -29,7 +29,6 @@ public class    AffichagePersonnage {
             System.out.print("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : ");
             String nom = scanner.next();
             scanner.nextLine();
-
             // choix de la race
             Race race = null;
             while (race == null) {
@@ -44,7 +43,6 @@ public class    AffichagePersonnage {
                     default -> System.out.println("Choix invalide. Entrez un nombre entre 1 et 4 : ");
                 }
             }
-
             // choix de la classe
             Personnage personnage = null;
             while (personnage == null) {
@@ -59,9 +57,6 @@ public class    AffichagePersonnage {
                     default -> System.out.println("Choix invalide. Réessayez : ");
                 }
             }
-
-
-
             // ajt personnage a la liste
             personnages.add(personnage);
 

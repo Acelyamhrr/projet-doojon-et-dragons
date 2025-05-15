@@ -64,7 +64,7 @@ public class GestionTour {
                     Case c = carte.getCase(nx, ny);
                     if (!c.estObstacle() && (c.getContenu() == null || c.getContenu().getType().equals("eq"))) {
                         casesAccessibles.add(new int[]{nx, ny});
-                        System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
+                        System.out.println("- Case disponible : (" + (nx+1) + ", " + (ny+1) + ")");
                     }
                 }
             }
@@ -73,14 +73,19 @@ public class GestionTour {
             System.out.println("Aucune case accessible !");
             return;
         }
-        System.out.print("Entrez la coordonnées X de la case choisie : ");
-        int choixX = scanner.nextInt();
-        System.out.print("Entrez la coordonnées Y de la case choisie : ");
-        int choixY = scanner.nextInt();
+        System.out.print("Entrez la coordonnée de la LIGNE (Y) : ");
+        int ligneUtil = scanner.nextInt();
+        System.out.print("Entrez la coordonnée de la COLONNE (X) : ");
+        int colonneUtil = scanner.nextInt();
+        System.out.println("Coordonnées saisies (après ajustement) : (" + ligneUtil + ", " + colonneUtil + ")");
+
+        // on fait -1
+        int ligne = ligneUtil-1;
+        int colonne = colonneUtil-1;
 
         boolean valide = false;
         for (int[] coord : casesAccessibles) {
-            if (coord[0] == choixX && coord[1] == choixY) {
+            if (coord[0] == ligne && coord[1] == colonne) {
                 valide = true;
                 break;
             }
@@ -91,7 +96,7 @@ public class GestionTour {
             return;
         }
 
-        Case caseChoisie = carte.getCase(choixX, choixY);
+        Case caseChoisie = carte.getCase(ligne, colonne);
         Affichable contenu = caseChoisie.getContenu();
 
         if (contenu != null && contenu.getType().equals("eq")) {
@@ -105,11 +110,11 @@ public class GestionTour {
                     Equipement equipement = (Equipement) contenu;       // on recup l'équipement qu'il y a deja sur la case
 
                     // On vide la case de l'équipement
-                    carte.viderCase(choixX, choixY);
+                    carte.viderCase(ligne, colonne);
 
                     // On déplace d'abord le personnage
                     carte.getCase(x, y).retirerCombattant();
-                    p.setPosition(choixX, choixY);
+                    p.setPosition(ligne, colonne);
                     carte.ajouterAffichable(p);
 
                     // On ramasse et équipe
@@ -121,46 +126,47 @@ public class GestionTour {
                     carte.ajouterAffichable(equipement); // on rajoute l'équipement à la carte en invisible
 
                     System.out.println(p.getNom() + " a équipé " + equipement.getNom() + " et a dépensé une action.");
-                    System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
+                    System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne+1) + ", " + (colonne+1) + ")");
+
                 } else if (combattant.getType().equals("m")) {
                     Monstre m = (Monstre) combattant;
                     Equipement equipement = (Equipement) contenu;
                     System.out.println("Seuls les personnages peuvent équiper des objets.");
 
                     // On vide la case de l'équipement
-                    carte.viderCase(choixX, choixY);
+                    carte.viderCase(ligne, colonne);
 
                     // On déplace d'abord le personnage
                     carte.getCase(x, y).retirerCombattant();
-                    m.setPosition(choixX, choixY);
+                    m.setPosition(ligne, colonne);
                     carte.ajouterAffichable(m);
 
                     // on rajoute le perso à la carte
-                    carte.ajouterAffichable(m);
                     carte.ajouterAffichable(equipement); // on rajoute l'équipement à la carte en invisible
-
                 }
             } else {
                 Combattants c = combattant;
                 Equipement equipement = (Equipement) contenu;
 
                 // On vide la case de l'équipement
-                carte.viderCase(choixX, choixY);
+                carte.viderCase(ligne, colonne);
 
                 // On déplace d'abord le personnage
                 carte.getCase(x, y).retirerCombattant();
-                c.setPosition(choixX, choixY);
-                carte.ajouterAffichable(c);
+                c.setPosition(ligne, colonne);
 
                 // on rajoute le perso à la carte
                 carte.ajouterAffichable(c);
                 carte.ajouterAffichable(equipement); // on rajoute l'équipement à la carte en invisible
+                System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne+1) + ", " + (ligne+1) + ")");
+
             }
-        }else {
+        }
+        else {
             carte.getCase(x, y).retirerCombattant();
-            combattant.setPosition(choixX, choixY);
+            combattant.setPosition(ligne, colonne);
             carte.ajouterAffichable(combattant);
-            System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
+            System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne+1) + ", " + (ligne+1) + ")");
         }
     }
 
@@ -179,7 +185,7 @@ public class GestionTour {
             int bonus = p.getArmeEquipee().estDistance() ? p.getDexterite() : p.getForce();
             int totalAttaque = jetAttaque + bonus;
 
-            System.out.println(p.getNom() + " attaqye " + cible.getNom() + " avec " + p.getArmeEquipee().getNom());
+            System.out.println(p.getNom() + " attaque " + cible.getNom() + " avec " + p.getArmeEquipee().getNom());
             System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
 
             if (totalAttaque >= cible.getClasseArmure()) {
@@ -209,9 +215,7 @@ public class GestionTour {
             } else {
                 System.out.println(m.getNom() + " rate son attaque.");
             }
-
         }
-
     }
 
     public void ramasserEquipement(Personnage personnage, Equipement equipement) {

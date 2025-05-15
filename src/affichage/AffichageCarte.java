@@ -47,4 +47,20 @@ public class AffichageCarte {
         }
         return new Donjon(h,l);
     }
+
+    public Boolean genereationAutomatique(){
+        boolean continuer = true;
+        try{
+            System.out.println("Souhaiter vous généré automatiquement le donjon ? (o/n)");
+            String reponse = scanner.nextLine().trim().toLowerCase();
+            continuer = reponse.equals("o");
+            if(continuer){
+                return true;
+            }
+
+        } catch (Exception e) {
+            System.out.println("Veuillez entreé une réponse valide o/n");
+        }
+        return false;
+    }
 }

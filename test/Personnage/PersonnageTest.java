@@ -5,8 +5,7 @@ import personnages.*;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class PersonnageTest {
@@ -40,11 +39,10 @@ public class PersonnageTest {
     public void testCalculDegatsAttaque() {
         Personnage personnage = new Guerrier("John", Race.HUMAIN);
         Arme arme = new Arme("bâton");
-
         personnage.equiper(arme);
-
         // vérifié si les dégats en fonction de l'arme fonctionne
         int degats = personnage.getDegatsAttaque();
+        assertTrue(degats >= 1 || degats <= 6);
 
     }
 

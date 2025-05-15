@@ -30,18 +30,18 @@ package personnages {
         + equiper(e: Equipement)
         + getAffichage() : String
         + getX() : Integer
-         + getY() : int
-        + setPosition(x: int, y: int) : void
+        + getY() : Integer
+        + setPosition(x: Integer, y: Integer)
         + getNom() : String
-        + getForce() : int
-        + getDexterite() : int
-        + getClasseArmure() : int
-        + getPointsDeVie() : int
-        + getPorteeAttaque() : int
-        + getDegatsAttaque() : int
-        + subirDegats(degats: int) : void
-        + setInitiative(initiative: int) : void
-        + getInitiative() : int
+        + getForce() : Integer
+        + getDexterite() : Integer
+        + getClasseArmure() : Integer
+        + getPointsDeVie() : Integer
+        + getPorteeAttaque() : Integer
+        + getDegatsAttaque() : Integer
+        + subirDegats(degats: Integer)
+        + setInitiative(initiative: Integer)
+        + getInitiative() : Integer
         + getType() : String
         + getArmeEquipee() : Arme
     }

@@ -15,7 +15,6 @@ public class Main {
         System.out.println("********************************************************************************");
         System.out.println("BIENVENUE DANS DONJON ET DRAGONS !");
 
-
         ArrayList<Personnage> personnages = new ArrayList<>();
         ArrayList<Monstre> monstres = new ArrayList<>();
 

@@ -96,47 +96,71 @@ public class GestionTour {
 
         if (contenu != null && contenu.getType().equals("eq")) {
             System.out.println("La case où vous voulez aller contient un équipement : " + contenu.getAffichage());
-            System.out.println("Voulez-vous l'équiper ? (O/N) : ");
+            System.out.println("Voulez-vous l'équiper ? (o/n) : ");
             String reponse = scanner.next();
 
             if (reponse.equals("O") || reponse.equals("o")) {
                 if (combattant.getType().equals("p")) {
-                    Personnage p = (Personnage) combattant;
-                    Equipement equipement = (Equipement) contenu;
+                    Personnage p = (Personnage) combattant;     // on recup le perso qui veux se deplacer sur la case
+                    Equipement equipement = (Equipement) contenu;       // on recup l'équipement qu'il y a deja sur la case
+
+                    // On vide la case de l'équipement
+                    carte.viderCase(choixX, choixY);
 
                     // On déplace d'abord le personnage
                     carte.getCase(x, y).retirerCombattant();
-                    combattant.setPosition(choixX, choixY);
-                    carte.ajouterAffichable(combattant);
+                    p.setPosition(choixX, choixY);
+                    carte.ajouterAffichable(p);
 
                     // On ramasse et équipe
                     p.ajouterEquipement(equipement);
                     p.equiper(equipement);
 
-                    // On vide la case de l'équipement
-                    caseChoisie.vider();
+                    // on rajoute le perso à la carte
+                    carte.ajouterAffichable(p);
+                    carte.ajouterAffichable(equipement); // on rajoute l'équipement à la carte en invisible
 
                     System.out.println(p.getNom() + " a équipé " + equipement.getNom() + " et a dépensé une action.");
+                    System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
                 } else if (combattant.getType().equals("m")) {
+                    Monstre m = (Monstre) combattant;
+                    Equipement equipement = (Equipement) contenu;
                     System.out.println("Seuls les personnages peuvent équiper des objets.");
-                    // déplacement simple sans équipement
+
+                    // On vide la case de l'équipement
+                    carte.viderCase(choixX, choixY);
+
+                    // On déplace d'abord le personnage
                     carte.getCase(x, y).retirerCombattant();
-                    combattant.setPosition(choixX, choixY);
-                    carte.ajouterAffichable(combattant);
+                    m.setPosition(choixX, choixY);
+                    carte.ajouterAffichable(m);
+
+                    // on rajoute le perso à la carte
+                    carte.ajouterAffichable(m);
+                    carte.ajouterAffichable(equipement); // on rajoute l'équipement à la carte en invisible
+
                 }
             } else {
-                // Refuse d'équiper, déplacement simple
+                Combattants c = combattant;
+                Equipement equipement = (Equipement) contenu;
+
+                // On vide la case de l'équipement
+                carte.viderCase(choixX, choixY);
+
+                // On déplace d'abord le personnage
                 carte.getCase(x, y).retirerCombattant();
-                combattant.setPosition(choixX, choixY);
-                carte.ajouterAffichable(combattant);
-                System.out.println(combattant.getNom() + " s'est déplacé sans équiper l'objet.");
+                c.setPosition(choixX, choixY);
+                carte.ajouterAffichable(c);
+
+                // on rajoute le perso à la carte
+                carte.ajouterAffichable(c);
+                carte.ajouterAffichable(equipement); // on rajoute l'équipement à la carte en invisible
             }
-        } else {
+        }else {
             carte.getCase(x, y).retirerCombattant();
             combattant.setPosition(choixX, choixY);
             carte.ajouterAffichable(combattant);
             System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
-
         }
     }
 

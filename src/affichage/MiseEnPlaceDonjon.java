@@ -89,7 +89,8 @@ public class MiseEnPlaceDonjon {
                 AffichageCarte affichageCarte = new AffichageCarte(scanner);
                 Donjon donjon = affichageCarte.afficherMap();  // contient la carte
                 Carte carte = donjon.getCarte();
-                donjon.miseEnPlaceAleatoire(personnages);
+                ArrayList<Monstre> monstres = donjon.miseEnPlaceAleatoire(personnages);
+
                   // 8 Lancement de la partie
                 AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
                 affichagePartie.demarrerPartie();

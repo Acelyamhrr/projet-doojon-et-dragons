@@ -8,7 +8,6 @@ public class Case {
     private Affichable contenu;     // qu'est ce qui est sur la case ? (perso, objet ...)
 
     public Case() {
-
     }
 
     /**

@@ -40,10 +40,13 @@ public class Donjon {
     /**
      * Mise en place automatique d'une partie complète
      */
-    public void miseEnPlaceAleatoire(ArrayList<Personnage> personnages){
+    public ArrayList<Monstre> miseEnPlaceAleatoire(ArrayList<Personnage> personnages){
+
+        ArrayList<Monstre> monstres = new ArrayList<>();
 
         // Obstacles aléatoires
-        int nbObstacle = (carte.getHauteur() * carte.getLargeur()) / 10;        // 10% de la carte
+        int pourcentage = 5;
+        int nbObstacle = (carte.getHauteur() * carte.getLargeur() * pourcentage) / 100;
         for (int i = 0; i<=nbObstacle; i++) {
             int[] pos = trouverCaseLibre();
             if (pos != null) {
@@ -58,6 +61,7 @@ public class Donjon {
             m1.setPosition(pos[0], pos[1]);
             ajouterEntite(m1);
         }
+        monstres.add(m1);
 
         Monstre m2 = new Gobelin("G1");
         pos = trouverCaseLibre();
@@ -65,6 +69,7 @@ public class Donjon {
             m2.setPosition(pos[0], pos[1]);
             ajouterEntite(m2);
         }
+        monstres.add(m2);
 
         // ajouter les personnages
         for (Personnage p : personnages) {
@@ -86,6 +91,7 @@ public class Donjon {
 
         // Afficher
         afficher();
+        return monstres;
     }
 
 

@@ -6,6 +6,7 @@ public class Carte {
     private int hauteur;
     private int largeur;
     private Case[][] grille;
+    private Affichable nonVisible;
 
     // ACCEDER A UNE CASE : case = carte.getCase(5, 2);
     // UTILISER UNE CASE : case.getContenu()
@@ -48,8 +49,20 @@ public class Carte {
     public boolean ajouterAffichable(Affichable a) {
         int x = a.getX();
         int y = a.getY();
-        if (dansLimites(x,y) && grille[x][y].estLibre()) {
-            grille[x][y].placerContenu(a);
+        if (!dansLimites(x,y)) {
+            return false;
+        }
+
+        Case c = grille[x][y];
+
+        // si la case contient un équipement et on place un combattant
+        if (c.getContenu() != null && c.getContenu().getType().equals("eq") && (a.getType().equals("m") || (a.getType().equals("p")))){
+            this.nonVisible = c.getContenu();       // on stocke l'équipement dans nonVisible
+            c.vider();
+        }
+
+        if (c.estLibre()) {
+            c.placerContenu(a);
             return true;
         }
         return false;
@@ -94,4 +107,5 @@ public class Carte {
     public Case getCase(int x, int y) {
         return grille[x][y];
     }
+
 }

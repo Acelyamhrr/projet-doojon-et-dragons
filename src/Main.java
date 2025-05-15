@@ -22,16 +22,6 @@ public class Main {
         MiseEnPlaceDonjon miseEnPlace = new MiseEnPlaceDonjon(null, personnages, monstres, null);
         miseEnPlace.generationComplete();
 
-
-
-
-
-
-
-
-
-
-
         System.out.println("\n********************************************************************************");
         System.out.println("La partie est terminée !");
         System.out.println("********************************************************************************");

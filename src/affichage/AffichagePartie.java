@@ -36,7 +36,7 @@ public class AffichagePartie {
 
         GestionTour gestionTour = new GestionTour(tousLesCombattants, carte, scanner);
         boolean partieEnCours = true;
-
+        afficherDetails();
         System.out.println("\n=== Début du tour ===");
         donjon.afficher();
 
@@ -246,6 +246,7 @@ public class AffichagePartie {
         boolean monstresVivants = false;
 
         for (Combattants c : gestionTour.getCombattants()) {
+
             if (!c.estMort()) {
                 if (c.getType().equals("p")) {
                     personnagesVivants = true;
@@ -366,27 +367,16 @@ public class AffichagePartie {
 
     }
 
-    private void afficherDetailsAffichable(Affichable a) {
-        String type = a.getType();
-
-        switch (type) {
-            case "p" -> {
-                Personnage p = (Personnage) a;
-                System.out.println("Personnage : " + p.getNom() + " (PV restant : " + p.getPointsDeVie() + ")");
-            }
-            case "m" -> {
-                Monstre m = (Monstre) a;
-                System.out.println(m.getType() + " : " + m.getNom() + " (PV restant : " + m.getPointsDeVie() + ")");
-            }
-            case "eq" -> {
-                Equipement eq = (Equipement) a;
-                System.out.println("Équipement : " + eq.getTypeEquipement() + " - " + eq.getNom());
-            }
-            default -> System.out.println("Type inconnu : " + type);
-        }
+    private void afficherDetails(){
+        System.out.println("\n--------------------------- Liste des details de la map ---------------------------");
+        System.out.println("# = arme");
+        System.out.println("@ = armure");
+        System.out.println("Lettre rouge = Monstre (D pour dragon / G pour gobelin)");
+        System.out.println("[ ] pour les obstacles");
+        System.out.println("Les personnages sont représentés par les 3 première lettres de leur nom");
+        System.out.println("\n-----------------------------------------------------------------------------------");
 
     }
-
 
 
 }

@@ -102,41 +102,29 @@ public abstract class Personnage implements Combattants {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== FICHE DU PERSONNAGE ===\n");
-        sb.append("Nom     : ").append(getNom()).append("\n");
-        sb.append("Race    : ").append(m_race).append("\n");
-        sb.append("PV      : ").append(getPointsDeVie()).append("\n");
+        sb.append("Nom     : ").append(m_nom).append("\n");
+        sb.append("Race    : ").append(m_race).append("\n\n");
 
-        sb.append("\n>>> Caractéristiques\n");
-        sb.append("Force     : ").append(getForce()).append("\n");
-        sb.append("Dextérité : ").append(getDexterite()).append("\n");
-        sb.append("Vitesse   : ").append(getVitesse()).append("\n");
-        sb.append("Classe d'Armure : ").append(getClasseArmure()).append("\n");
+        sb.append(">>> Caractéristiques\n");
+        sb.append(txtCaracteristiques).append("\n");
 
-        sb.append("\n>>> Équipement\n");
+        sb.append(">>> Équipement\n");
 
-        sb.append("• Armure équipée : ");
-        if (m_armureEquipee != null) {
-            sb.append(m_armureEquipee.toString()).append("\n");
-        } else {
-            sb.append("aucune\n");
-        }
+        sb.append("• Armure : ");
+        sb.append(m_armureEquipee != null ? m_armureEquipee : "aucune").append("\n");
 
-        sb.append("• Arme équipée : ");
-        if (m_armeEquipee != null) {
-            sb.append(m_armeEquipee.toString()).append("\n");
-        } else {
-            sb.append("aucune\n");
-        }
+        sb.append("• Arme   : ");
+        sb.append(m_armeEquipee != null ? m_armeEquipee : "aucune").append("\n");
 
-        sb.append("\n• Inventaire : ");
+        sb.append("• Inventaire : ");
         boolean aAutresEquipements = false;
         for (Equipement e : m_equipements) {
-            if (e != m_armureEquipee && e != m_armeEquipee) {
+            if (e != m_armeEquipee && e != m_armureEquipee) {
                 if (!aAutresEquipements) {
                     sb.append("\n");
                     aAutresEquipements = true;
                 }
-                sb.append("   - [").append(e.getTypeEquipement()).append("] ").append(e.toString()).append("\n");
+                sb.append("   - [").append(e.getTypeEquipement()).append("] ").append(e).append("\n");
             }
         }
         if (!aAutresEquipements) {
@@ -233,7 +221,7 @@ public abstract class Personnage implements Combattants {
 
     @Override
     public int getClasseArmure() {
-        return (m_armureEquipee != null) ? m_armureEquipee.getClasseArmure() : 0;
+        return m_armureEquipee.getClasseArmure();
     }
 
     @Override
@@ -294,7 +282,7 @@ public abstract class Personnage implements Combattants {
 
     @Override
     public String getType() {
-        return "p";
+        return "m";
     }
 
     public Arme getArmeEquipee() {

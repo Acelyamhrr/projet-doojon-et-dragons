@@ -46,10 +46,18 @@ public class AffichagePersonnage {
                     armures.add(e);
                 }
             }
-            System.out.println("\nChoisissez votre équipement de départ :");
-            choisirEtEquiperArme(personnage, armes, scanner); // Choix de l'arme par défaut
-            choisirEtEquiperArmure(personnage, armures, scanner); // Choix de l'armure par défaut
-            personnages.add(personnage); // ajt personnage à la liste
+            while (true) {
+                try {
+                    System.out.println("\nChoisissez votre équipement de départ :");
+                    choisirEtEquiperArme(personnage, armes, scanner);
+                    choisirEtEquiperArmure(personnage, armures, scanner);
+                    break; // sort de la boucle si tt est bon
+                } catch (Exception e) {
+                    System.out.println("Veuillez réessayer avec des valeurs valides.");
+                    scanner.nextLine();
+                }
+            }
+            personnages.add(personnage);
             // affichage du personnage
             System.out.println("\nPersonnage créé avec succès !");
             System.out.println("\n" + personnage);

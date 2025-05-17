@@ -246,6 +246,7 @@ public class AffichagePartie {
         boolean monstresVivants = false;
 
         for (Combattants c : gestionTour.getCombattants()) {
+
             if (!c.estMort()) {
                 if (c.getType().equals("p")) {
                     personnagesVivants = true;

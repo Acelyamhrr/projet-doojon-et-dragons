@@ -252,45 +252,44 @@ public class GestionTour {
             System.out.println("=== ATTAQUE ===");
 
             int jetAttaque = random.nextInt(20) + 1;
-            int bonus;
-            int totalAttaque;
-            int degats;
+            int bonus = (attaquant.getPorteeAttaque() > 1) ? attaquant.getDexterite() : attaquant.getForce();
+            int totalAttaque = jetAttaque + bonus;
+            int classeArmure = (cible.getClasseArmure() != 0) ? cible.getClasseArmure() : 0;
+
+            System.out.println(attaquant.getNom() + " attaque " + cible.getNom());
+            System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
 
             if (attaquant.getType().equals("p")) {
                 Personnage p = (Personnage) attaquant;
 
                 if (p.getArmeEquipee() == null) {
-                    System.out.println(p.getNom() + " n'a pas d'arme équipée et ne peut pas attaquer !");
+                    System.out.println(p.getNom() + " n'a pas d'arme équipée et ne peut dont pas attaquer!");
                     return;
                 }
 
-                bonus = p.getArmeEquipee().estDistance() ? p.getDexterite() : p.getForce();
-                totalAttaque = jetAttaque + bonus;
+                int degat = p.getArmeEquipee().calculerDegats();
 
-                System.out.println(p.getNom() + " attaque " + cible.getNom() + " avec " + p.getArmeEquipee().getNom());
-                System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
+                if (totalAttaque >= classeArmure) {
+                    cible.subirDegats(degat);
+                    System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degat + " pv.");
 
-                if (totalAttaque >= cible.getClasseArmure()) {
-                    degats = p.getArmeEquipee().calculerDegats();
-                    cible.subirDegats(degats);
-                    System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
+                    if (cible.estMort()) {
+                        retirerCombattant(cible);
+                        carte.viderCase(cible.getX(), cible.getY());
+                    }
+
                 } else {
                     System.out.println(p.getNom() + " rate son attaque.");
                 }
-            } else {
-                Monstre m = (Monstre) attaquant;
-                bonus = (m.getPorteeAttaque() > 1) ? m.getDexterite() : m.getForce();
-                totalAttaque = jetAttaque + bonus;
-
-                System.out.println(m.getNom() + " attaque " + cible.getNom());
-                System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
-
-                if (totalAttaque >= cible.getClasseArmure()) {
-                    degats = m.getDegatsAttaque();
+            }
+            else {
+                int degats = attaquant.getDegatsAttaque();
+                if (totalAttaque >= classeArmure) {
                     cible.subirDegats(degats);
                     System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
-                } else {
-                    System.out.println(m.getNom() + " rate son attaque.");
+                }
+                else {
+                    System.out.println(attaquant.getNom() + " rate son attaque.");
                 }
             }
         }
@@ -382,6 +381,13 @@ public class GestionTour {
             System.out.println("Erreur lors du passage au prochain tour : " + e.getMessage());
         }
 
+    }
+
+    /**
+     * Lorsqu'un perso est mort, il n'est plus dans la liste des combattants
+     */
+    public void retirerCombattant(Combattants c) {
+        combattants.remove(c);
     }
 }
 

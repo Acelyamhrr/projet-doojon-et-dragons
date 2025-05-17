@@ -149,7 +149,7 @@ public class AffichageMonstre {
                             System.out.print("Dégâts de l'attaque : ");
                             int degatsAttaque = scanner.nextInt();
                             scanner.nextLine(); // Consommer le retour de ligne
-                            monstre = new Monstre(nom, porteeAttaque, degatsAttaque, pointsDeVie, vitesse, force, dexterite, classeArmure, initiative);
+                            monstre = new Monstre(nom, "Monstre", porteeAttaque, degatsAttaque, pointsDeVie, vitesse, force, dexterite, classeArmure, initiative);
             }catch (Exception e){
                 System.out.println("Veuillez entrer une valeur valide");
             }

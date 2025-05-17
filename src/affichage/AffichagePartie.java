@@ -57,7 +57,7 @@ public class AffichagePartie {
     private void jouerTour(Combattants combattant, GestionTour gestionTour) {
         System.out.println("\n----------------------------------------");
         System.out.println("C'est au tour de : " + combattant.getNom());
-        System.out.println("Points de vie : " + combattant.getPointsDeVie());
+        System.out.println(combattant.toString());
 
         int actionsRestantes = 3;
 
@@ -97,6 +97,9 @@ public class AffichagePartie {
                     voirContenuCase();
                 }
                 case 6 -> {
+                    afficherFicheCombattant(gestionTour);
+                }
+                case 7 -> {
                     gestionTour.passerAuProchainTour();
                     return;
                 }
@@ -138,7 +141,8 @@ public class AffichagePartie {
         System.out.println("3. Ramasser un équipement");
         System.out.println("4. S'équiper");
         System.out.println("5. Voir le contenu d'une case (vos actions restantes ne seront pas décrémentées)");
-        System.out.println("6. Fin du tour");
+        System.out.println("6. Afficher la fiche d'un combattant (ne consomme pas d'actions");
+        System.out.println("7. Fin du tour");
     }
 
     /**
@@ -282,7 +286,7 @@ public class AffichagePartie {
         }
 
         // Une fois les coordonnées valides saisies, on affiche le contenu
-        Case c = carte.getCase(x, y);
+        Case c = carte.getCase(x-1, y-1);
         System.out.println("Contenu de la case (" + x + "," + y + ") :");
 
 
@@ -324,5 +328,44 @@ public class AffichagePartie {
         // Victoire des personnages si au moins 1 personnage vivant et 0 monstre vivant
         return personnagesVivants && !monstresVivants;
     }
+
+    /**
+     * Afficher la fiche d'un perso au choix
+     */
+    private void afficherFicheCombattant(GestionTour gestionTour) {
+        ArrayList<Combattants> combattants = gestionTour.getCombattants();
+
+        while (true) {
+            try {
+                System.out.println("\n--- Liste des combattants ---");
+                for (int i = 0; i < combattants.size(); i++) {
+                    Combattants c = combattants.get(i);
+                    String type = c.getType().equals("p") ? "Personnage" : "Monstre";
+                    System.out.println((i + 1) + ". " + type + " - " + c.getNom());
+                }
+
+                int choix = lireEntier("Choisissez un combattant (ou 0 pour annuler) : ");
+
+                if (choix == 0) {
+                    System.out.println("Retour au menu.");
+                    return;
+                }
+
+                if (choix >= 1 && choix <= combattants.size()) {
+                    Combattants choisi = combattants.get(choix - 1);
+                    System.out.println("\n--- Fiche du combattant ---");
+                    System.out.println(choisi.toString());
+                    return;
+                } else {
+                    System.out.println("Choix invalide. Veuillez entrer un numéro entre 1 et " + combattants.size() + ".");
+                }
+            } catch (Exception e) {
+                System.out.println("Entrée invalide. Veuillez entrer un numéro valide.");
+                scanner.nextLine();
+            }
+        }
+
+    }
+
 
 }

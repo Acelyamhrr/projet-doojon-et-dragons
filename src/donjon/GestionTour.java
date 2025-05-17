@@ -257,6 +257,8 @@ public class GestionTour {
             System.out.println(attaquant.getNom() + " attaque " + cible.getNom());
             System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
 
+            int degat;
+
             if (attaquant.getType().equals("p")) {
                 Personnage p = (Personnage) attaquant;
 
@@ -265,30 +267,23 @@ public class GestionTour {
                     return;
                 }
 
-                int degat = p.getArmeEquipee().calculerDegats();
+                degat = p.getArmeEquipee().calculerDegats();
+            }
+            else {
+                degat = attaquant.getDegatsAttaque();
+            }
 
-                if (totalAttaque >= classeArmure) {
-                    cible.subirDegats(degat);
-                    System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degat + " pv.");
+            if (totalAttaque >= classeArmure) {
+                cible.subirDegats(degat);
+                System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degat + " pv.");
 
-                    if (cible.estMort()) {
-                        retirerCombattant(cible);
-                        carte.viderCase(cible.getX(), cible.getY());
-                    }
-
-                } else {
-                    System.out.println(p.getNom() + " rate son attaque.");
+                if (cible.estMort()) {
+                    retirerCombattant(cible);
+                    carte.viderCase(cible.getX(), cible.getY());
                 }
             }
             else {
-                int degats = attaquant.getDegatsAttaque();
-                if (totalAttaque >= classeArmure) {
-                    cible.subirDegats(degats);
-                    System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
-                }
-                else {
-                    System.out.println(attaquant.getNom() + " rate son attaque.");
-                }
+                System.out.println(attaquant.getNom() + " rate son attaque.");
             }
         }
         catch (Exception e) {

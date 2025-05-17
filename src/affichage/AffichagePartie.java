@@ -181,8 +181,9 @@ public class AffichagePartie {
 
         // Liste des ennemis à portée
         ArrayList<Combattants> ennemis = new ArrayList<>();
+
         for (Combattants c : gestionTour.getCombattants()) {
-            if (!c.equals(attaquant) && !c.estMort() && !c.getType().equals(attaquant.getType())) {
+            if (!c.equals(attaquant) && !c.estMort()) {
                 // Vérification de la portée
                 int dx = attaquant.getX() - c.getX();
                 int dy = attaquant.getY() - c.getY();

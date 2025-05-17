@@ -228,12 +228,12 @@ public class AffichagePartie {
      * @return Portee max de son attaque
      */
     private int calculerPortee(Combattants attaquant) {
-      if (attaquant.getType().equals("p") && ((Personnage) attaquant).getArmeEquipee() != null) {
+        if (attaquant.getType().equals("p") && ((Personnage) attaquant).getArmeEquipee() != null) {
             return ((Personnage) attaquant).getArmeEquipee().getPortee();
-      } else if (attaquant.getType().equals("m")) {
-          return ((Monstre) attaquant).getPorteeAttaque();
-      }
-      return 1;   // par défaut
+        } else if (attaquant.getType().equals("m")) {
+            return ((Monstre) attaquant).getPorteeAttaque();
+        }
+        return 1;   // par défaut
     }
 
     /**
@@ -286,7 +286,6 @@ public class AffichagePartie {
             System.out.println("COORDONNÉES HORS LIMITES. Veuillez réessayer.");
         }
 
-        // Une fois les coordonnées valides saisies, on affiche le contenu
         Case c = carte.getCase(x-1, y-1);
         System.out.println("Contenu de la case (" + x + "," + y + ") :");
 
@@ -295,13 +294,13 @@ public class AffichagePartie {
 
         Affichable contenu = c.getContenu();
         if (c.getContenu() != null) {
-            System.out.println("- " + contenu.getType());
+            afficherDetailsAffichable(contenu);
             vide = false;
         }
 
         Affichable contenuInvisible = c.getNonVisible();
         if (contenuInvisible != null) {
-            System.out.println("- " + contenuInvisible.getType());
+            afficherDetailsAffichable(contenuInvisible);
             vide = false;
         }
         if (vide) {

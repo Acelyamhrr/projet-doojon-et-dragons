@@ -154,10 +154,8 @@ public class GestionTour {
                 carte.ajouterAffichable(p);
 
                 if (reponse.equalsIgnoreCase("o")) {
-                    carte.viderCase(ligne, colonne);
                     p.ajouterEquipement(equipement);
                     p.equiper(equipement);
-                    carte.ajouterAffichable(equipement); // en invisible
                     System.out.println(p.getNom() + " a équipé " + equipement.getNom());
                 } else {
                     carte.ajouterAffichable(equipement);

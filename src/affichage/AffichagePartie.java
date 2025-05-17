@@ -36,7 +36,7 @@ public class AffichagePartie {
 
         GestionTour gestionTour = new GestionTour(tousLesCombattants, carte, scanner);
         boolean partieEnCours = true;
-
+        afficherDetails();
         System.out.println("\n=== Début du tour ===");
         donjon.afficher();
 
@@ -365,6 +365,17 @@ public class AffichagePartie {
                 scanner.nextLine();
             }
         }
+
+    }
+
+    private void afficherDetails(){
+        System.out.println("\n--------------------------- Liste des details de la map ---------------------------");
+        System.out.println("# = arme");
+        System.out.println("@ = armure");
+        System.out.println("Lettre rouge = Monstre (D pour dragon / G pour gobelin)");
+        System.out.println("[ ] pour les obstacles");
+        System.out.println("Les personnages sont représentés par les 3 première lettres de leur nom");
+        System.out.println("\n-----------------------------------------------------------------------------------");
 
     }
 

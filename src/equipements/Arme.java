@@ -87,4 +87,6 @@ public class Arme extends Equipement {
     public String toString() {
         return super.toString() + " (dégâts: " + m_degats + ", portée: " + m_portee + (m_estDistance ? ", distance" : ", CàC") + ")";
     }
+
+
 }

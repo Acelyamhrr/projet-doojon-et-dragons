@@ -100,6 +100,7 @@ public class MiseEnPlaceDonjon {
                     ArrayList<Monstre> monstres = donjon.miseEnPlaceAleatoire(personnages);
                     AffichagePartie affichagePartie = new AffichagePartie(scanner, donjon, carte, personnages, monstres);
                     affichagePartie.demarrerPartie();
+
                     herosGagnent = affichagePartie.getGagnant();
                 } else {
                     // Carte manuelle

@@ -88,6 +88,14 @@ public class Donjon {
                 ajouterEntite(e);
             }
         }
+        for (int i = 1; i <= 2; i++) {
+            Equipement e = new Armure("demi-plate");
+            pos = trouverCaseLibre();
+            if (pos != null) {
+                e.setPosition(pos[0], pos[1]);
+                ajouterEntite(e);
+            }
+        }
 
         // Afficher
         afficher();

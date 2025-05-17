@@ -1,9 +1,11 @@
 package donjon;
 
 import equipements.Equipement;
+import jdk.jshell.spi.ExecutionControlProvider;
 import monstres.Monstre;
 import personnages.Personnage;
 
+import java.lang.reflect.Array;
 import java.util.Random;
 
 import java.util.ArrayList;
@@ -16,6 +18,12 @@ public class GestionTour {
     private Scanner scanner;
     private Carte carte;
 
+    /**
+     * Constructeur pour initialiser la gestion des tours
+     * @param combattants   liste de tous les combattants présents
+     * @param carte Carte du donjon
+     * @param scanner   saisie
+     */
     public GestionTour(ArrayList<Combattants> combattants, Carte carte, Scanner scanner) {
         this.combattants = combattants;
         this.scanner = scanner;
@@ -27,203 +35,328 @@ public class GestionTour {
         genererInitiative();
     }
 
+    /**
+     * Génère une initiative pour chaque combattant (1d20 + Dextérité)
+     */
     // tri à bulle pour trier par initiative
     private void genererInitiative() {
-        for (Combattants c : combattants) {
-            int initiative = random.nextInt(20) + 1 + c.getDexterite();
-            c.setInitiative(initiative);
-        }
-
-        for (int i = 0; i < combattants.size() - 1; i++) {
-            for (int j = 0; j < combattants.size() - 1 - i; j++) {
-                if (combattants.get(j).getInitiative() < combattants.get(j + 1).getInitiative()) {
-                    Combattants temp = combattants.get(j);
-                    combattants.set(j, combattants.get(j + 1));
-                    combattants.set(j + 1, temp);
-                }
+        try {
+            for (Combattants c : combattants) {
+                int initiative = random.nextInt(20) + 1 + c.getDexterite();
+                c.setInitiative(initiative);
             }
+
+            trierParInitiative();
+        }
+        catch(Exception e) {
+            System.out.println("Erreur lors de la génération de l'initiative : " + e.getMessage());
         }
     }
 
-    public void seDeplacer(Combattants combattant) {
-        int distanceMax = combattant.getVitesse() / 3;
-        int x = combattant.getX();
-        int y = combattant.getY();
-
-        System.out.println(combattant.getNom() + ", vous pouvez vous déplacer jusqu’à " + distanceMax + " cases.");
-        ArrayList<int[]> casesAccessibles = new ArrayList<>();
-
-        // Parcourir les cases dans le carré autour du combattant
-        for (int dx = -distanceMax; dx <= distanceMax; dx++) {      // on parcourt le diamètre
-            for (int dy = -distanceMax; dy <= distanceMax; dy++) {
-                int nx = x + dx;
-                int ny = y + dy;
-
-                // Vérifie qu'on reste dans la carte
-                if (carte.dansLimites(nx,ny)) {
-                    Case c = carte.getCase(nx, ny);
-                    if (!c.estObstacle() && (c.getContenu() == null || c.getContenu().getType().equals("eq"))) {
-                        casesAccessibles.add(new int[]{nx, ny});
-                        System.out.println("- Case disponible : (" + nx + ", " + ny + ")");
+    private void trierParInitiative() {
+        try {
+            for (int i = 0; i < combattants.size() - 1; i++) {
+                for (int j = 0; j < combattants.size() - 1 - i; j++) {
+                    if (combattants.get(j).getInitiative() < combattants.get(j + 1).getInitiative()) {
+                        Combattants temp = combattants.get(j);
+                        combattants.set(j, combattants.get(j + 1));
+                        combattants.set(j + 1, temp);
                     }
                 }
             }
         }
-        if (casesAccessibles.isEmpty()) {
-            System.out.println("Aucune case accessible !");
-            return;
-        }
-        System.out.print("Entrez la coordonnées X de la case choisie : ");
-        int choixX = scanner.nextInt();
-        System.out.print("Entrez la coordonnées Y de la case choisie : ");
-        int choixY = scanner.nextInt();
-
-        boolean valide = false;
-        for (int[] coord : casesAccessibles) {
-            if (coord[0] == choixX && coord[1] == choixY) {
-                valide = true;
-                break;
-            }
-        }
-
-        if (!valide) {
-            System.out.println("Déplacement invalide !");
-            return;
-        }
-
-        Case caseChoisie = carte.getCase(choixX, choixY);
-        Affichable contenu = caseChoisie.getContenu();
-
-        if (contenu != null && contenu.getType().equals("eq")) {
-            System.out.println("La case où vous voulez aller contient un équipement : " + contenu.getAffichage());
-            System.out.println("Voulez-vous l'équiper ? (O/N) : ");
-            String reponse = scanner.next();
-
-            if (reponse.equals("O") || reponse.equals("o")) {
-                if (combattant.getType().equals("p")) {
-                    Personnage p = (Personnage) combattant;
-                    Equipement equipement = (Equipement) contenu;
-
-                    // On déplace d'abord le personnage
-                    carte.getCase(x, y).retirerCombattant();
-                    combattant.setPosition(choixX, choixY);
-                    carte.ajouterAffichable(combattant);
-
-                    // On ramasse et équipe
-                    p.ajouterEquipement(equipement);
-                    p.equiper(equipement);
-
-                    // On vide la case de l'équipement
-                    caseChoisie.vider();
-
-                    System.out.println(p.getNom() + " a équipé " + equipement.getNom() + " et a dépensé une action.");
-                } else if (combattant.getType().equals("m")) {
-                    System.out.println("Seuls les personnages peuvent équiper des objets.");
-                    // déplacement simple sans équipement
-                    carte.getCase(x, y).retirerCombattant();
-                    combattant.setPosition(choixX, choixY);
-                    carte.ajouterAffichable(combattant);
-                }
-            } else {
-                // Refuse d'équiper, déplacement simple
-                carte.getCase(x, y).retirerCombattant();
-                combattant.setPosition(choixX, choixY);
-                carte.ajouterAffichable(combattant);
-                System.out.println(combattant.getNom() + " s'est déplacé sans équiper l'objet.");
-            }
-        } else {
-            carte.getCase(x, y).retirerCombattant();
-            combattant.setPosition(choixX, choixY);
-            carte.ajouterAffichable(combattant);
-            System.out.println(combattant.getNom() + " s'est déplacé en (" + choixX + ", " + choixY + ")");
-
+        catch (Exception e) {
+            System.out.println("Erreur lors du tri par initiative : " + e.getMessage());
         }
     }
 
-    public void attaquer(Combattants attaquant, Combattants cible) {
-        System.out.println("=== ATTAQUE ===");
+    /**
+     * Affiche les cases accessibles
+     */
+    public ArrayList<int[]> afficherCasesAccessibles(Combattants combattant, int distanceMax) {
+        ArrayList<int[]> casesAccessibles = new ArrayList<>();
+        try {
+            int x = combattant.getX();
+            int y = combattant.getY();
 
-        if (attaquant.getType().equals("p")) {
-            Personnage p = (Personnage) attaquant;
+            System.out.println(combattant.getNom() + ", vous pouvez vous déplacer jusqu’à " + distanceMax + " cases.");
 
-            if (p.getArmeEquipee() == null) {
-                System.out.println(p.getNom() + " n'a pas d'arme équipée et ne peut pas attaquer !");
+            // Parcourir les cases dans le carré autour du combattant
+            for (int dx = -distanceMax; dx <= distanceMax; dx++) {      // on parcourt le diamètre
+                for (int dy = -distanceMax; dy <= distanceMax; dy++) {
+                    int nx = x + dx;
+                    int ny = y + dy;
+
+                    // Vérifie qu'on reste dans la carte
+                    if (carte.dansLimites(nx, ny)) {
+                        Case c = carte.getCase(nx, ny);
+                        if (!c.estObstacle() && (c.getContenu() == null || c.getContenu().getType().equals("eq"))) {
+                            casesAccessibles.add(new int[]{nx, ny});
+                            System.out.println("- Case disponible : (" + (nx + 1) + ", " + (ny + 1) + ")");
+                        }
+                    }
+                }
+            }
+        }
+        catch(Exception e ) {
+            System.out.println("Erreur lors de l'affichage des cases accessibles : " + e.getMessage());
+        }
+        return casesAccessibles;
+    }
+
+    /**
+     * Vérifie si une coordonnée est valide
+     */
+    public boolean validerCoordonnees(int ligne, int colonne, ArrayList<int[]> casesAccessibles) {
+        try {
+            for (int[] coord : casesAccessibles) {
+                if (coord[0] == ligne && coord[1] == colonne) {
+                    return true;
+                }
+            }
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors de la validation des coordonnées : " + e.getMessage());
+        }
+        return false;
+    }
+
+    /**
+     * Gère le déplacement du c sur une case contenant un équipement
+     */
+    private void gererDeplacementVersCaseEquipement(Combattants combattant, int x, int y, int ligne, int colonne, Equipement equipement) {
+        try {
+            if (combattant.getType().equals("p")) {
+                Personnage p = (Personnage) combattant;
+
+                System.out.println("La case contient un équipement : " + equipement.getAffichage());
+
+
+                String reponse = "";
+                while (true) {
+                    try {
+                        System.out.print("Voulez-vous l'équiper ? (o/n) : ");
+                        reponse = scanner.next();
+                        if (reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("n")) {
+                            break;
+                        } else {
+                            System.out.println("Veuillez répondre par 'o' ou 'n'.");
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Erreur de saisie.");
+                        scanner.nextLine();
+                    }
+                }
+
+                // On déplace le personnage quoi qu’il arrive
+                carte.getCase(x, y).retirerCombattant();
+                p.setPosition(ligne, colonne);
+                carte.ajouterAffichable(p);
+
+                if (reponse.equalsIgnoreCase("o")) {
+                    carte.viderCase(ligne, colonne);
+                    p.ajouterEquipement(equipement);
+                    p.equiper(equipement);
+                    carte.ajouterAffichable(equipement); // en invisible
+                    System.out.println(p.getNom() + " a équipé " + equipement.getNom());
+                } else {
+                    carte.ajouterAffichable(equipement);
+                }
+
+            } else {
+                Monstre m = (Monstre) combattant;
+                carte.getCase(x, y).retirerCombattant();
+                m.setPosition(ligne, colonne);
+                carte.ajouterAffichable(m);
+                carte.ajouterAffichable(equipement);
+                System.out.println("Seuls les personnages peuvent équiper des objets.");
+            }
+            System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne + 1) + ", " + (colonne + 1) + ")");
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors du déplacement vers une case avec équipement : " + e.getMessage());
+        }
+    }
+
+    /**
+     * Deplacement normal vers case vide
+     */
+    private void effectuerDeplacementSimple(Combattants combattant, int x, int y, int ligne, int colonne) {
+        try {
+            carte.getCase(x, y).retirerCombattant();
+            combattant.setPosition(ligne, colonne);
+            carte.ajouterAffichable(combattant);
+            System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne + 1) + ", " + (colonne + 1) + ")");
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors du déplacement simple : " + e.getMessage());
+        }
+    }
+    /**
+     *
+     * @param combattant
+     */
+    public void seDeplacer(Combattants combattant) {
+        try {
+            int distanceMax = combattant.getVitesse() / 3;
+            int x = combattant.getX();
+            int y = combattant.getY();
+
+            ArrayList<int[]> casesAccessibles = afficherCasesAccessibles(combattant, distanceMax);
+
+            if (casesAccessibles.isEmpty()) {
+                System.out.println("Aucune case accessible !");
                 return;
             }
 
-            int jetAttaque = random.nextInt(20) + 1; // 1d20
-            int bonus = p.getArmeEquipee().estDistance() ? p.getDexterite() : p.getForce();
-            int totalAttaque = jetAttaque + bonus;
+            int ligne, colonne;
 
-            System.out.println(p.getNom() + " attaqye " + cible.getNom() + " avec " + p.getArmeEquipee().getNom());
-            System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
+            while (true) {
+                try {
+                    System.out.print("Entrez la coordonnée de la LIGNE (Y) : ");
+                    ligne = scanner.nextInt() - 1;
+                    System.out.print("Entrez la coordonnée de la COLONNE (X) : ");
+                    colonne = scanner.nextInt() - 1;
+                    scanner.nextLine();
 
-            if (totalAttaque >= cible.getClasseArmure()) {
-                int degats = p.getArmeEquipee().calculerDegats();
-                cible.subirDegats(degats);
-                System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
+                    if (!validerCoordonnees(ligne, colonne, casesAccessibles)) {
+                        System.out.println("Déplacement invalide !");
+                    } else {
+                        break;
+                    }
+                } catch (Exception e) {
+                    System.out.println("Saisie invalide, veuillez saisir un entier valide");
+                    scanner.nextLine();
+                }
             }
-            else {
-                System.out.println(p.getNom() + " rate son attaque.");
+
+            Affichable contenu = carte.getCase(ligne, colonne).getContenu();
+            if (contenu != null && contenu.getType().equals("eq")) {
+                gererDeplacementVersCaseEquipement(combattant, x, y, ligne, colonne, (Equipement) contenu);
+            } else {
+                effectuerDeplacementSimple(combattant, x, y, ligne, colonne);
             }
         }
+        catch (Exception e) {
+            System.out.println("Erreur lors du déplacement : " + e.getMessage());
+        }
+    }
 
-        else {
-            Monstre m = (Monstre) attaquant;
+    /**
+     * Attaque combattant vers cible
+     * @param attaquant
+     * @param cible
+     */
+    public void attaquer(Combattants attaquant, Combattants cible) {
+        try {
+            System.out.println("=== ATTAQUE ===");
 
             int jetAttaque = random.nextInt(20) + 1;
-            int bonus = (m.getPorteeAttaque() > 1) ? m.getDexterite() : m.getForce();
+            int bonus = (attaquant.getPorteeAttaque() > 1) ? attaquant.getDexterite() : attaquant.getForce();
             int totalAttaque = jetAttaque + bonus;
+            int classeArmure = (cible.getClasseArmure() != 0) ? cible.getClasseArmure() : 0;
 
-            System.out.println(m.getNom() + " attaque " + cible.getNom());
+            System.out.println(attaquant.getNom() + " attaque " + cible.getNom());
             System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);
 
-            if (totalAttaque >= cible.getClasseArmure()) {
-                int degats = m.getDegatsAttaque();
-                cible.subirDegats(degats);
-                System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
+            if (attaquant.getType().equals("p")) {
+                Personnage p = (Personnage) attaquant;
+
+                if (p.getArmeEquipee() == null) {
+                    System.out.println(p.getNom() + " n'a pas d'arme équipée et ne peut dont pas attaquer!");
+                    return;
+                }
+
+                int degat = p.getArmeEquipee().calculerDegats();
+
+                if (totalAttaque >= classeArmure) {
+                    cible.subirDegats(degat);
+                    System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degat + " pv.");
+
+                    if (cible.estMort()) {
+                        retirerCombattant(cible);
+                        carte.viderCase(cible.getX(), cible.getY());
+                    }
+
+                } else {
+                    System.out.println(p.getNom() + " rate son attaque.");
+                }
+            }
+            else {
+                int degats = attaquant.getDegatsAttaque();
+                if (totalAttaque >= classeArmure) {
+                    cible.subirDegats(degats);
+                    System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degats + " PV.");
+                }
+                else {
+                    System.out.println(attaquant.getNom() + " rate son attaque.");
+                }
+            }
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors de l'attaque : " + e.getMessage());
+        }
+    }
+
+    /**
+     * ramasser un equipement
+     * @param personnage
+     * @param equipement
+     */
+    public void ramasserEquipement(Personnage personnage, Equipement equipement) {
+        try {
+            if (equipement != null) {
+                personnage.ajouterEquipement(equipement);
+                System.out.println(personnage.getNom() + " a ramassé : " + equipement.getNom());
             } else {
-                System.out.println(m.getNom() + " rate son attaque.");
+                System.out.println("Aucun équipement à ramasser ici.");
+            }
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors du ramassage d'équipement : " + e.getMessage());
+        }
+    }
+
+    /**
+     * equiper un equipement depuis l'inventaire
+     * @param personnage
+     */
+    public void equiper(Personnage personnage) {
+        try {
+            System.out.println("Choisissez un équipement à équiper pour " + personnage.getNom() + ":");
+
+            ArrayList<Equipement> equipements = personnage.getEquipements();
+            for (int i = 0; i < equipements.size(); i++) {
+                System.out.println((i + 1) + ": " + equipements.get(i));
             }
 
+            int choix = -1;
+            while (true) {
+                try {
+                    System.out.print("Quel equipement voulez-vous equiper ? ");
+                    choix = scanner.nextInt();
+                    scanner.nextLine(); // consomme retour ligne
+
+                    if (choix >= 1 && choix <= equipements.size()) {
+                        break;
+                    } else {
+                        System.out.println("Choix invalide. Veuillez entrer un numéro valide.");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Saisie invalide, veuillez entrer un nombre entier.");
+                    scanner.nextLine();
+                }
+            }
+
+            Equipement e = equipements.get(choix - 1);
+            personnage.equiper(e);
+            System.out.println(personnage.getNom() + " a équipé " + e.getNom());
+            System.out.println("Nouvelle vitesse : " + personnage.getVitesse());
+        }
+        catch (Exception e) {
+            System.out.println("Erreur lors de l'équipement : " + e.getMessage());
         }
 
-    }
-
-    public void ramasserEquipement(Personnage personnage, Equipement equipement) {
-        if (equipement != null) {
-            personnage.ajouterEquipement(equipement);
-            System.out.println(personnage.getNom() + " a ramassé : " + equipement.getNom());
-        }
-        else {
-            System.out.println("Aucun équipement à ramasser ici.");
-        }
-    }
-
-    public void equiper(Personnage personnage) {
-        System.out.println("Choisissez un équipement à équiper pour " + personnage.getNom() + ":");
-
-        int index = 1;
-        for (Equipement equipement : personnage.getEquipements()) {
-            System.out.println(index + ": " + equipement);
-            index++;
-        }
-
-        System.out.print("Quel equipement voulez vous equiper ? ");
-        Scanner scanner = new Scanner(System.in);
-        int choix = scanner.nextInt();
-
-        if (choix < 1 || choix > personnage.getEquipements().size()) {
-            System.out.println("Choix invalide.");
-            return;
-        }
-
-        Equipement equipementChoisi = personnage.getEquipements().get(choix - 1);
-
-        personnage.equiper(equipementChoisi);
-
-        System.out.println(personnage.getNom() + " a équipé " + equipementChoisi + ".");
-        System.out.println("Nouvelle vitesse : " + personnage.getVitesse());
 
     }
 
@@ -232,11 +365,29 @@ public class GestionTour {
     }
 
     public Combattants getCombattantActuel() {
-        return combattants.get(indexActuel);
+        try {
+            return combattants.get(indexActuel);
+        } catch (Exception e) {
+            System.out.println("Erreur lors de la récupération du combattant actuel : " + e.getMessage());
+            return null;
+        }
+
     }
 
     public void passerAuProchainTour() {
-        indexActuel = (indexActuel + 1) % combattants.size();
+        try {
+            indexActuel = (indexActuel + 1) % combattants.size();
+        } catch (Exception e) {
+            System.out.println("Erreur lors du passage au prochain tour : " + e.getMessage());
+        }
+
+    }
+
+    /**
+     * Lorsqu'un perso est mort, il n'est plus dans la liste des combattants
+     */
+    public void retirerCombattant(Combattants c) {
+        combattants.remove(c);
     }
 }
 

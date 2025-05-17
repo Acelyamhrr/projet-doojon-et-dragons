@@ -14,13 +14,15 @@ public class Monstre implements Combattants {
     private int dexterite;
     private int classeArmure;
     private int initiative;
+    private String m_type = "Monstre";
 
     private int x, y;
 
 
-    public Monstre(String nom, int porteeAttaque, int degatsAttaque,
+    public Monstre(String nom, String type, int porteeAttaque, int degatsAttaque,
                    int pointsDeVie, int vitesse, int force, int dexterite, int classeArmure, int initiative) {
         this.m_nom = nom;
+        this.m_type = type;
         this.porteeAttaque = porteeAttaque;
         this.degatsAttaque = degatsAttaque;
         this.pointsDeVie = pointsDeVie;
@@ -29,6 +31,10 @@ public class Monstre implements Combattants {
         this.dexterite = dexterite;
         this.classeArmure = classeArmure;
         this.initiative = initiative;
+    }
+
+    public String getNomType() {
+        return m_type;
     }
 
     @Override
@@ -91,6 +97,7 @@ public class Monstre implements Combattants {
     public void subirDegats(int degats) {
         pointsDeVie -= degats;
         if (pointsDeVie <= 0) {
+            pointsDeVie = 0;
             System.out.println(m_nom + " est **vaincu** !");
         }
         System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + pointsDeVie);
@@ -123,4 +130,29 @@ public class Monstre implements Combattants {
     public int getVitesse() {
         return vitesse;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("=== FICHE DU MONSTRE ===\n");
+        sb.append("Nom     : ").append(getNom()).append("\n");
+        sb.append("Type    : ").append(getNomType()).append("\n");
+        sb.append("PV      : ").append(getPointsDeVie()).append("\n");
+
+        sb.append("\n>>> Caractéristiques\n");
+        sb.append("Force     : ").append(getForce()).append("\n");
+        sb.append("Dextérité : ").append(getDexterite()).append("\n");
+        sb.append("Vitesse   : ").append(getVitesse()).append("\n");
+        sb.append("Classe d'Armure : ").append(getClasseArmure()).append("\n");
+
+        sb.append("\n>>> Capacités de Combat\n");
+        sb.append("Portée d'Attaque : ").append(getPorteeAttaque()).append("\n");
+        sb.append("Dégâts d'Attaque : ").append(getDegatsAttaque()).append("\n");
+
+        sb.append("========================\n");
+        return sb.toString();
+    }
+
+
 }

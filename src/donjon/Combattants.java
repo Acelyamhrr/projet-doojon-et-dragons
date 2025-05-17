@@ -14,4 +14,6 @@ public interface Combattants extends Affichable{
 
     void setInitiative(int initiative);
     int getInitiative();
+
+    String toString();
 }

@@ -1,76 +1,59 @@
 package affichage;
 
+import equipements.Equipement;
 import personnages.*;
 import donjon.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class    AffichagePersonnage {
+public class AffichagePersonnage {
     private final Scanner scanner;
     private final Donjon donjon;
     private final Carte carte;
     private static int numeroJoueur = 1;
 
     public AffichagePersonnage (Scanner scanner, Donjon donjon, Carte carte) {
-
         this.scanner = scanner;
         this.donjon = donjon;
         this.carte = carte;
     }
 
     public ArrayList<Personnage> afficher() {
-        // choix du nom
-        System.out.println("Chaque joueur doit créer son personnage.\n");
+        Race race = null;
+        Personnage personnage = null;
         ArrayList<Personnage> personnages = new ArrayList<>();
-
+        ArrayList<Equipement> armes = new ArrayList<>();
+        ArrayList<Equipement> armures = new ArrayList<>();
         Boolean continuer = true;
+
+        System.out.println("Chaque joueur doit créer son personnage.\n");
         while (continuer) {
-            System.out.print("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : ");
+
+            System.out.print("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : "); // choix du nom
             String nom = scanner.next();
             scanner.nextLine();
 
-            // choix de la race
-            Race race = null;
-            while (race == null) {
-                System.out.print("\nChoisissez votre race parmi : \n1-Humain \n2-Nain \n3-Elfe \n4-Halfelin\n> ");
-                int choix = scanner.nextInt();
-                scanner.nextLine();
-                switch (choix) {
-                    case 1 -> race = Race.HUMAIN;
-                    case 2 -> race = Race.NAIN;
-                    case 3 -> race = Race.ELFE;
-                    case 4 -> race = Race.HALFELIN;
-                    default -> System.out.println("Choix invalide. Entrez un nombre entre 1 et 4 : ");
+            race = choisirRace();   // choix de la race
+            personnage = choisirClasse(nom, race); //   // choix de la classe
+
+            ArrayList<Equipement> equipements = personnage.getEquipements(); // déclaration de la liste
+            // Ajout des équipements à la liste
+            for (Equipement e : equipements) {
+                if (e.getTypeEquipement().equals("Arme")) {
+                    armes.add(e);
+                } else if (e.getTypeEquipement().equals("Armure")) {
+                    armures.add(e);
                 }
             }
-
-            // choix de la classe
-            Personnage personnage = null;
-            while (personnage == null) {
-                System.out.print("\nChoisissez votre classe :\n1-Guerrier \n2-Clerc \n3-Magicien \n4-Roublard\n> ");
-                int choix = scanner.nextInt();
-                scanner.nextLine();
-                switch (choix) {
-                    case 1 -> personnage = new Guerrier(nom, race);
-                    case 2 -> personnage = new Magicien(nom, race);
-                    case 3 -> personnage = new Clerc(nom, race);
-                    case 4 -> personnage = new Roublard(nom, race);
-                    default -> System.out.println("Choix invalide. Réessayez : ");
-                }
-            }
-
-
-
-            // ajt personnage a la liste
-            personnages.add(personnage);
-
+            System.out.println("\nChoisissez votre équipement de départ :");
+            choisirEtEquiperArme(personnage, armes, scanner); // Choix de l'arme par défaut
+            choisirEtEquiperArmure(personnage, armures, scanner); // Choix de l'armure par défaut
+            personnages.add(personnage); // ajt personnage à la liste
             // affichage du personnage
             System.out.println("\nPersonnage créé avec succès !");
             System.out.println("\n" + personnage);
-
             numeroJoueur++;
-
             // continuer ?
             System.out.print("Creér un autre personnage ? (o/n) : ");
             String reponse = scanner.nextLine().trim().toLowerCase();
@@ -115,4 +98,104 @@ public class    AffichagePersonnage {
             }
         }
     }
+
+   private Race choisirRace() {
+        Race race = null;
+        while (race == null) {
+            try {
+                System.out.println("\nChoisissez votre race parmi :");
+                System.out.println("1 - Humain");
+                System.out.println("2 - Nain");
+                System.out.println("3 - Elfe");
+                System.out.println("4 - Halfelin");
+                System.out.print("=> ");
+
+                int choix = scanner.nextInt();
+                scanner.nextLine();
+
+                switch (choix) {
+                    case 1 -> race = Race.HUMAIN;
+                    case 2 -> race = Race.NAIN;
+                    case 3 -> race = Race.ELFE;
+                    case 4 -> race = Race.HALFELIN;
+                    default -> System.out.println("Veuillez entrer un nombre entre 1 et 4.");
+                }
+            } catch (Exception e) {
+                System.out.println("Veuillez entrer un nombre valide.");
+                scanner.nextLine();
+            }
+        }
+        return race;
+    }
+
+    private Personnage choisirClasse(String nom, Race race){
+        Personnage personnage = null;
+        while (personnage == null) {
+            try {
+                System.out.println("\nChoisissez votre classe :");
+                System.out.println("1 - Guerrier");
+                System.out.println("2 - Clerc");
+                System.out.println("3 - Magicien");
+                System.out.println("4 - Roublard");
+                System.out.print("> ");
+                int choix = scanner.nextInt();
+                scanner.nextLine();
+
+                switch (choix) {
+                    case 1 -> personnage = new Guerrier(nom, race);
+                    case 2 -> personnage = new Magicien(nom, race);
+                    case 3 -> personnage = new Clerc(nom, race);
+                    case 4 -> personnage = new Roublard(nom, race);
+                    default -> System.out.println("Veuillez entrer un nombre entre 1 et 4. ");
+                }
+            } catch (Exception e) {
+                System.out.println("Veuillez entrer un nombre valide.");
+                scanner.nextLine();
+            }
+        }
+        return personnage;
+    }
+
+    private void choisirEtEquiperArme(Personnage personnage, ArrayList<Equipement> armes, Scanner scanner) {
+        if (!armes.isEmpty()) {
+            System.out.println("\nArmes disponibles :");
+            for (int i = 0; i < armes.size(); i++) {
+                System.out.println((i + 1) + ". " + armes.get(i));
+            }
+            System.out.print("Quelle arme souhaitez-vous équiper ? (numéro) : ");
+            int choixArme = scanner.nextInt() - 1;
+            scanner.nextLine();
+
+            if (choixArme >= 0 && choixArme < armes.size()) {
+                personnage.equiper(armes.get(choixArme));
+                System.out.println("Arme équipée : " + armes.get(choixArme).getNom());
+            } else {
+                System.out.println("Aucune arme équipée.");
+            }
+        } else {
+            System.out.println("Aucune arme disponible.");
+        }
+    }
+
+    private void choisirEtEquiperArmure(Personnage personnage, ArrayList<Equipement> armures, Scanner scanner) {
+        if (!armures.isEmpty()) {
+            System.out.println("\nArmures disponibles :");
+            for (int i = 0; i < armures.size(); i++) {
+                System.out.println((i + 1) + ". " + armures.get(i));
+            }
+            System.out.print("Quelle armure souhaitez-vous équiper ? (numéro) : ");
+            int choixArmure = scanner.nextInt() - 1;
+            scanner.nextLine();
+            if (choixArmure >= 0 && choixArmure < armures.size()) {
+                personnage.equiper((equipements.Armure) armures.get(choixArmure));
+                System.out.println("Armure équipée : " + armures.get(choixArmure).getNom());
+            } else {
+                System.out.println("Aucune armure équipée.");
+            }
+        } else {
+            System.out.println("Aucune armure disponible.");
+        }
+    }
+
+
 }

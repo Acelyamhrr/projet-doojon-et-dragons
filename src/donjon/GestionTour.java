@@ -190,6 +190,7 @@ public class GestionTour {
             System.out.println("Erreur lors du déplacement simple : " + e.getMessage());
         }
     }
+
     /**
      *
      * @param combattant
@@ -252,7 +253,15 @@ public class GestionTour {
             int jetAttaque = random.nextInt(20) + 1;
             int bonus = (attaquant.getPorteeAttaque() > 1) ? attaquant.getDexterite() : attaquant.getForce();
             int totalAttaque = jetAttaque + bonus;
-            int classeArmure = (cible.getClasseArmure() != 0) ? cible.getClasseArmure() : 0;
+            int classeArmure = 0;
+
+            if (cible.getType().equals("p")) {
+                Personnage p = (Personnage) cible;
+                classeArmure = p.getClasseArmure();
+            }
+            else {
+                cible.getClasseArmure();
+            }
 
             System.out.println(attaquant.getNom() + " attaque " + cible.getNom());
             System.out.println("Jet d'attaque : " + jetAttaque + " + " + bonus + " = " + totalAttaque);

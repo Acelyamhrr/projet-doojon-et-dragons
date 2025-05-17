@@ -221,7 +221,10 @@ public abstract class Personnage implements Combattants {
 
     @Override
     public int getClasseArmure() {
-        return m_armureEquipee.getClasseArmure();
+        if (m_armureEquipee != null) {
+            return m_armureEquipee.getClasseArmure();
+        }
+        return 0;
     }
 
     @Override
@@ -282,7 +285,7 @@ public abstract class Personnage implements Combattants {
 
     @Override
     public String getType() {
-        return "m";
+        return "p";
     }
 
     public Arme getArmeEquipee() {

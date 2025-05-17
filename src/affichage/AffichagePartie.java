@@ -378,5 +378,27 @@ public class AffichagePartie {
 
     }
 
+    private void afficherDetailsAffichable(Affichable a) {
+        String type = a.getType();
+
+        switch (type) {
+            case "p" -> {
+                Personnage p = (Personnage) a;
+                System.out.println("Personnage : " + p.getNom() + " (PV restant : " + p.getPointsDeVie() + ")");
+            }
+            case "m" -> {
+                Monstre m = (Monstre) a;
+                System.out.println(m.getType() + " : " + m.getNom() + " (PV restant : " + m.getPointsDeVie() + ")");
+            }
+            case "eq" -> {
+                Equipement eq = (Equipement) a;
+                System.out.println("Équipement : " + eq.getTypeEquipement() + " - " + eq.getNom());
+            }
+            default -> System.out.println("Type inconnu : " + type);
+        }
+
+    }
+
+
 
 }

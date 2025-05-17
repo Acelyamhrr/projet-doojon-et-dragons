@@ -85,7 +85,7 @@ public class AffichagePersonnage {
 
                     // Ajout du personnage a la carte et à la liste
                     if (donjon.ajouterEntite(p)) {
-                        System.out.println("Personnage \"" + p.getNom() + "\" placé à (" + x + ", " + y + ").");
+                        System.out.println("Personnage \"" + p.getNom() + "\" placé à (" + (x+1) + ", " + (y+1) + ").");
                         placeTrouvee = true;
                     } else {
                         System.out.println("Erreur : impossible d'ajouter ce personnage à la carte.");

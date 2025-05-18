@@ -158,8 +158,8 @@ public class AffichagePartie {
      * @param gestionTour Gestion du tour
      */
     private void ramasserEquipement(Personnage perso, GestionTour gestionTour ) {
-        int x = perso.getX();
-        int y = perso.getY();
+        int x = perso.getM_x();
+        int y = perso.getM_y();
         Case c = m_carte.getCase(x,y);
         Affichable contenu = c.getContenu();
 
@@ -192,8 +192,8 @@ public class AffichagePartie {
         for (Combattants c : gestionTour.getCombattants()) {
             if (!c.equals(attaquant) && !c.estMort()) {
                 // Vérification de la portée
-                int dx = attaquant.getX() - c.getX();
-                int dy = attaquant.getY() - c.getY();
+                int dx = attaquant.getM_x() - c.getM_x();
+                int dy = attaquant.getM_y() - c.getM_y();
 
                 // on peut aller vers la gauche et la droite
                 if (dx < 0) {
@@ -217,7 +217,7 @@ public class AffichagePartie {
 
         for (int i = 0; i < ennemis.size(); i++) {
             Combattants e = ennemis.get(i);
-            System.out.println((i + 1) + ". " + e.getNom() + " (PV: " + e.getPointsDeVie() + ", Pos: " + e.getX() + "," + e.getY() + ")");
+            System.out.println((i + 1) + ". " + e.getNom() + " (PV: " + e.getM_pointsDeVie() + ", Pos: " + e.getM_x() + "," + e.getM_y() + ")");
         }
 
         int choix = lireEntier("=>");
@@ -239,7 +239,7 @@ public class AffichagePartie {
         if (attaquant.getType().equals("p") && ((Personnage) attaquant).getArmeEquipee() != null) {
             return ((Personnage) attaquant).getArmeEquipee().getPortee();
         } else if (attaquant.getType().equals("m")) {
-            return ((Monstre) attaquant).getPorteeAttaque();
+            return ((Monstre) attaquant).getM_porteeAttaque();
         }
         return 1;   // par défaut
     }
@@ -392,11 +392,11 @@ public class AffichagePartie {
         switch (type) {
             case "p" -> {
                 Personnage p = (Personnage) a;
-                System.out.println("Personnage : " + p.getNom() + " (PV restant : " + p.getPointsDeVie() + ")");
+                System.out.println("Personnage : " + p.getNom() + " (PV restant : " + p.getM_pointsDeVie() + ")");
             }
             case "m" -> {
                 Monstre m = (Monstre) a;
-                System.out.println(m.getType() + " : " + m.getNom() + " (PV restant : " + m.getPointsDeVie() + ")");
+                System.out.println(m.getType() + " : " + m.getNom() + " (PV restant : " + m.getM_pointsDeVie() + ")");
             }
             case "eq" -> {
                 Equipement eq = (Equipement) a;

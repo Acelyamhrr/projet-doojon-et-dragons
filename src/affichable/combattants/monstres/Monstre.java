@@ -3,14 +3,14 @@ import affichable.combattants.Combattants;
 
 public class Monstre implements Combattants {
     private String m_nom;
-    private int porteeAttaque;
-    private int degatsAttaque;
-    private int pointsDeVie;
-    private int vitesse;
-    private int force;
-    private int dexterite;
-    private int classeArmure;
-    private int initiative;
+    private int m_porteeAttaque;
+    private int m_degatsAttaque;
+    private int m_pointsDeVie;
+    private int m_vitesse;
+    private int m_force;
+    private int m_dexterite;
+    private int m_classeArmure;
+    private int m_initiative;
     private String m_type;
 
     private int x, y;
@@ -20,14 +20,14 @@ public class Monstre implements Combattants {
                    int pointsDeVie, int vitesse, int force, int dexterite, int classeArmure, int initiative) {
         this.m_nom = nom;
         this.m_type = type;
-        this.porteeAttaque = porteeAttaque;
-        this.degatsAttaque = degatsAttaque;
-        this.pointsDeVie = pointsDeVie;
-        this.vitesse = vitesse;
-        this.force = force;
-        this.dexterite = dexterite;
-        this.classeArmure = classeArmure;
-        this.initiative = initiative;
+        this.m_porteeAttaque = porteeAttaque;
+        this.m_degatsAttaque = degatsAttaque;
+        this.m_pointsDeVie = pointsDeVie;
+        this.m_vitesse = vitesse;
+        this.m_force = force;
+        this.m_dexterite = dexterite;
+        this.m_classeArmure = classeArmure;
+        this.m_initiative = initiative;
     }
 
     public String getNomType() {
@@ -40,12 +40,12 @@ public class Monstre implements Combattants {
     }
 
     @Override
-    public int getX() {
+    public int getM_x() {
         return x;
     }
 
     @Override
-    public int getY() {
+    public int getM_y() {
         return y;
     }
 
@@ -61,53 +61,53 @@ public class Monstre implements Combattants {
     }
 
     @Override
-    public int getForce() {
-        return force;
+    public int getM_force() {
+        return m_force;
     }
 
     @Override
-    public int getDexterite() {
-        return dexterite;
+    public int getM_dexterite() {
+        return m_dexterite;
     }
 
     @Override
-    public int getClasseArmure() {
-        return classeArmure;
+    public int getM_classeArmure() {
+        return m_classeArmure;
     }
 
     @Override
-    public int getPointsDeVie() {
-        return pointsDeVie;
+    public int getM_pointsDeVie() {
+        return m_pointsDeVie;
     }
 
     @Override
-    public int getPorteeAttaque() {
-        return porteeAttaque;
+    public int getM_porteeAttaque() {
+        return m_porteeAttaque;
     }
 
     @Override
-    public int getDegatsAttaque() {
-        return degatsAttaque;
+    public int getM_degatsAttaque() {
+        return m_degatsAttaque;
     }
 
     @Override
     public void subirDegats(int degats) {
-        pointsDeVie -= degats;
-        if (pointsDeVie <= 0) {
-            pointsDeVie = 0;
+        m_pointsDeVie -= degats;
+        if (m_pointsDeVie <= 0) {
+            m_pointsDeVie = 0;
             System.out.println(m_nom + " est **vaincu** !");
         }
-        System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + pointsDeVie);
+        System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + m_pointsDeVie);
     }
 
     @Override
-    public void setInitiative(int initiative) {
-        this.initiative = initiative;
+    public void setM_initiative(int m_initiative) {
+        this.m_initiative = m_initiative;
     }
 
     @Override
-    public int getInitiative() {
-        return initiative;
+    public int getM_initiative() {
+        return m_initiative;
     }
 
     @Override
@@ -117,15 +117,15 @@ public class Monstre implements Combattants {
 
     @Override
     public boolean estMort() {
-        if (pointsDeVie <= 0) {
+        if (m_pointsDeVie <= 0) {
             return true;
         }
         return false;
     }
 
     @Override
-    public int getVitesse() {
-        return vitesse;
+    public int getM_vitesse() {
+        return m_vitesse;
     }
 
     @Override
@@ -135,17 +135,17 @@ public class Monstre implements Combattants {
         sb.append("=== FICHE DU MONSTRE ===\n");
         sb.append("Nom     : ").append(getNom()).append("\n");
         sb.append("Type    : ").append(getNomType()).append("\n");
-        sb.append("PV      : ").append(getPointsDeVie()).append("\n");
+        sb.append("PV      : ").append(getM_pointsDeVie()).append("\n");
 
         sb.append("\n>>> Caractéristiques\n");
-        sb.append("Force     : ").append(getForce()).append("\n");
-        sb.append("Dextérité : ").append(getDexterite()).append("\n");
-        sb.append("Vitesse   : ").append(getVitesse()).append("\n");
-        sb.append("Classe d'Armure : ").append(getClasseArmure()).append("\n");
+        sb.append("Force     : ").append(getM_force()).append("\n");
+        sb.append("Dextérité : ").append(getM_dexterite()).append("\n");
+        sb.append("Vitesse   : ").append(getM_vitesse()).append("\n");
+        sb.append("Classe d'Armure : ").append(getM_classeArmure()).append("\n");
 
         sb.append("\n>>> Capacités de Combat\n");
-        sb.append("Portée d'Attaque : ").append(getPorteeAttaque()).append("\n");
-        sb.append("Dégâts d'Attaque : ").append(getDegatsAttaque()).append("\n");
+        sb.append("Portée d'Attaque : ").append(getM_porteeAttaque()).append("\n");
+        sb.append("Dégâts d'Attaque : ").append(getM_degatsAttaque()).append("\n");
 
         sb.append("========================\n");
         return sb.toString();

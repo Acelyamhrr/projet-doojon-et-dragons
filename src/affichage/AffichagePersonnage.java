@@ -5,8 +5,6 @@ import affichable.equipements.Armure;
 import affichable.equipements.Equipement;
 import jeu.Donjon;
 import jeu.carte.Carte;
-import personnages.*;
-
 import java.util.ArrayList;
 import java.util.Scanner;
 

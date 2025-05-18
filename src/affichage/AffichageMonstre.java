@@ -174,13 +174,13 @@ public class AffichageMonstre {
 
     private void afficherFiche(Monstre monstre) {
         String nom = monstre.getNom();
-        int pv = monstre.getPointsDeVie();
-        int attaque = monstre.getDegatsAttaque();
-        int portee = monstre.getPorteeAttaque();
-        int defense = monstre.getDexterite();
-        int vitesse = monstre.getVitesse();
-        int force = monstre.getForce();
-        int classe = monstre.getClasseArmure();
+        int pv = monstre.getM_pointsDeVie();
+        int attaque = monstre.getM_degatsAttaque();
+        int portee = monstre.getM_porteeAttaque();
+        int defense = monstre.getM_dexterite();
+        int vitesse = monstre.getM_vitesse();
+        int force = monstre.getM_force();
+        int classe = monstre.getM_classeArmure();
 
         String encadre =
                         "+---------------------------+\n" +

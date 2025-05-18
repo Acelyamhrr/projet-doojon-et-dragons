@@ -44,8 +44,8 @@ public class GestionTour {
     private void genererInitiative() {
         try {
             for (Combattants c : m_combattants) {
-                int initiative = m_random.nextInt(20) + 1 + c.getDexterite();
-                c.setInitiative(initiative);
+                int initiative = m_random.nextInt(20) + 1 + c.getM_dexterite();
+                c.setM_initiative(initiative);
             }
 
             trierParInitiative();
@@ -59,7 +59,7 @@ public class GestionTour {
         try {
             for (int i = 0; i < m_combattants.size() - 1; i++) {
                 for (int j = 0; j < m_combattants.size() - 1 - i; j++) {
-                    if (m_combattants.get(j).getInitiative() < m_combattants.get(j + 1).getInitiative()) {
+                    if (m_combattants.get(j).getM_initiative() < m_combattants.get(j + 1).getM_initiative()) {
                         Combattants temp = m_combattants.get(j);
                         m_combattants.set(j, m_combattants.get(j + 1));
                         m_combattants.set(j + 1, temp);
@@ -78,8 +78,8 @@ public class GestionTour {
     public ArrayList<int[]> afficherCasesAccessibles(Combattants combattant, int distanceMax) {
         ArrayList<int[]> casesAccessibles = new ArrayList<>();
         try {
-            int x = combattant.getX();
-            int y = combattant.getY();
+            int x = combattant.getM_x();
+            int y = combattant.getM_y();
 
             System.out.println(combattant.getNom() + ", vous pouvez vous déplacer jusqu’à " + distanceMax + " cases.");
 
@@ -199,9 +199,9 @@ public class GestionTour {
      */
     public void seDeplacer(Combattants combattant) {
         try {
-            int distanceMax = combattant.getVitesse() / 3;
-            int x = combattant.getX();
-            int y = combattant.getY();
+            int distanceMax = combattant.getM_vitesse() / 3;
+            int x = combattant.getM_x();
+            int y = combattant.getM_y();
 
             ArrayList<int[]> casesAccessibles = afficherCasesAccessibles(combattant, distanceMax);
 
@@ -288,16 +288,16 @@ public class GestionTour {
             System.out.println("=== ATTAQUE ===");
 
             int jetAttaque = m_random.nextInt(20) + 1;
-            int bonus = (attaquant.getPorteeAttaque() > 1) ? attaquant.getDexterite() : attaquant.getForce();
+            int bonus = (attaquant.getM_porteeAttaque() > 1) ? attaquant.getM_dexterite() : attaquant.getM_force();
             int totalAttaque = jetAttaque + bonus;
             int classeArmure = 0;
 
             if (cible.getType().equals("p")) {
                 Personnage p = (Personnage) cible;
-                classeArmure = p.getClasseArmure();
+                classeArmure = p.getM_classeArmure();
             }
             else {
-                cible.getClasseArmure();
+                cible.getM_classeArmure();
             }
 
             System.out.println(attaquant.getNom() + " attaque " + cible.getNom());
@@ -316,7 +316,7 @@ public class GestionTour {
                 degat = p.getArmeEquipee().calculerDegats();
             }
             else {
-                degat = attaquant.getDegatsAttaque();
+                degat = attaquant.getM_degatsAttaque();
             }
 
             if (totalAttaque >= classeArmure) {
@@ -325,7 +325,7 @@ public class GestionTour {
 
                 if (cible.estMort()) {
                     retirerCombattant(cible);
-                    m_carte.viderCase(cible.getX(), cible.getY());
+                    m_carte.viderCase(cible.getM_x(), cible.getM_y());
                 }
             }
             else {
@@ -390,7 +390,7 @@ public class GestionTour {
             Equipement e = equipements.get(choix - 1);
             personnage.equiper(e);
             System.out.println(personnage.getNom() + " a équipé " + e.getNom());
-            System.out.println("Nouvelle vitesse : " + personnage.getVitesse());
+            System.out.println("Nouvelle vitesse : " + personnage.getM_vitesse());
         }
         catch (Exception e) {
             System.out.println("Erreur lors de l'équipement : " + e.getMessage());

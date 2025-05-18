@@ -23,7 +23,7 @@ public abstract class Personnage implements Combattants {
     private Arme m_armeEquipee;
     private Armure m_armureEquipee;
 
-    private int x, y;
+    private int m_x, m_y;
 
     public Personnage(String nom, Race race, int pointsDeVie) {
         this.m_nom = nom;
@@ -191,18 +191,18 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public int getX() {
-        return x;
+    public int getM_x() {
+        return m_x;
     }
 
     @Override
-    public int getY() {
-        return y;
+    public int getM_y() {
+        return m_y;
     }
 
     public void setPosition(int x, int y) {
-        this.x = x;
-        this.y = y;
+        this.m_x = x;
+        this.m_y = y;
     }
 
     @Override
@@ -211,17 +211,17 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public int getForce() {
+    public int getM_force() {
         return m_force;
     }
 
     @Override
-    public int getDexterite() {
+    public int getM_dexterite() {
         return m_dexterite;
     }
 
     @Override
-    public int getClasseArmure() {
+    public int getM_classeArmure() {
         if (m_armureEquipee != null) {
             return m_armureEquipee.getClasseArmure();
         }
@@ -229,12 +229,12 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public int getPointsDeVie() {
+    public int getM_pointsDeVie() {
         return m_pointsDeVie;
     }
 
     @Override
-    public int getPorteeAttaque() {
+    public int getM_porteeAttaque() {
         if (m_armeEquipee == null) {
             System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
             return 0;
@@ -244,7 +244,7 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public int getDegatsAttaque() {
+    public int getM_degatsAttaque() {
         if (m_armeEquipee == null) {
             System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
             return 0;  // Si pas d'arme, pas d'attaque
@@ -275,12 +275,12 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public void setInitiative(int initiative) {
-        this.m_initiative = initiative;
+    public void setM_initiative(int m_initiative) {
+        this.m_initiative = m_initiative;
     }
 
     @Override
-    public int getInitiative() {
+    public int getM_initiative() {
         return m_initiative;
     }
 
@@ -294,7 +294,7 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public int getVitesse() {
+    public int getM_vitesse() {
         return m_vitesse;
     }
 

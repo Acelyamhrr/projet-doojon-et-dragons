@@ -10,8 +10,6 @@ public class AffichageCarte {
         this.m_scanner = scanner;
     }
 
-    ;
-
     public Donjon afficherMap() {
         int h = 0, l = 0;
         System.out.println("=== Création du Donjon ===");

@@ -1,8 +1,11 @@
 package affichage;
 
-import equipements.Equipement;
+import affichable.combattants.personnages.*;
+import affichable.equipements.Armure;
+import affichable.equipements.Equipement;
+import jeu.Donjon;
+import jeu.carte.Carte;
 import personnages.*;
-import donjon.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -195,7 +198,7 @@ public class AffichagePersonnage {
             int choixArmure = scanner.nextInt() - 1;
             scanner.nextLine();
             if (choixArmure >= 0 && choixArmure < armures.size()) {
-                personnage.equiper((equipements.Armure) armures.get(choixArmure));
+                personnage.equiper((Armure) armures.get(choixArmure));
                 System.out.println("Armure équipée : " + armures.get(choixArmure).getNom());
             } else {
                 System.out.println("Aucune armure équipée.");

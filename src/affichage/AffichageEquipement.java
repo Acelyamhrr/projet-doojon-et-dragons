@@ -1,9 +1,9 @@
 package affichage;
 
-import donjon.Carte;
-import donjon.Donjon;
-import equipements.Arme;
-import equipements.Armure;
+import jeu.carte.Carte;
+import jeu.Donjon;
+import affichable.equipements.Arme;
+import affichable.equipements.Armure;
 
 import java.util.Scanner;
 

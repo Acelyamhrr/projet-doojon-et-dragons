@@ -1,9 +1,9 @@
-package affichage;
+package jeu;
 
-import donjon.Carte;
-import donjon.Donjon;
-import monstres.Monstre;
-import personnages.Personnage;
+import affichage.*;
+import jeu.carte.Carte;
+import affichable.combattants.monstres.Monstre;
+import affichable.combattants.personnages.Personnage;
 
 
 import java.util.ArrayList;

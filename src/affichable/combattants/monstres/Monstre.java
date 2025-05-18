@@ -1,8 +1,5 @@
-package monstres;
-import donjon.Affichable;
-import donjon.Combattants;
-
-import java.awt.Color;
+package affichable.combattants.monstres;
+import affichable.combattants.Combattants;
 
 public class Monstre implements Combattants {
     private String m_nom;

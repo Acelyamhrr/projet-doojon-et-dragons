@@ -1,7 +1,7 @@
 package affichage;
 
 import java.util.Scanner;
-import donjon.Donjon;
+import jeu.Donjon;
 
 public class AffichageCarte {
     private final Scanner m_scanner;

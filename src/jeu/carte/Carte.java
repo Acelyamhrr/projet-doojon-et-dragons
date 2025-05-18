@@ -1,6 +1,7 @@
-package donjon;
+package jeu.carte;
 
-import personnages.Personnage;
+import affichable.Affichable;
+import jeu.carte.Case;
 
 public class Carte {
     private int m_hauteur;

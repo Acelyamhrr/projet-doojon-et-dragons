@@ -1,4 +1,6 @@
-package donjon;
+package jeu.carte;
+
+import affichable.Affichable;
 
 /**
  * une case du donjon : peut contenir un obstacle ou un élément affichable

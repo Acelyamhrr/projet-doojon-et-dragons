@@ -1,9 +1,15 @@
 package affichage;
 
-import donjon.*;
-import equipements.Equipement;
-import personnages.Personnage;
-import monstres.Monstre;
+import affichable.Affichable;
+import affichable.combattants.Combattants;
+import affichable.equipements.Equipement;
+import affichable.combattants.personnages.Personnage;
+import affichable.combattants.monstres.Monstre;
+import jeu.Donjon;
+import jeu.GestionTour;
+import jeu.carte.Carte;
+import jeu.carte.Case;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 

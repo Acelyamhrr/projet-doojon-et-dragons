@@ -1,6 +1,6 @@
-package equipements;
+package affichable.equipements;
 
-import donjon.Affichable;
+import affichable.Affichable;
 
 public abstract class Equipement implements Affichable {
     private final String m_nom;

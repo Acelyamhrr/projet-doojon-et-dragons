@@ -1,7 +1,7 @@
-package personnages;
+package affichable.combattants.personnages;
 
-import equipements.Arme;
-import equipements.Armure;
+import affichable.equipements.Arme;
+import affichable.equipements.Armure;
 
 public class Guerrier extends Personnage{
 

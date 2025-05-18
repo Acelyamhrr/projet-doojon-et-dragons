@@ -1,6 +1,8 @@
-import affichage.*;
-import monstres.Monstre;
-import personnages.*;
+package main;
+
+import affichable.combattants.personnages.Personnage;
+import affichable.combattants.monstres.Monstre;
+import jeu.MiseEnPlaceDonjon;
 
 import java.util.ArrayList;
 

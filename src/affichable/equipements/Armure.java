@@ -1,4 +1,4 @@
-package equipements;
+package affichable.equipements;
 
 public class Armure extends Equipement {
     private final int m_classeArmure;

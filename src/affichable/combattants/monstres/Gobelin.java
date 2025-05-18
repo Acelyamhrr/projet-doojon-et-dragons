@@ -1,4 +1,4 @@
-package monstres;
+package affichable.combattants.monstres;
 
 public class Gobelin extends Monstre {
     public Gobelin(String nom) {

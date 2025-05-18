@@ -1,6 +1,7 @@
 package affichage;
 
-import donjon.*;
+import jeu.Donjon;
+import jeu.carte.Carte;
 
 import java.util.Scanner;
 

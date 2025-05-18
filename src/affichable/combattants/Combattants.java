@@ -1,6 +1,8 @@
-package donjon;
+package affichable.combattants;
 
-public interface Combattants extends Affichable{
+import affichable.Affichable;
+
+public interface Combattants extends Affichable {
     String getNom();
     int getForce();
     int getDexterite();

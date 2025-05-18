@@ -1,4 +1,4 @@
-package donjon;
+package affichable;
 
 /**
  * Interface pour tout ce qui peut être affiché sur la carte (personnages, monstres, objets ...)

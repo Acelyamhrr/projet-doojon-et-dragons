@@ -1,11 +1,13 @@
-package donjon;
+package jeu;
 
-import equipements.Equipement;
-import jdk.jshell.spi.ExecutionControlProvider;
-import monstres.Monstre;
-import personnages.Personnage;
+import affichable.Affichable;
+import affichable.combattants.Combattants;
+import affichable.equipements.Equipement;
+import affichable.combattants.monstres.Monstre;
+import affichable.combattants.personnages.Personnage;
+import jeu.carte.Carte;
+import jeu.carte.Case;
 
-import java.lang.reflect.Array;
 import java.util.Random;
 
 import java.util.ArrayList;

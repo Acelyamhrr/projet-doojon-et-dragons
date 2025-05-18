@@ -1,9 +1,14 @@
-package donjon;
-import equipements.*;
-import monstres.Dragon;
-import monstres.Gobelin;
-import monstres.Monstre;
-import personnages.Personnage;
+package jeu;
+import affichable.Affichable;
+import affichable.equipements.Arme;
+import affichable.equipements.Armure;
+import affichable.equipements.Equipement;
+import jeu.carte.Carte;
+import jeu.carte.Case;
+import affichable.combattants.monstres.Dragon;
+import affichable.combattants.monstres.Gobelin;
+import affichable.combattants.monstres.Monstre;
+import affichable.combattants.personnages.Personnage;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,10 +1,10 @@
 package affichage;
 
-import donjon.Carte;
-import donjon.Donjon;
-import monstres.Dragon;
-import monstres.Gobelin;
-import monstres.Monstre;
+import jeu.carte.Carte;
+import jeu.Donjon;
+import affichable.combattants.monstres.Dragon;
+import affichable.combattants.monstres.Gobelin;
+import affichable.combattants.monstres.Monstre;
 
 import java.util.ArrayList;
 import java.util.Scanner;

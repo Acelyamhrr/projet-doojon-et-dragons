@@ -1,6 +1,6 @@
-package personnages;
+package affichable.combattants.personnages;
 
-import equipements.Arme;
+import affichable.equipements.Arme;
 
 public class Roublard extends Personnage{
 

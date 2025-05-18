@@ -1,8 +1,9 @@
-package personnages;
+package affichable.combattants.personnages;
 
-import donjon.Affichable;
-import donjon.Combattants;
-import equipements.*;
+import affichable.combattants.Combattants;
+import affichable.equipements.Arme;
+import affichable.equipements.Armure;
+import affichable.equipements.Equipement;
 
 import java.util.ArrayList;
 import java.util.Random;

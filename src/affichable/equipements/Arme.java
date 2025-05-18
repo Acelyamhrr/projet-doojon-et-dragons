@@ -1,4 +1,4 @@
-package equipements;
+package affichable.equipements;
 
 import java.util.Random;
 

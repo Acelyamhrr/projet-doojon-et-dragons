@@ -92,7 +92,7 @@ public class GestionTour {
                         Case c = carte.getCase(nx, ny);
                         if (!c.estObstacle() && (c.getContenu() == null || c.getContenu().getType().equals("eq"))) {
                             casesAccessibles.add(new int[]{nx, ny});
-                            System.out.println("- Case disponible : (" + (nx + 1) + ", " + (ny + 1) + ")");
+                            System.out.println("- Case disponible : " + coordonneesToString(nx, ny));
                         }
                     }
                 }
@@ -208,26 +208,9 @@ public class GestionTour {
                 return;
             }
 
-            int ligne, colonne;
-
-            while (true) {
-                try {
-                    System.out.print("Entrez la coordonnée de la LIGNE (Y) : ");
-                    ligne = scanner.nextInt() - 1;
-                    System.out.print("Entrez la coordonnée de la COLONNE (X) : ");
-                    colonne = scanner.nextInt() - 1;
-                    scanner.nextLine();
-
-                    if (!validerCoordonnees(ligne, colonne, casesAccessibles)) {
-                        System.out.println("Déplacement invalide !");
-                    } else {
-                        break;
-                    }
-                } catch (Exception e) {
-                    System.out.println("Saisie invalide, veuillez saisir un entier valide");
-                    scanner.nextLine();
-                }
-            }
+            int[] destination = demanderCoordonnees(casesAccessibles);
+            int ligne = destination[0];
+            int colonne = destination[1];
 
             Affichable contenu = carte.getCase(ligne, colonne).getContenu();
             if (contenu != null && contenu.getType().equals("eq")) {
@@ -239,6 +222,58 @@ public class GestionTour {
         catch (Exception e) {
             System.out.println("Erreur lors du déplacement : " + e.getMessage());
         }
+    }
+
+    private int[] demanderCoordonnees(ArrayList<int[]> casesAccssibles) {
+        while (true) {
+            try {
+                System.out.print("Entrez la case de destination (ex : A7) : ");
+                String saisie = scanner.next().trim().toUpperCase();
+                scanner.nextLine();
+
+                int[] coord = convertirSaisieEnCoordonnees(saisie);
+
+                if (!validerCoordonnees(coord[0], coord[1], casesAccssibles)) {
+                    System.out.println("Coordonnées invalides. Veuillez réessayer.");
+                } else {
+                    return coord;
+                }
+            }
+            catch (Exception e) {
+                System.out.println("Erreur de saisie. Veuillez entrer une case valide.");
+            }
+        }
+    }
+
+    private String coordonneesToString(int ligne, int colonne) {
+        StringBuilder sb = new StringBuilder();
+        sb.append((char) ('A' + colonne));
+        sb.append(ligne + 1);
+        return sb.toString();
+    }
+
+    private int[] convertirSaisieEnCoordonnees(String saisie) {
+        if (saisie.length() < 2) {
+            throw new IllegalArgumentException("La saisie doit contenir une lettre et un chiffre, ex : A7");
+        }
+        char lettre = saisie.charAt(0);
+        int colonne = lettre - 'A';
+
+        if (colonne<0 || colonne > 25) {
+            throw new IllegalArgumentException("Lettre invalide (A-Z uniquement)");
+        }
+
+        int ligne = 0;
+        for (int i = 1; i<saisie.length(); i++) {
+            char c = saisie.charAt(i);
+            if (c<'0' || c > '9') {
+                throw new IllegalArgumentException("Chiffre invalide (0-9 uniquement)");
+            }
+            ligne = ligne * 10 + (c - '0');     // convertir char num en entier
+        }
+        ligne -= 1; // On soustrait 1 pour passer de 1-10 à 0-9
+
+        return new int[]{ligne, colonne};
     }
 
     /**

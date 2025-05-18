@@ -14,7 +14,7 @@ public class Monstre implements Combattants {
     private int dexterite;
     private int classeArmure;
     private int initiative;
-    private String m_type = "Monstre";
+    private String m_type;
 
     private int x, y;
 

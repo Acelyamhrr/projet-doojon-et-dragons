@@ -7,7 +7,7 @@ hide empty members
 
 package personnages {
 
-    abstract class Personnage <<abstract>> {
+    abstract class Personnage <<abstract>> implements Combattants{
          - m_nom : String
          - m_race : Race
          - m_pointsDeVie : Integer
@@ -15,20 +15,17 @@ package personnages {
          - m_dexterite : Integer
          - m_vitesse : Integer
          - m_initiative : Integer
-         - m_equipements : ArrayList<Equipement>
-         - m_armeEquipee : Arme
-         - m_armureEquipee : Armure
-         - txtCaracteristiques : StringBuilder
-         - x : int
-         - y : int
-
+         - x : Integer
+         - y : Integer
 
         + <<create>> Personnage(nom: String, race: Race, pointsDeVie: Integer)
+        + ajouterEquipement(e: Equipement)
         + initialiserCaracteristiques()
         + toString() : String
         + {abstract} equiperDeBase()
         + equiper(e: Equipement)
         + getAffichage() : String
+        + estMort() : Boolean
         + getX() : Integer
         + getY() : Integer
         + setPosition(x: Integer, y: Integer)
@@ -44,6 +41,8 @@ package personnages {
         + getInitiative() : Integer
         + getType() : String
         + getArmeEquipee() : Arme
+        + getVitesse() : Integer
+        + getEquipement() : Equipement[*]
     }
 
     class Clerc extends Personnage {
@@ -75,7 +74,7 @@ package personnages {
 }
 
 package equipements {
-    abstract class Equipement <<abstract>> {
+    abstract class Equipement <<abstract>> implements Affichable{
         - m_nom : String
         - x : Integer
         - y : Integer
@@ -88,33 +87,35 @@ package equipements {
         + getX() : Integer
         + getY() : Integer
         + getAffichage() : String
-
-
+        + getType() : String
+        + getModificateurVitesse() : Integer
     }
 
     class Armure extends Equipement {
         - m_classeArmure : Integer
         - m_estLourde : Boolean
+
         + <<create>> Armure(nom: String)
         + getClasseArmure() : Integer
         + estLourde() : Boolean
-        + getMalusVitesse() : Integer
+        + getModificateurVitesse() : Integer
         + getTypeEquipement() : String
         + toString() : String
+        + getAffichage() : String
     }
 
     class Arme extends Equipement {
-        - m_degats : Integer
+        - m_degats : String
         - m_portee : Integer
         - m_estArmeDeGuerre : Boolean
         - m_estDistance : Boolean
+
         + <<create>> Arme(nom: String)
-        + getDegats() : Integer
+        + getDegats() : String
         + getPortee() : Integer
         + estArmeDeGuerre() : Boolean
         + estDistance() : Boolean
-        + getBonusForce() : Integer
-        + getMalusVitesse() : Integer
+        + getModificateurVitesse() : Integer
         + calculerDegats() : Integer
         + getTypeEquipement : String
         + toString() : String
@@ -132,12 +133,14 @@ package monstres {
         - dexterite : Integer
         - classeArmure : Integer
         - initiative : Integer
+        - m_type : String
         - x : Integer
         - y : Integer
 
         + <<create>> Monstre(nom: String, porteeAttaque: Integer, degatsAttaque: Integer,
                   pointsDeVie: Integer, vitesse: Integer, force: Integer,
                   dexterite: Integer, classeArmure: Integer, initiative: Integer)
+        + getNomType() : String
         + getAffichage() : String
         + getX() : Integer
         + getY() : Integer
@@ -153,6 +156,9 @@ package monstres {
         + setInitiative(initiative: Integer)
         + getInitiative() : Integer
         + getType() : String
+        + estMort() : Boolean
+        + getVitesse() : Integer
+        + toString() : String
     }
 
     class Dragon extends Monstre {
@@ -172,6 +178,7 @@ package affichage {
 
         <<create>> AffichageCarte (scanner : Scanner)
         + afficherMap() : Donjon
+        + genereationAutomatique() : Boolean
     }
 
     class AffichageMonstre {
@@ -302,9 +309,6 @@ package donjon {
         + getCombattantActuel() : Combattants
         + passerAuProchainTour()
     }
-
-
-
 }
 
 class Main {

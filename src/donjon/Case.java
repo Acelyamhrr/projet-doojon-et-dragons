@@ -4,10 +4,10 @@ package donjon;
  * une case du donjon : peut contenir un obstacle ou un élément affichable
  */
 public class Case {
-    private boolean obstacle = false;
-    private Affichable contenu;     // qu'est ce qui est sur la case ? (perso, objet ...)
-    private Affichable nonVisible;
-    
+    private boolean m_obstacle = false;
+    private Affichable m_contenu;     // qu'est ce qui est sur la case ? (perso, objet ...)
+    private Affichable m_nonVisible;
+
     public Case() {
     }
 
@@ -15,23 +15,23 @@ public class Case {
      * vérifie si la case est libre (pas d'obstacle / contenu)
      */
     public boolean estLibre() {
-        return !obstacle && contenu == null;
+        return !m_obstacle && m_contenu == null;
     }
 
     public void placerObstacle()  {
-        obstacle = true;
+        m_obstacle = true;
     }
 
     public void placerContenu(Affichable a) {
-        contenu = a;
+        m_contenu = a;
     }
 
     public void placerNonVisible(Affichable a) {
-        this.nonVisible = a;
+        this.m_nonVisible = a;
     }
 
     public void vider() {
-        contenu = null;
+        m_contenu = null;
     }
 
     /**
@@ -41,31 +41,27 @@ public class Case {
      * - . : vide
      */
     public String getAffichage() {
-        if (obstacle) return "[ ]";
+        if (m_obstacle) return "[ ]";
 
-        if (contenu != null) {
+        if (m_contenu != null) {
             // Si c’est un personnage ou monstre, on affiche ça en priorité
-            String type = contenu.getType();
+            String type = m_contenu.getType();
             if (type.equals("p") || type.equals("m")) {
-                return contenu.getAffichage();
+                return m_contenu.getAffichage();
             }
-            return contenu.getAffichage();
+            return m_contenu.getAffichage();
         }
         return " . ";
     }
 
     public Affichable getContenu() {
-        return contenu;
+        return m_contenu;
     }
-    public Affichable getNonVisible() {return nonVisible;}
-
+    public Affichable getNonVisible() {return m_nonVisible;}
     public boolean estObstacle() {
-        return obstacle;
+        return m_obstacle;
     }
-
     public void retirerCombattant() {
         this.vider();
     }
-
-
 }

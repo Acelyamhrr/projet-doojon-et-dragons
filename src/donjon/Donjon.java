@@ -13,13 +13,13 @@ import java.util.Random;
  * Le donjon contient une carte + la liste des entités.
  */
 public class Donjon {
-    private final Carte carte;
-    private List<Affichable> entites;       // sert à trouver toutes les choses posées sur la carte (monstres, persos, équipements ..)
-    private final Random rnd = new Random();
+    private final Carte m_carte;
+    private List<Affichable> m_entites;       // sert à trouver toutes les choses posées sur la carte (monstres, persos, équipements ..)
+    private final Random m_rnd = new Random();
 
     public Donjon(int hauteur, int largeur) {
-        this.carte = new Carte(hauteur, largeur);
-        this.entites = new ArrayList<>();
+        this.m_carte = new Carte(hauteur, largeur);
+        this.m_entites = new ArrayList<>();
     }
 
     /**
@@ -27,9 +27,9 @@ public class Donjon {
      */
     private int[] trouverCaseLibre() {
         for (int essais = 0; essais < 1000; essais ++) {
-            int x = rnd.nextInt(carte.getHauteur());
-            int y = rnd.nextInt(carte.getLargeur());
-            Case c = carte.getCase(x,y);
+            int x = m_rnd.nextInt(m_carte.getHauteur());
+            int y = m_rnd.nextInt(m_carte.getLargeur());
+            Case c = m_carte.getCase(x,y);
             if (c.estLibre()) {
                 return new int[]{x, y};
             }
@@ -46,11 +46,11 @@ public class Donjon {
 
         // Obstacles aléatoires
         int pourcentage = 5;
-        int nbObstacle = (carte.getHauteur() * carte.getLargeur() * pourcentage) / 100;
+        int nbObstacle = (m_carte.getHauteur() * m_carte.getLargeur() * pourcentage) / 100;
         for (int i = 0; i<=nbObstacle; i++) {
             int[] pos = trouverCaseLibre();
             if (pos != null) {
-                carte.placerObstacle(pos[0], pos[1]);
+                m_carte.placerObstacle(pos[0], pos[1]);
             }
         }
 
@@ -108,8 +108,8 @@ public class Donjon {
      * Ajt une entité à la fois dans la liste et sur la carte
      */
     public boolean ajouterEntite(Affichable a) {
-        if (carte.ajouterAffichable(a)) {
-            entites.add(a);
+        if (m_carte.ajouterAffichable(a)) {
+            m_entites.add(a);
             return true;
         }
         return false;
@@ -119,14 +119,14 @@ public class Donjon {
      * Afficher l'état actuel du donjon
      */
     public void afficher() {
-        carte.afficher();
+        m_carte.afficher();
     }
 
     public Carte getCarte() {
-        return carte;
+        return m_carte;
     }
 
     public List<Affichable> getEntites() {
-        return entites;
+        return m_entites;
     }
 }

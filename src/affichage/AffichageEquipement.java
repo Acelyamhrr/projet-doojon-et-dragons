@@ -8,55 +8,55 @@ import equipements.Armure;
 import java.util.Scanner;
 
 public class AffichageEquipement {
-    private final Scanner scanner;
-    private final Donjon donjon;
-    private final Carte carte;
+    private final Scanner m_scanner;
+    private final Donjon m_donjon;
+    private final Carte m_carte;
 
     public AffichageEquipement(Scanner scanner, Donjon donjon, Carte carte) {
-        this.scanner = scanner;
-        this.donjon = donjon;
-        this.carte = carte;
+        this.m_scanner = scanner;
+        this.m_donjon = donjon;
+        this.m_carte = carte;
     }
 
     public void afficherPlacerArme() {
-        int h,l = 0;
+        int h, l = 0;
         boolean continuer = true;
         Arme armeChoisie = null;
 
-       while (continuer) {
-           boolean positionValide = false;
-           armeChoisie = choisirArme();
+        while (continuer) {
+            boolean positionValide = false;
+            armeChoisie = choisirArme();
 
-           while (!positionValide) {
-               try {
-                   System.out.println("À quelle hauteur placer l'arme ? (1 à " + carte.getHauteur() + ")");
-                   h = scanner.nextInt() - 1;
-                   System.out.println("À quelle largeur placer l'arme ? (1 à " + carte.getLargeur() + ")");
-                   l = scanner.nextInt() - 1;
-                   scanner.nextLine(); // nettoyer la ligne
-                   if (carte.dansLimites(l, h)) {
-                       armeChoisie.setPosition(h, l);
-                       if(donjon.ajouterEntite(armeChoisie)) {
-                           positionValide = true;
-                       }else {
-                           System.out.println("Erreur : cette case est déjà occupé");
-                       }
-                   }else{
-                       System.out.println("Veuillez entrer des points qui sont sur la carte");
-                   }
-               } catch (Exception e) {
-                   System.out.println("Veuillez entrer un nombre valide.");
-                   scanner.nextLine();
-               }
-           }
-           System.out.print("Voulez-vous placer une autre arme ? (o/n) ");
-           String reponse = scanner.nextLine().trim().toLowerCase();
-           continuer = reponse.equals("o");
-       }
+            while (!positionValide) {
+                try {
+                    System.out.println("À quelle hauteur placer l'arme ? (1 à " + m_carte.getHauteur() + ")");
+                    h = m_scanner.nextInt() - 1;
+                    System.out.println("À quelle largeur placer l'arme ? (1 à " + m_carte.getLargeur() + ")");
+                    l = m_scanner.nextInt() - 1;
+                    m_scanner.nextLine(); // nettoyer la ligne
+                    if (m_carte.dansLimites(l, h)) {
+                        armeChoisie.setPosition(h, l);
+                        if (m_donjon.ajouterEntite(armeChoisie)) {
+                            positionValide = true;
+                        } else {
+                            System.out.println("Erreur : cette case est déjà occupée.");
+                        }
+                    } else {
+                        System.out.println("Veuillez entrer des points qui sont sur la carte.");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Veuillez entrer un nombre valide.");
+                    m_scanner.nextLine();
+                }
+            }
+            System.out.print("Voulez-vous placer une autre arme ? (o/n) ");
+            String reponse = m_scanner.nextLine().trim().toLowerCase();
+            continuer = reponse.equals("o");
+        }
     }
 
-    public void afficherPlacerArmure(){
-        int h,l = 0;
+    public void afficherPlacerArmure() {
+        int h, l = 0;
         boolean continuer = true;
         Armure armureChoisie;
 
@@ -64,38 +64,36 @@ public class AffichageEquipement {
             boolean positionValide = false;
             armureChoisie = choisirArmure();
 
-
             while (!positionValide) {
                 try {
-                    System.out.println("À quelle hauteur placer l'armure ? (1 à " + carte.getHauteur() + ")");
-                    h = scanner.nextInt() - 1;
+                    System.out.println("À quelle hauteur placer l'armure ? (1 à " + m_carte.getHauteur() + ")");
+                    h = m_scanner.nextInt() - 1;
+                    System.out.println("À quelle largeur placer l'armure ? (1 à " + m_carte.getLargeur() + ")");
+                    l = m_scanner.nextInt() - 1;
+                    m_scanner.nextLine(); // nettoyer la ligne
 
-                    System.out.println("À quelle largeur placer l'armure ? (1 à " + carte.getLargeur() + ")");
-                    l = scanner.nextInt() - 1;
-                    scanner.nextLine(); // nettoyer la ligne
-
-                    if (carte.dansLimites(l, h)) {
+                    if (m_carte.dansLimites(l, h)) {
                         armureChoisie.setPosition(h, l);
-                        if(donjon.ajouterEntite(armureChoisie)) {
+                        if (m_donjon.ajouterEntite(armureChoisie)) {
                             positionValide = true;
-                        }else {
-                            System.out.println("Erreur : cette case est déjà occupé");
+                        } else {
+                            System.out.println("Erreur : cette case est déjà occupée.");
                         }
-                    }else{
-                        System.out.println("Veuillez entrer des points qui sont sur la carte");
+                    } else {
+                        System.out.println("Veuillez entrer des points qui sont sur la carte.");
                     }
                 } catch (Exception e) {
                     System.out.println("Veuillez entrer un nombre valide.");
-                    scanner.nextLine();
+                    m_scanner.nextLine();
                 }
             }
             System.out.print("Voulez-vous placer une autre armure ? (o/n) ");
-            String reponse = scanner.nextLine().trim().toLowerCase();
+            String reponse = m_scanner.nextLine().trim().toLowerCase();
             continuer = reponse.equals("o");
         }
     }
 
-    private Arme choisirArme(){
+    private Arme choisirArme() {
         Arme armeChoisie = null;
         int choix;
 
@@ -110,8 +108,8 @@ public class AffichageEquipement {
             System.out.println("7) arc court");
             System.out.print("=> ");
             try {
-                choix = scanner.nextInt();
-                scanner.nextLine();
+                choix = m_scanner.nextInt();
+                m_scanner.nextLine();
                 switch (choix) {
                     case 1 -> armeChoisie = new Arme("bâton");
                     case 2 -> armeChoisie = new Arme("masse d'armes");
@@ -124,13 +122,13 @@ public class AffichageEquipement {
                 }
             } catch (Exception e) {
                 System.out.println("Veuillez entrer un nombre valide.");
-                scanner.nextLine(); // vider sinon boucle infinie
+                m_scanner.nextLine(); // vider sinon boucle infinie
             }
         }
         return armeChoisie;
     }
 
-    private Armure choisirArmure(){
+    private Armure choisirArmure() {
         Armure armureChoisie = null;
         int choix;
 
@@ -142,8 +140,7 @@ public class AffichageEquipement {
             System.out.println("4) harnois");
             System.out.print("Votre choix : ");
             try {
-                choix = scanner.nextInt();
-
+                choix = m_scanner.nextInt();
                 switch (choix) {
                     case 1 -> armureChoisie = new Armure("armure d'écailles");
                     case 2 -> armureChoisie = new Armure("demi-plate");
@@ -153,7 +150,7 @@ public class AffichageEquipement {
                 }
             } catch (Exception e) {
                 System.out.println("Veuillez entrer un nombre valide.");
-                scanner.nextLine();
+                m_scanner.nextLine();
             }
         }
         return armureChoisie;

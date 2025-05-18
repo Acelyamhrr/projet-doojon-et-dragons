@@ -12,11 +12,11 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class GestionTour {
-    private ArrayList<Combattants> combattants;
-    private int indexActuel;
-    private Random random;
-    private Scanner scanner;
-    private Carte carte;
+    private ArrayList<Combattants> m_combattants;
+    private int m_indexActuel;
+    private Random m_random;
+    private Scanner m_scanner;
+    private Carte m_carte;
 
     /**
      * Constructeur pour initialiser la gestion des tours
@@ -25,11 +25,11 @@ public class GestionTour {
      * @param scanner   saisie
      */
     public GestionTour(ArrayList<Combattants> combattants, Carte carte, Scanner scanner) {
-        this.combattants = combattants;
-        this.scanner = scanner;
-        this.random = new Random();
-        this.indexActuel = 0;
-        this.carte = carte;
+        this.m_combattants = combattants;
+        this.m_scanner = scanner;
+        this.m_random = new Random();
+        this.m_indexActuel = 0;
+        this.m_carte = carte;
 
         // trier les combattants par initiative
         genererInitiative();
@@ -41,8 +41,8 @@ public class GestionTour {
     // tri à bulle pour trier par initiative
     private void genererInitiative() {
         try {
-            for (Combattants c : combattants) {
-                int initiative = random.nextInt(20) + 1 + c.getDexterite();
+            for (Combattants c : m_combattants) {
+                int initiative = m_random.nextInt(20) + 1 + c.getDexterite();
                 c.setInitiative(initiative);
             }
 
@@ -55,12 +55,12 @@ public class GestionTour {
 
     private void trierParInitiative() {
         try {
-            for (int i = 0; i < combattants.size() - 1; i++) {
-                for (int j = 0; j < combattants.size() - 1 - i; j++) {
-                    if (combattants.get(j).getInitiative() < combattants.get(j + 1).getInitiative()) {
-                        Combattants temp = combattants.get(j);
-                        combattants.set(j, combattants.get(j + 1));
-                        combattants.set(j + 1, temp);
+            for (int i = 0; i < m_combattants.size() - 1; i++) {
+                for (int j = 0; j < m_combattants.size() - 1 - i; j++) {
+                    if (m_combattants.get(j).getInitiative() < m_combattants.get(j + 1).getInitiative()) {
+                        Combattants temp = m_combattants.get(j);
+                        m_combattants.set(j, m_combattants.get(j + 1));
+                        m_combattants.set(j + 1, temp);
                     }
                 }
             }
@@ -88,8 +88,8 @@ public class GestionTour {
                     int ny = y + dy;
 
                     // Vérifie qu'on reste dans la carte
-                    if (carte.dansLimites(nx, ny)) {
-                        Case c = carte.getCase(nx, ny);
+                    if (m_carte.dansLimites(nx, ny)) {
+                        Case c = m_carte.getCase(nx, ny);
                         if (!c.estObstacle() && (c.getContenu() == null || c.getContenu().getType().equals("eq"))) {
                             casesAccessibles.add(new int[]{nx, ny});
                             System.out.println("- Case disponible : " + coordonneesToString(nx, ny));
@@ -136,7 +136,7 @@ public class GestionTour {
                 while (true) {
                     try {
                         System.out.print("Voulez-vous l'équiper ? (o/n) : ");
-                        reponse = scanner.next();
+                        reponse = m_scanner.next();
                         if (reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("n")) {
                             break;
                         } else {
@@ -144,29 +144,29 @@ public class GestionTour {
                         }
                     } catch (Exception e) {
                         System.out.println("Erreur de saisie.");
-                        scanner.nextLine();
+                        m_scanner.nextLine();
                     }
                 }
 
                 // On déplace le personnage quoi qu’il arrive
-                carte.getCase(x, y).retirerCombattant();
+                m_carte.getCase(x, y).retirerCombattant();
                 p.setPosition(ligne, colonne);
-                carte.ajouterAffichable(p);
+                m_carte.ajouterAffichable(p);
 
                 if (reponse.equalsIgnoreCase("o")) {
                     p.ajouterEquipement(equipement);
                     p.equiper(equipement);
                     System.out.println(p.getNom() + " a équipé " + equipement.getNom());
                 } else {
-                    carte.ajouterAffichable(equipement);
+                    m_carte.ajouterAffichable(equipement);
                 }
 
             } else {
                 Monstre m = (Monstre) combattant;
-                carte.getCase(x, y).retirerCombattant();
+                m_carte.getCase(x, y).retirerCombattant();
                 m.setPosition(ligne, colonne);
-                carte.ajouterAffichable(m);
-                carte.ajouterAffichable(equipement);
+                m_carte.ajouterAffichable(m);
+                m_carte.ajouterAffichable(equipement);
                 System.out.println("Seuls les personnages peuvent équiper des objets.");
             }
             System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne + 1) + ", " + (colonne + 1) + ")");
@@ -181,9 +181,9 @@ public class GestionTour {
      */
     private void effectuerDeplacementSimple(Combattants combattant, int x, int y, int ligne, int colonne) {
         try {
-            carte.getCase(x, y).retirerCombattant();
+            m_carte.getCase(x, y).retirerCombattant();
             combattant.setPosition(ligne, colonne);
-            carte.ajouterAffichable(combattant);
+            m_carte.ajouterAffichable(combattant);
             System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne + 1) + ", " + (colonne + 1) + ")");
         }
         catch (Exception e) {
@@ -212,7 +212,7 @@ public class GestionTour {
             int ligne = destination[0];
             int colonne = destination[1];
 
-            Affichable contenu = carte.getCase(ligne, colonne).getContenu();
+            Affichable contenu = m_carte.getCase(ligne, colonne).getContenu();
             if (contenu != null && contenu.getType().equals("eq")) {
                 gererDeplacementVersCaseEquipement(combattant, x, y, ligne, colonne, (Equipement) contenu);
             } else {
@@ -228,8 +228,8 @@ public class GestionTour {
         while (true) {
             try {
                 System.out.print("Entrez la case de destination (ex : A7) : ");
-                String saisie = scanner.next().trim().toUpperCase();
-                scanner.nextLine();
+                String saisie = m_scanner.next().trim().toUpperCase();
+                m_scanner.nextLine();
 
                 int[] coord = convertirSaisieEnCoordonnees(saisie);
 
@@ -285,7 +285,7 @@ public class GestionTour {
         try {
             System.out.println("=== ATTAQUE ===");
 
-            int jetAttaque = random.nextInt(20) + 1;
+            int jetAttaque = m_random.nextInt(20) + 1;
             int bonus = (attaquant.getPorteeAttaque() > 1) ? attaquant.getDexterite() : attaquant.getForce();
             int totalAttaque = jetAttaque + bonus;
             int classeArmure = 0;
@@ -323,7 +323,7 @@ public class GestionTour {
 
                 if (cible.estMort()) {
                     retirerCombattant(cible);
-                    carte.viderCase(cible.getX(), cible.getY());
+                    m_carte.viderCase(cible.getX(), cible.getY());
                 }
             }
             else {
@@ -371,8 +371,8 @@ public class GestionTour {
             while (true) {
                 try {
                     System.out.print("Quel equipement voulez-vous equiper ? ");
-                    choix = scanner.nextInt();
-                    scanner.nextLine(); // consomme retour ligne
+                    choix = m_scanner.nextInt();
+                    m_scanner.nextLine(); // consomme retour ligne
 
                     if (choix >= 1 && choix <= equipements.size()) {
                         break;
@@ -381,7 +381,7 @@ public class GestionTour {
                     }
                 } catch (Exception e) {
                     System.out.println("Saisie invalide, veuillez entrer un nombre entier.");
-                    scanner.nextLine();
+                    m_scanner.nextLine();
                 }
             }
 
@@ -398,12 +398,12 @@ public class GestionTour {
     }
 
     public ArrayList<Combattants> getCombattants() {
-        return combattants;
+        return m_combattants;
     }
 
     public Combattants getCombattantActuel() {
         try {
-            return combattants.get(indexActuel);
+            return m_combattants.get(m_indexActuel);
         } catch (Exception e) {
             System.out.println("Erreur lors de la récupération du combattant actuel : " + e.getMessage());
             return null;
@@ -413,7 +413,7 @@ public class GestionTour {
 
     public void passerAuProchainTour() {
         try {
-            indexActuel = (indexActuel + 1) % combattants.size();
+            m_indexActuel = (m_indexActuel + 1) % m_combattants.size();
         } catch (Exception e) {
             System.out.println("Erreur lors du passage au prochain tour : " + e.getMessage());
         }
@@ -424,7 +424,7 @@ public class GestionTour {
      * Lorsqu'un perso est mort, il n'est plus dans la liste des combattants
      */
     public void retirerCombattant(Combattants c) {
-        combattants.remove(c);
+        m_combattants.remove(c);
     }
 }
 

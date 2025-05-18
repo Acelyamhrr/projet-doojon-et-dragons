@@ -6,66 +6,66 @@ import monstres.Dragon;
 import monstres.Gobelin;
 import monstres.Monstre;
 
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AffichageMonstre {
-    private final Scanner scanner;
-    private final Donjon donjon;
-    private final Carte carte;
+    private final Scanner m_scanner;
+    private final Donjon m_donjon;
+    private final Carte m_carte;
 
     public AffichageMonstre(Scanner scanner, Donjon donjon, Carte carte) {
-        this.scanner = scanner;
-        this.donjon = donjon;
-        this.carte = carte;
+        this.m_scanner = scanner;
+        this.m_donjon = donjon;
+        this.m_carte = carte;
     }
 
-    // Configuration des monstres pour le maitre du jeux
+    // Configuration des monstres pour le maître du jeu
     public ArrayList<Monstre> creerMonstres() {
         ArrayList<Monstre> monstres = new ArrayList<>();
         boolean continuer = true;
 
         System.out.println("********************************************************************************\nConfiguration des monstres\n********************************************************************************");
         while (continuer) {
-            String nom = "";
             boolean saisieValidee = false;
             int choix = 0;
             do {
                 try {
-                    System.out.print("Entrez l'espèce du monstre \n1) Dragon \n2) Gobelin \n3) customiser votre monstre \n4) Afficher les fiches de Dragon et Gobelin => ");
-                    choix = scanner.nextInt();
-                    scanner.nextLine();
+                    System.out.print("Entrez l'espèce du monstre \n1) Dragon \n2) Gobelin \n3) Customiser votre monstre \n4) Afficher les fiches de Dragon et Gobelin => ");
+                    choix = m_scanner.nextInt();
+                    m_scanner.nextLine();
                     if (choix < 1 || choix > 4) {
-                        System.out.println("Veuillez entrer un nombre entre 1 et 3");
+                        System.out.println("Veuillez entrer un nombre entre 1 et 4");
                     } else {
                         saisieValidee = true;
                     }
                 } catch (Exception e) {
-                    System.out.println("Veuillez entrer un nombre valide (1/2/3)");
-                    scanner.nextLine();
+                    System.out.println("Veuillez entrer un nombre valide (1/2/3/4)");
+                    m_scanner.nextLine();
                 }
             } while (!saisieValidee);
+
             saisieValidee = false;
-            do{
-                try{
+            do {
+                try {
                     switch (choix) {
-                        case 1 -> {monstres.add(ajouterDragon());}
-                        case 2 -> {monstres.add(ajouterGobelin());}
-                        case 3 -> { monstres.add(ajouterNouveauMonstre());}
-                        case 4 -> {afficherMenuMonstre();}
+                        case 1 -> monstres.add(ajouterDragon());
+                        case 2 -> monstres.add(ajouterGobelin());
+                        case 3 -> monstres.add(ajouterNouveauMonstre());
+                        case 4 -> afficherMenuMonstre();
                     }
                     saisieValidee = true;
-                }catch (Exception e){
+                } catch (Exception e) {
                     System.out.println("Erreur : Veuillez entrer un nombre valide");
                 }
-            }while(!saisieValidee);
+            } while (!saisieValidee);
+
             System.out.print("Créer un autre monstre ? (o/n) : ");
-            String reponse = scanner.nextLine().trim().toLowerCase();
+            String reponse = m_scanner.nextLine().trim().toLowerCase();
             continuer = reponse.equals("o");
             System.out.println();
         }
-         return monstres;
+        return monstres;
     }
 
     public void afficherPlacerMonstres(Monstre m) {
@@ -73,95 +73,96 @@ public class AffichageMonstre {
         boolean placeTrouvee = false;
 
         while (!placeTrouvee) {
-            System.out.println("Ou souhaité vous placer le monstre\"" + m.getNom() + "\" ?");
-            System.out.print("  Ligne 0 à " + carte.getHauteur() + " : ");
-            x = scanner.nextInt() - 1;
-            System.out.print("  Colonne 0 à " + carte.getLargeur() + " : ");
-            y = scanner.nextInt() - 1;
+            System.out.println("Où souhaitez-vous placer le monstre \"" + m.getNom() + "\" ?");
+            System.out.print("  Ligne 0 à " + m_carte.getHauteur() + " : ");
+            x = m_scanner.nextInt() - 1;
+            System.out.print("  Colonne 0 à " + m_carte.getLargeur() + " : ");
+            y = m_scanner.nextInt() - 1;
 
-            // vérifié que c'est dans les limite de la carte
-            if (carte.dansLimites(x, y))  {
+            // Vérifie que c'est dans les limites de la carte
+            if (m_carte.dansLimites(x, y)) {
 
-                // vérifie si la case est libre
-                if (donjon.getCarte().getCase(x, y).estLibre()) {
+                // Vérifie si la case est libre
+                if (m_donjon.getCarte().getCase(x, y).estLibre()) {
                     m.setPosition(x, y);
                     m.getAffichage();
 
-                    // Ajout du monstre a la carte et à la liste
-                    if (donjon.ajouterEntite(m)) {
+                    // Ajout du monstre à la carte et à la liste
+                    if (m_donjon.ajouterEntite(m)) {
                         System.out.println("Monstre \"" + m.getNom() + "\" placé à (" + x + ", " + y + ").");
                         placeTrouvee = true;
                     } else {
                         System.out.println("Erreur : impossible d'ajouter ce monstre à la carte.");
                     }
-                }else{
-                    System.out.println("Cette case est déjà occupé, veuillez en choisir une autre");
+                } else {
+                    System.out.println("Cette case est déjà occupée, veuillez en choisir une autre.");
                 }
-            }else{
-                System.out.println("Les coordonnées sont en dehors de la carte veuillez réessayer");
+            } else {
+                System.out.println("Les coordonnées sont en dehors de la carte, veuillez réessayer.");
             }
         }
     }
 
-    private Monstre ajouterDragon(){
+    private Monstre ajouterDragon() {
         Monstre monstre;
         String nom;
-        System.out.println("veuillez entrer le nom du Dragon");
-        nom = scanner.next();
-        scanner.nextLine();
+        System.out.println("Veuillez entrer le nom du Dragon : ");
+        nom = m_scanner.next();
+        m_scanner.nextLine();
         monstre = new Dragon(nom);
         return monstre;
     }
 
-    private Monstre ajouterGobelin(){
+    private Monstre ajouterGobelin() {
         Monstre monstre;
         String nom;
-        System.out.println("veuillez entrer le nom du Gobelin");
-        nom = scanner.next();
-        scanner.nextLine();
+        System.out.println("Veuillez entrer le nom du Gobelin : ");
+        nom = m_scanner.next();
+        m_scanner.nextLine();
         monstre = new Gobelin(nom);
         return monstre;
     }
 
-    private Monstre ajouterNouveauMonstre(){
+    private Monstre ajouterNouveauMonstre() {
         Monstre monstre = null;
         String nom;
         boolean saisieValidee = false;
-        while(!saisieValidee){
-            try{
-                System.out.println("veuillez entrer le nom du monstre");
-                            nom = scanner.next();
-                            scanner.nextLine();
-                            System.out.print("Points de vie : ");
-                            int pointsDeVie = scanner.nextInt();
-                            System.out.print("Vitesse : ");
-                            int vitesse = scanner.nextInt();
-                            System.out.print("Force : ");
-                            int force = scanner.nextInt();
-                            System.out.print("Dextérité : ");
-                            int dexterite = scanner.nextInt();
-                            System.out.print("Classe d'armure : ");
-                            int classeArmure = scanner.nextInt();
-                            System.out.print("Initiative : ");
-                            int initiative = scanner.nextInt();
-                            System.out.print("Portée de l'attaque : ");
-                            int porteeAttaque = scanner.nextInt();
-                            System.out.print("Dégâts de l'attaque : ");
-                            int degatsAttaque = scanner.nextInt();
-                            scanner.nextLine(); // Consommer le retour de ligne
-                            monstre = new Monstre(nom, "Monstre", porteeAttaque, degatsAttaque, pointsDeVie, vitesse, force, dexterite, classeArmure, initiative);
-            }catch (Exception e){
-                System.out.println("Veuillez entrer une valeur valide");
+        while (!saisieValidee) {
+            try {
+                System.out.println("Veuillez entrer le nom du monstre : ");
+                nom = m_scanner.next();
+                m_scanner.nextLine();
+                System.out.print("Points de vie         : ");
+                int pointsDeVie = m_scanner.nextInt();
+                System.out.print("Vitesse               : ");
+                int vitesse = m_scanner.nextInt();
+                System.out.print("Force                 : ");
+                int force = m_scanner.nextInt();
+                System.out.print("Dextérité             : ");
+                int dexterite = m_scanner.nextInt();
+                System.out.print("Classe d'armure       : ");
+                int classeArmure = m_scanner.nextInt();
+                System.out.print("Initiative            : ");
+                int initiative = m_scanner.nextInt();
+                System.out.print("Portée de l'attaque   : ");
+                int porteeAttaque = m_scanner.nextInt();
+                System.out.print("Dégâts de l'attaque   : ");
+                int degatsAttaque = m_scanner.nextInt();
+                m_scanner.nextLine(); // Consommer le retour de ligne
+                monstre = new Monstre(nom, "Monstre", porteeAttaque, degatsAttaque, pointsDeVie, vitesse, force, dexterite, classeArmure, initiative);
+                saisieValidee = true;
+            } catch (Exception e) {
+                System.out.println("Veuillez entrer une valeur valide.");
+                m_scanner.nextLine();
             }
-            saisieValidee = true;
         }
         return monstre;
     }
 
     public void afficherMenuMonstre() {
-        System.out.println("Tapez 'x' pour afficher les caractéristiques d'un Dragon et d'un Gobelin.");
-        String rep = scanner.next();
-        scanner.nextLine();
+        System.out.println("Tapez 'x' pour afficher les caractéristiques d’un Dragon et d’un Gobelin.");
+        String rep = m_scanner.next();
+        m_scanner.nextLine();
 
         if (rep.equals("x")) {
             Dragon dragon = new Dragon("Dragon");
@@ -178,7 +179,7 @@ public class AffichageMonstre {
         int portee = monstre.getPorteeAttaque();
         int defense = monstre.getDexterite();
         int vitesse = monstre.getVitesse();
-        int force = monstre.getForce();;
+        int force = monstre.getForce();
         int classe = monstre.getClasseArmure();
 
         String encadre =

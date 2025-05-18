@@ -8,15 +8,15 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AffichagePersonnage {
-    private final Scanner scanner;
-    private final Donjon donjon;
-    private final Carte carte;
-    private static int numeroJoueur = 1;
+    private final Scanner m_scanner;
+    private final Donjon m_donjon;
+    private final Carte m_carte;
+    private static int m_numeroJoueur = 1;
 
     public AffichagePersonnage (Scanner scanner, Donjon donjon, Carte carte) {
-        this.scanner = scanner;
-        this.donjon = donjon;
-        this.carte = carte;
+        this.m_scanner = scanner;
+        this.m_donjon = donjon;
+        this.m_carte = carte;
     }
 
     public ArrayList<Personnage> afficher() {
@@ -30,9 +30,9 @@ public class AffichagePersonnage {
         System.out.println("Chaque joueur doit créer son personnage.\n");
         while (continuer) {
 
-            System.out.print("Joueur " + numeroJoueur + ", entrez votre nom/pseudo : "); // choix du nom
-            String nom = scanner.next();
-            scanner.nextLine();
+            System.out.print("Joueur " + m_numeroJoueur + ", entrez votre nom/pseudo : "); // choix du nom
+            String nom = m_scanner.next();
+            m_scanner.nextLine();
 
             race = choisirRace();   // choix de la race
             personnage = choisirClasse(nom, race); //   // choix de la classe
@@ -49,22 +49,22 @@ public class AffichagePersonnage {
             while (true) {
                 try {
                     System.out.println("\nChoisissez votre équipement de départ :");
-                    choisirEtEquiperArme(personnage, armes, scanner);
-                    choisirEtEquiperArmure(personnage, armures, scanner);
+                    choisirEtEquiperArme(personnage, armes, m_scanner);
+                    choisirEtEquiperArmure(personnage, armures, m_scanner);
                     break; // sort de la boucle si tt est bon
                 } catch (Exception e) {
                     System.out.println("Veuillez réessayer avec des valeurs valides.");
-                    scanner.nextLine();
+                    m_scanner.nextLine();
                 }
             }
             personnages.add(personnage);
             // affichage du personnage
             System.out.println("\nPersonnage créé avec succès !");
             System.out.println("\n" + personnage);
-            numeroJoueur++;
+            m_numeroJoueur++;
             // continuer ?
             System.out.print("Creér un autre personnage ? (o/n) : ");
-            String reponse = scanner.nextLine().trim().toLowerCase();
+            String reponse = m_scanner.nextLine().trim().toLowerCase();
             continuer = reponse.equals("o");
             System.out.println("Valeur de continuer avant boucle : " + continuer);
             System.out.println();
@@ -78,21 +78,21 @@ public class AffichagePersonnage {
 
         while (!placeTrouvee) {
             System.out.println("Ou souhaité vous placer le personnage \"" + p.getNom() + "\" ?");
-            System.out.print("  Ligne 0 à " + carte.getHauteur() + " : ");
-            x = scanner.nextInt() - 1;
-            System.out.print("  Colonne 0 à " + carte.getLargeur() + " : ");
-            y = scanner.nextInt() - 1;
+            System.out.print("  Ligne 0 à " + m_carte.getHauteur() + " : ");
+            x = m_scanner.nextInt() - 1;
+            System.out.print("  Colonne 0 à " + m_carte.getLargeur() + " : ");
+            y = m_scanner.nextInt() - 1;
 
             // vérifié que c'est dans les limite de la carte
-            if (carte.dansLimites(x, y))  {
+            if (m_carte.dansLimites(x, y))  {
 
                 // vérifie si la case est libre
-                if (donjon.getCarte().getCase(x, y).estLibre()) {
+                if (m_donjon.getCarte().getCase(x, y).estLibre()) {
                     p.setPosition(x, y);
                     p.getAffichage();
 
                     // Ajout du personnage a la carte et à la liste
-                    if (donjon.ajouterEntite(p)) {
+                    if (m_donjon.ajouterEntite(p)) {
                         System.out.println("Personnage \"" + p.getNom() + "\" placé à (" + (x+1) + ", " + (y+1) + ").");
                         placeTrouvee = true;
                     } else {
@@ -118,8 +118,8 @@ public class AffichagePersonnage {
                 System.out.println("4 - Halfelin");
                 System.out.print("=> ");
 
-                int choix = scanner.nextInt();
-                scanner.nextLine();
+                int choix = m_scanner.nextInt();
+                m_scanner.nextLine();
 
                 switch (choix) {
                     case 1 -> race = Race.HUMAIN;
@@ -130,7 +130,7 @@ public class AffichagePersonnage {
                 }
             } catch (Exception e) {
                 System.out.println("Veuillez entrer un nombre valide.");
-                scanner.nextLine();
+                m_scanner.nextLine();
             }
         }
         return race;
@@ -146,8 +146,8 @@ public class AffichagePersonnage {
                 System.out.println("3 - Magicien");
                 System.out.println("4 - Roublard");
                 System.out.print("> ");
-                int choix = scanner.nextInt();
-                scanner.nextLine();
+                int choix = m_scanner.nextInt();
+                m_scanner.nextLine();
 
                 switch (choix) {
                     case 1 -> personnage = new Guerrier(nom, race);
@@ -158,7 +158,7 @@ public class AffichagePersonnage {
                 }
             } catch (Exception e) {
                 System.out.println("Veuillez entrer un nombre valide.");
-                scanner.nextLine();
+                m_scanner.nextLine();
             }
         }
         return personnage;

@@ -12,18 +12,18 @@ import java.util.Scanner;
  * Gère les tours des personnages et des monstres, les actions possibles, et l'affichage
  */
 public class AffichagePartie {
-    private Scanner scanner;
-    private Donjon donjon;
-    private Carte carte;
-    private ArrayList<Personnage> personnages;
-    private ArrayList<Monstre> monstres;
+    private Scanner m_scanner;
+    private Donjon m_donjon;
+    private Carte m_carte;
+    private ArrayList<Personnage> m_personnages;
+    private ArrayList<Monstre> m_monstres;
 
     public AffichagePartie(Scanner scanner, Donjon donjon, Carte carte, ArrayList<Personnage> personnages, ArrayList<Monstre> monstres) {
-        this.scanner = scanner;
-        this.donjon = donjon;
-        this.carte = carte;
-        this.personnages = personnages;
-        this.monstres = monstres;
+        this.m_scanner = scanner;
+        this.m_donjon = donjon;
+        this.m_carte = carte;
+        this.m_personnages = personnages;
+        this.m_monstres = monstres;
     }
 
     /**
@@ -31,14 +31,14 @@ public class AffichagePartie {
      */
     public void demarrerPartie() {
         ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
-        tousLesCombattants.addAll(personnages);
-        tousLesCombattants.addAll(monstres);
+        tousLesCombattants.addAll(m_personnages);
+        tousLesCombattants.addAll(m_monstres);
 
-        GestionTour gestionTour = new GestionTour(tousLesCombattants, carte, scanner);
+        GestionTour gestionTour = new GestionTour(tousLesCombattants, m_carte, m_scanner);
         boolean partieEnCours = true;
         afficherDetails();
         System.out.println("\n=== Début du tour ===");
-        donjon.afficher();
+        m_donjon.afficher();
 
         while (partieEnCours) {
             Combattants combattant = gestionTour.getCombattantActuel();
@@ -71,7 +71,7 @@ public class AffichagePartie {
                     actionsRestantes--;
                 }
                 case 2 -> {
-                    Combattants cible = choisirCible(gestionTour, combattant, scanner);
+                    Combattants cible = choisirCible(gestionTour, combattant, m_scanner);
                     if (cible != null) {
                         gestionTour.attaquer(combattant, cible);
                         actionsRestantes--;
@@ -107,8 +107,9 @@ public class AffichagePartie {
                     System.out.println("Choix invalide.");
                 }
             }
-            donjon.afficher();
+            m_donjon.afficher();
         }
+        ajouterCommentaire();
         gestionTour.passerAuProchainTour();
     }
 
@@ -121,10 +122,10 @@ public class AffichagePartie {
         while (true) {
             try {
                 System.out.print(message);
-                return scanner.nextInt();
+                return m_scanner.nextInt();
             } catch (Exception e) {
                 System.out.println("Entrée invalide. Veuillez entrer un nombre entier.");
-                scanner.nextLine();
+                m_scanner.nextLine();
             }
         }
     }
@@ -153,13 +154,13 @@ public class AffichagePartie {
     private void ramasserEquipement(Personnage perso, GestionTour gestionTour ) {
         int x = perso.getX();
         int y = perso.getY();
-        Case c = carte.getCase(x,y);
+        Case c = m_carte.getCase(x,y);
         Affichable contenu = c.getContenu();
 
         if (contenu != null && contenu.getType().equals("eq")) {
             Equipement e = (Equipement) contenu;
             gestionTour.ramasserEquipement(perso, e);
-            carte.viderCase(x,y);
+            m_carte.viderCase(x,y);
         }
         else {
             gestionTour.ramasserEquipement(perso, null);
@@ -281,13 +282,13 @@ public class AffichagePartie {
             x = lireEntier("Entrez la ligne : ");
             y = lireEntier("Entrez la colonne : ");
 
-            if (carte.dansLimites(x, y)) {
+            if (m_carte.dansLimites(x, y)) {
                 break;
             }
             System.out.println("COORDONNÉES HORS LIMITES. Veuillez réessayer.");
         }
 
-        Case c = carte.getCase(x-1, y-1);
+        Case c = m_carte.getCase(x-1, y-1);
         System.out.println("Contenu de la case (" + x + "," + y + ") :");
 
 
@@ -316,12 +317,12 @@ public class AffichagePartie {
     public boolean getGagnant() {
         boolean personnagesVivants = false;
         boolean monstresVivants = false;
-        for (Personnage p : personnages) {
+        for (Personnage p : m_personnages) {
             if (!p.estMort()) {
                 personnagesVivants = true;
             }
         }
-        for (Monstre m : monstres) {
+        for (Monstre m : m_monstres) {
             if (!m.estMort()) {
                 monstresVivants = true;
             }
@@ -362,7 +363,7 @@ public class AffichagePartie {
                 }
             } catch (Exception e) {
                 System.out.println("Entrée invalide. Veuillez entrer un numéro valide.");
-                scanner.nextLine();
+                m_scanner.nextLine();
             }
         }
 
@@ -400,6 +401,16 @@ public class AffichagePartie {
 
     }
 
+    private void ajouterCommentaire() {
+        System.out.print("Souhaitez-vous ajouter un commentaire sur cette action ? (o/n) ");
+        String reponse = m_scanner.nextLine().trim().toLowerCase();
+        if (reponse.equals("o")) {
+            System.out.print("Veuilez entrer votre commentaire : ");
+            String commentaire = m_scanner.nextLine().trim();
+            System.out.println("Commentaire enregistré : \"" + commentaire + "\"");
+        }
+    }
 
 
 }
+

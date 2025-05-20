@@ -116,6 +116,8 @@ public class AffichagePartie {
             m_donjon.afficher();
         }
         ajouterCommentaire();
+        deplacerEntité();
+        demanderObstacle();
         gestionTour.passerAuProchainTour();
     }
 
@@ -414,6 +416,60 @@ public class AffichagePartie {
             System.out.print("Veuilez entrer votre commentaire : ");
             String commentaire = m_scanner.nextLine().trim();
             System.out.println("Commentaire enregistré : \"" + commentaire + "\"");
+        }
+    }
+
+    private void deplacerEntité(){
+
+        System.out.println("");
+        System.out.println("Souhaitez vous déplacer une personnage o/n");
+        String reponse = m_scanner.nextLine().trim().toLowerCase();
+        if (reponse.equals("o")){
+              ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
+              tousLesCombattants.addAll(m_personnages);
+              tousLesCombattants.addAll(m_monstres);
+              GestionTour gestionTour = new GestionTour(tousLesCombattants, m_carte, m_scanner);
+
+              gestionTour.seDeplacer(choisirEntité());
+
+        }
+
+    }
+
+    private Combattants choisirEntité(){
+        ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
+        tousLesCombattants.addAll(m_personnages);
+        tousLesCombattants.addAll(m_monstres);
+
+        Scanner scanner = new Scanner(System.in);
+        // Affichage de tous les combattants
+        for (int i = 0; i < tousLesCombattants.size(); i++) {
+            System.out.println((i + 1) + ". " + tousLesCombattants.get(i).getNom());
+        }
+
+        System.out.print("Choisissez un combattant (1-" + tousLesCombattants.size() + ") : ");
+        int choix = -1;
+
+        while (choix < 1 || choix > tousLesCombattants.size()) {
+            if (scanner.hasNextInt()) {
+                choix = scanner.nextInt();
+                if (choix < 1 || choix > tousLesCombattants.size()) {
+                    System.out.print("Choix invalide. Réessayez : ");
+                }
+            } else {
+                scanner.next();
+                System.out.print("Veuillez entrer un nombre : ");
+            }
+        }
+        return tousLesCombattants.get(choix - 1);
+    }
+
+    private void demanderObstacle(){
+        System.out.println("Souhaitez vous placer un obstacle ? (o/n) ");
+        String reponse = m_scanner.nextLine().trim().toLowerCase();
+        if (reponse.equals("o")){
+           AfficherObstacle afficherObstacle = new AfficherObstacle(m_scanner, m_donjon, m_carte);
+           afficherObstacle.affichePlacerObstacle();
         }
     }
 

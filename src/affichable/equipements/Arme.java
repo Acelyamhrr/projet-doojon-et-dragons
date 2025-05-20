@@ -43,6 +43,12 @@ public class Arme extends Equipement {
                 this.m_estArmeDeGuerrem_ = false;
                 this.m_estDistance = true;
             }
+            case "épée à deux mains" -> {
+                this.m_degats = "2d6";
+                this.m_portee = 1;
+                this.m_estArmeDeGuerrem_ = true;
+                this.m_estDistance = false;
+            }
             default -> throw new IllegalArgumentException("Arme inconnue : " + nom);
         }
     }

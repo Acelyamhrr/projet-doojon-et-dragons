@@ -302,4 +302,8 @@ public abstract class Personnage implements Combattants {
         return m_equipements;
     }
 
+    public void setPv(int pv) {
+        this.m_pointsDeVie += pv;
+    }
+
 }

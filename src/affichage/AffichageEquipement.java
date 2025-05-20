@@ -106,6 +106,7 @@ public class AffichageEquipement {
             System.out.println("5) arbalète légère");
             System.out.println("6) fronde");
             System.out.println("7) arc court");
+             System.out.println("8) épée à deux mains");
             System.out.print("=> ");
             try {
                 choix = m_scanner.nextInt();
@@ -118,6 +119,7 @@ public class AffichageEquipement {
                     case 5 -> armeChoisie = new Arme("arbalète légère");
                     case 6 -> armeChoisie = new Arme("fronde");
                     case 7 -> armeChoisie = new Arme("arc court");
+                    case 8-> armeChoisie = new Arme("épée à deux mains");
                     default -> System.out.println("Choix invalide, veuillez réessayer.");
                 }
             } catch (Exception e) {

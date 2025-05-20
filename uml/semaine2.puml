@@ -5,10 +5,6 @@ skinparam classFontStyle Bold
 skinparam style strictuml
 hide empty members
 
-
-
-hide empty members
-
 package affichable{
 
     interface Affichable {

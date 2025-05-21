@@ -23,6 +23,8 @@ public abstract class Personnage implements Combattants {
     private Arme m_armeEquipee;
     private Armure m_armureEquipee;
 
+
+
     private int m_x, m_y;
 
     public Personnage(String nom, Race race, int pointsDeVie) {
@@ -302,8 +304,10 @@ public abstract class Personnage implements Combattants {
         return m_equipements;
     }
 
+    public abstract String getRace();
+
+    @Override
     public void setPv(int pv) {
         this.m_pointsDeVie += pv;
     }
-
 }

@@ -5,7 +5,6 @@ import affichable.combattants.Combattants;
 import affichable.equipements.Equipement;
 import affichable.combattants.personnages.Personnage;
 import affichable.combattants.monstres.Monstre;
-import jeu.Des;
 import jeu.Donjon;
 import jeu.GestionTour;
 import jeu.carte.Carte;
@@ -118,7 +117,6 @@ public class AffichagePartie {
         }
         ajouterCommentaire();
         deplacerEntité();
-        infligerDegats(combattant);
         demanderObstacle();
         gestionTour.passerAuProchainTour();
     }
@@ -474,35 +472,6 @@ public class AffichagePartie {
            afficherObstacle.affichePlacerObstacle();
         }
     }
-
-    private void infligerDegats(Combattants combattants) {
-        System.out.println("Souhaitez-vous infliger des dégâts à : " + combattants.getNom() + " ? (o/n)");
-        String reponse = m_scanner.nextLine().trim().toLowerCase();
-        if (reponse.equals("o")) {
-            while (true){
-                try {
-                    System.out.print("Entrez le nombre de dés : ");
-                    int nbDes = Integer.parseInt(m_scanner.nextLine());
-
-                    System.out.print("Entrez le nombre de faces : ");
-                    int nbFaces = Integer.parseInt(m_scanner.nextLine());
-
-                    String notation = nbDes + "d" + nbFaces;
-                    int degats = Des.lancer(notation);
-
-                    System.out.println("Vous infligez " + degats + " dégâts à " + combattants.getNom() + " !");
-                    combattants.subirDegats(degats);
-                    break;
-
-                } catch (Exception e) {
-                    System.out.println("Erreur : veuillez entrer uniquement des nombres valides.");
-                }
-            }
-        }else {
-            System.out.println("Aucun dégât infligé à " + combattants.getNom() + ".");
-        }
-    }
-
 
 
 }

@@ -80,6 +80,7 @@ public class Monstre implements Combattants {
         return m_pointsDeVie;
     }
 
+
     @Override
     public void getPV(int pv){
         this.m_pointsDeVie += pv;
@@ -154,6 +155,11 @@ public class Monstre implements Combattants {
 
         sb.append("========================\n");
         return sb.toString();
+    }
+
+    @Override
+    public void setPv(int pv) {
+        m_pointsDeVie += pv;
     }
 
 

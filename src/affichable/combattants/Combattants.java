@@ -8,7 +8,6 @@ public interface Combattants extends Affichable {
     int getM_dexterite();
     int getM_classeArmure();
     int getM_pointsDeVie();
-    void setPV(int pv);
     int getM_porteeAttaque();
     int getM_degatsAttaque();
     void subirDegats(int degats);
@@ -19,4 +18,6 @@ public interface Combattants extends Affichable {
     int getM_initiative();
 
     String toString();
+
+    void setPv(int pv);
 }

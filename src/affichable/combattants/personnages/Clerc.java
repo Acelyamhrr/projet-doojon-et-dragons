@@ -2,6 +2,7 @@ package affichable.combattants.personnages;
 
 import affichable.equipements.Arme;
 import affichable.equipements.Armure;
+import affichable.sorts.Guerison;
 
 public class Clerc extends Personnage {
 
@@ -15,5 +16,11 @@ public class Clerc extends Personnage {
         ajouterEquipement(new Armure("Armure d'écailles"));
         ajouterEquipement(new Arme("Arbalète légère"));
     }
+
+    @Override
+    public String getRace() {
+        return "Clerc";
+    }
+
 
 }

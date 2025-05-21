@@ -7,6 +7,7 @@ public class Arme extends Equipement {
     private final int m_portee;
     private final boolean m_estArmeDeGuerrem_;
     private final boolean m_estDistance;
+        private int m_bonusSort = 0;
 
     public Arme(String nom) {
         super(nom);
@@ -76,12 +77,13 @@ public class Arme extends Equipement {
 
     public int calculerDegats() {
         Random rnd = new Random();
-        return switch (m_degats) {
+        int base = switch (m_degats) {
             case "1d4" -> rnd.nextInt(4) + 1;
             case "1d6" -> rnd.nextInt(6) + 1;
             case "1d8" -> rnd.nextInt(8) + 1;
             default -> 0;
         };
+        return base + m_bonusSort;
     }
 
     @Override
@@ -93,6 +95,11 @@ public class Arme extends Equipement {
     public String toString() {
         return super.toString() + " (dégâts: " + m_degats + ", portée: " + m_portee + (m_estDistance ? ", distance" : ", CàC") + ")";
     }
+
+    public void ajouterBonus(int bonus) {
+        m_bonusSort += bonus;
+    }
+
 
 
 }

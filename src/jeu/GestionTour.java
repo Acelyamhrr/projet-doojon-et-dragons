@@ -428,5 +428,7 @@ public class GestionTour {
     public void retirerCombattant(Combattants c) {
         m_combattants.remove(c);
     }
+
+
 }
 

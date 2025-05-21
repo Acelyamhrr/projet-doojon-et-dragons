@@ -3,6 +3,7 @@ package affichable.sorts;
 import affichable.combattants.Combattants;
 import affichable.combattants.personnages.Personnage;
 
+import javax.swing.text.Position;
 import java.util.ArrayList;
 
 public class BoogieWoogie extends Sort{
@@ -14,7 +15,9 @@ public class BoogieWoogie extends Sort{
 
     @Override
     public void lancer(Personnage lanceur, ArrayList<Combattants> cibles) {
-        if (cibles.size() != 2) return;
+        if (cibles.size() != 2) {
+            return;
+        }
 
         Combattants c1 = cibles.get(0);
         Combattants c2 = cibles.get(1);

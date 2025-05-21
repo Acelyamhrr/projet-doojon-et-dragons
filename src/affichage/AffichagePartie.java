@@ -5,6 +5,7 @@ import affichable.combattants.Combattants;
 import affichable.equipements.Equipement;
 import affichable.combattants.personnages.Personnage;
 import affichable.combattants.monstres.Monstre;
+import affichable.sorts.Sort;
 import jeu.Donjon;
 import jeu.GestionTour;
 import jeu.carte.Carte;
@@ -68,7 +69,7 @@ public class AffichagePartie {
         int actionsRestantes = 3;
 
         while (actionsRestantes > 0) {
-            afficherMenu(actionsRestantes);
+            afficherMenu(actionsRestantes, combattant);
             int choix = lireEntier("=>");
 
             switch (choix) {
@@ -106,6 +107,19 @@ public class AffichagePartie {
                     afficherFicheCombattant(gestionTour);
                 }
                 case 7 -> {
+                    if (combattant.getType().equals("p")) {
+                        Personnage perso = (Personnage) combattant;
+                        if (perso.getRace().equals("Clerc") || perso.getRace().equals("Magicien")) {
+                            // Lancer un sort
+                            lancerSort(perso, gestionTour);
+                            actionsRestantes--;
+                        }
+                    } else {
+                        gestionTour.passerAuProchainTour();
+                        return;
+                    }
+                }
+                case 8 -> {
                     gestionTour.passerAuProchainTour();
                     return;
                 }
@@ -118,6 +132,31 @@ public class AffichagePartie {
         ajouterCommentaire();
         gestionTour.passerAuProchainTour();
     }
+
+    /**
+     * Lancer un sort
+     */
+    private void lancerSort(Personnage perso, GestionTour gestionTour) {
+        System.out.println("Liste des sorts disponibles :");
+
+        String[] sortDispo = {};
+        if (perso.getRace().equals("Clerc")) {
+            sortDispo = new String[]{"Guerison"};
+        }
+        if (perso.getRace().equals("Magicien")) {
+            sortDispo = new String[]{"Guerison", "Boogie Woogie", "Arme Magique"};
+        }
+
+        System.out.println("Choisissez un sort à lancer :");
+        for (int i = 0; i < sortDispo.length; i++) {
+            System.out.println((i+1) + ". " + sortDispo[i]);
+        }
+        System.out.print("Votre choix : ");
+        int choix = m_scanner.nextInt();
+
+
+    }
+
 
     /**
      * Gerer les erreurs lors des lectures des entiers
@@ -141,7 +180,7 @@ public class AffichagePartie {
      * Affiche le menu des actions dispo pour le joueur.
      * @param actions Nombre d'actions qui reste pour le joueur.
      */
-    private void afficherMenu(int actions) {
+    private void afficherMenu(int actions, Combattants combattant) {
         System.out.println("Actions restantes : " + actions);
         System.out.println("1. Se déplacer");
         System.out.println("2. Attaquer");
@@ -149,7 +188,17 @@ public class AffichagePartie {
         System.out.println("4. S'équiper");
         System.out.println("5. Voir le contenu d'une case (vos actions restantes ne seront pas décrémentées)");
         System.out.println("6. Afficher la fiche d'un combattant (ne consomme pas d'actions");
-        System.out.println("7. Fin du tour");
+
+        if (combattant.getType().equals("p")) {
+            Personnage personnage = (Personnage) combattant;
+            if (personnage.getRace().equals("Clerc") || personnage.getRace().equals("Magicien")) {
+                System.out.println("7. Lancer un sort");
+                System.out.println("8. Fin du tour");
+            }
+        }
+        else {
+            System.out.println("7. Fin du tour");
+        }
     }
 
     /**

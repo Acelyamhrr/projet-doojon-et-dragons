@@ -15,4 +15,9 @@ public class Guerrier extends Personnage{
         ajouterEquipement(new Arme("Épée longue")); // Une épée avec un bonus d'attaque
         ajouterEquipement(new Arme("Arbalète légère")); // Une arbalète légère avec un bonus d'attaque
     }
+
+    @Override
+    public String getRace() {
+        return "Guerrier";
+    }
 }

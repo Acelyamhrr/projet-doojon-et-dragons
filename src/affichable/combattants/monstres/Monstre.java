@@ -82,11 +82,6 @@ public class Monstre implements Combattants {
 
 
     @Override
-    public void getPV(int pv){
-        this.m_pointsDeVie += pv;
-    }
-
-    @Override
     public int getM_porteeAttaque() {
         return m_porteeAttaque;
     }

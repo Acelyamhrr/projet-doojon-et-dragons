@@ -73,7 +73,7 @@ public class AffichagePartie {
         int actionsRestantes = 3;
 
         while (actionsRestantes > 0) {
-            afficherMenu(actionsRestantes, combattant);
+            afficherMenu(actionsRestantes);
             int choix = lireEntier("=>");
 
             switch (choix) {
@@ -111,19 +111,6 @@ public class AffichagePartie {
                     afficherFicheCombattant(gestionTour);
                 }
                 case 7 -> {
-                    if (combattant.getType().equals("p")) {
-                        Personnage perso = (Personnage) combattant;
-                        if (perso.getRace().equals("Clerc") || perso.getRace().equals("Magicien")) {
-                            // Lancer un sort
-                            lancerSort(perso, gestionTour);
-                            actionsRestantes--;
-                        }
-                    } else {
-                        gestionTour.passerAuProchainTour();
-                        return;
-                    }
-                }
-                case 8 -> {
                     gestionTour.passerAuProchainTour();
                     return;
                 }
@@ -134,6 +121,9 @@ public class AffichagePartie {
             m_donjon.afficher();
         }
         ajouterCommentaire();
+        deplacerEntité();
+        infligerDegats(combattant);
+        demanderObstacle();
         gestionTour.passerAuProchainTour();
     }
 
@@ -265,7 +255,7 @@ public class AffichagePartie {
      * Affiche le menu des actions dispo pour le joueur.
      * @param actions Nombre d'actions qui reste pour le joueur.
      */
-    private void afficherMenu(int actions, Combattants combattant) {
+    private void afficherMenu(int actions) {
         System.out.println("Actions restantes : " + actions);
         System.out.println("1. Se déplacer");
         System.out.println("2. Attaquer");
@@ -273,17 +263,7 @@ public class AffichagePartie {
         System.out.println("4. S'équiper");
         System.out.println("5. Voir le contenu d'une case (vos actions restantes ne seront pas décrémentées)");
         System.out.println("6. Afficher la fiche d'un combattant (ne consomme pas d'actions");
-
-        if (combattant.getType().equals("p")) {
-            Personnage personnage = (Personnage) combattant;
-            if (personnage.getRace().equals("Clerc") || personnage.getRace().equals("Magicien")) {
-                System.out.println("7. Lancer un sort");
-                System.out.println("8. Fin du tour");
-            }
-        }
-        else {
-            System.out.println("7. Fin du tour");
-        }
+        System.out.println("7. Fin du tour");
     }
 
     /**
@@ -548,6 +528,88 @@ public class AffichagePartie {
             System.out.print("Veuilez entrer votre commentaire : ");
             String commentaire = m_scanner.nextLine().trim();
             System.out.println("Commentaire enregistré : \"" + commentaire + "\"");
+        }
+    }
+
+    private void deplacerEntité(){
+
+        System.out.println("");
+        System.out.println("Souhaitez vous déplacer une personnage o/n");
+        String reponse = m_scanner.nextLine().trim().toLowerCase();
+        if (reponse.equals("o")){
+              ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
+              tousLesCombattants.addAll(m_personnages);
+              tousLesCombattants.addAll(m_monstres);
+              GestionTour gestionTour = new GestionTour(tousLesCombattants, m_carte, m_scanner);
+
+              gestionTour.seDeplacer(choisirEntité());
+
+        }
+
+    }
+
+    private Combattants choisirEntité(){
+        ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
+        tousLesCombattants.addAll(m_personnages);
+        tousLesCombattants.addAll(m_monstres);
+
+        Scanner scanner = new Scanner(System.in);
+        // Affichage de tous les combattants
+        for (int i = 0; i < tousLesCombattants.size(); i++) {
+            System.out.println((i + 1) + ". " + tousLesCombattants.get(i).getNom());
+        }
+
+        System.out.print("Choisissez un combattant (1-" + tousLesCombattants.size() + ") : ");
+        int choix = -1;
+
+        while (choix < 1 || choix > tousLesCombattants.size()) {
+            if (scanner.hasNextInt()) {
+                choix = scanner.nextInt();
+                if (choix < 1 || choix > tousLesCombattants.size()) {
+                    System.out.print("Choix invalide. Réessayez : ");
+                }
+            } else {
+                scanner.next();
+                System.out.print("Veuillez entrer un nombre : ");
+            }
+        }
+        return tousLesCombattants.get(choix - 1);
+    }
+
+    private void demanderObstacle(){
+        System.out.println("Souhaitez vous placer un obstacle ? (o/n) ");
+        String reponse = m_scanner.nextLine().trim().toLowerCase();
+        if (reponse.equals("o")){
+           AfficherObstacle afficherObstacle = new AfficherObstacle(m_scanner, m_donjon, m_carte);
+           afficherObstacle.affichePlacerObstacle();
+        }
+    }
+
+     private void infligerDegats(Combattants combattants) {
+        System.out.println("Souhaitez-vous infliger des dégâts à : " + combattants.getNom() + " ? (o/n)");
+        String reponse = m_scanner.nextLine().trim().toLowerCase();
+        if (reponse.equals("o")) {
+            while (true){
+                try {
+                    System.out.print("Entrez le nombre de dés : ");
+                    int nbDes = Integer.parseInt(m_scanner.nextLine());
+
+                    System.out.print("Entrez le nombre de faces : ");
+                    int nbFaces = Integer.parseInt(m_scanner.nextLine());
+
+                    String notation = nbDes + "d" + nbFaces;
+                    int degats = Des.lancer(notation);
+
+                    System.out.println("Vous infligez " + degats + " dégâts à " + combattants.getNom() + " !");
+                    combattants.subirDegats(degats);
+                    break;
+
+                } catch (Exception e) {
+                    System.out.println("Erreur : veuillez entrer uniquement des nombres valides.");
+                }
+            }
+        }else {
+            System.out.println("Aucun dégât infligé à " + combattants.getNom() + ".");
         }
     }
 

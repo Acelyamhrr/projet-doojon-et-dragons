@@ -69,7 +69,7 @@ package affichable{
 
         package personnages {
 
-            abstract class Personnage <<abstract>> implements Combattants{
+            abstract class Personnage <<abstract>> implements affichable.combattants.Combattants{
                  - m_nom : String
                  - m_race : Race
                  - m_pointsDeVie : Integer
@@ -246,6 +246,10 @@ package affichage {
         - afficherDetails()
         - afficherDetailsAffichable(a: Affichable)
         - ajouterCommentaire()
+        - deplacerEntite()
+        - choisirEntite() : Combattants
+        - demanderObstacle()
+        - infligerDegats(combattants: Combattants)
     }
 
     class AffichagePersonnage {

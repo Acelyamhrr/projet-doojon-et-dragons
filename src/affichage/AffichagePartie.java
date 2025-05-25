@@ -10,6 +10,7 @@ import affichable.sorts.ArmeMagique;
 import affichable.sorts.BoogieWoogie;
 import affichable.sorts.Guerison;
 import affichable.sorts.Sort;
+import jeu.Des;
 import jeu.Donjon;
 import jeu.GestionTour;
 import jeu.carte.Carte;
@@ -73,7 +74,7 @@ public class AffichagePartie {
         int actionsRestantes = 3;
 
         while (actionsRestantes > 0) {
-            afficherMenu(actionsRestantes);
+            afficherMenu(actionsRestantes, combattant);
             int choix = lireEntier("=>");
 
             switch (choix) {
@@ -111,9 +112,23 @@ public class AffichagePartie {
                     afficherFicheCombattant(gestionTour);
                 }
                 case 7 -> {
+                    if (combattant.getType().equals("p")) {
+                        Personnage perso = (Personnage) combattant;
+                        if (perso.getRace().equals("Clerc") || perso.getRace().equals("Magicien")) {
+                            // Lancer un sort
+                            lancerSort(perso, gestionTour);
+                            actionsRestantes--;
+                        }
+                    } else {
+                        gestionTour.passerAuProchainTour();
+                        return;
+                    }
+                }
+                case 8 -> {
                     gestionTour.passerAuProchainTour();
                     return;
                 }
+
                 default -> {
                     System.out.println("Choix invalide.");
                 }
@@ -255,7 +270,7 @@ public class AffichagePartie {
      * Affiche le menu des actions dispo pour le joueur.
      * @param actions Nombre d'actions qui reste pour le joueur.
      */
-    private void afficherMenu(int actions) {
+    private void afficherMenu(int actions, Combattants combattant) {
         System.out.println("Actions restantes : " + actions);
         System.out.println("1. Se déplacer");
         System.out.println("2. Attaquer");
@@ -263,7 +278,17 @@ public class AffichagePartie {
         System.out.println("4. S'équiper");
         System.out.println("5. Voir le contenu d'une case (vos actions restantes ne seront pas décrémentées)");
         System.out.println("6. Afficher la fiche d'un combattant (ne consomme pas d'actions");
-        System.out.println("7. Fin du tour");
+        if (combattant.getType().equals("p")) {
+            Personnage personnage = (Personnage) combattant;
+            if (personnage.getRace().equals("Clerc") || personnage.getRace().equals("Magicien")) {
+                System.out.println("7. Lancer un sort");
+                System.out.println("8. Fin du tour");
+            }
+        }
+        else {
+            System.out.println("7. Fin du tour");
+        }
+
     }
 
     /**

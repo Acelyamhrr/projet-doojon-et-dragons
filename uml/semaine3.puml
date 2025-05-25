@@ -1,0 +1,464 @@
+@startuml
+skinparam style strictuml
+
+skinparam shadowing false
+skinparam roundcorner 0
+
+skinparam linetype ortho
+
+skinparam classFontStyle bold
+skinparam classFontSize 11
+skinparam classAttributeIconSize 0
+
+skinparam classBorderColor #000000
+skinparam classArrowColor #000000
+
+hide empty members
+
+
+package affichable{
+
+    interface Affichable {
+        + getAffichage() : String
+        + getX() : Integer
+        + getY() : Integer
+        + setPosition(x : Integer, y : Integer)
+    }
+
+    package combattants{
+
+        package monstres {
+
+            class Monstre implements affichable.combattants.Combattants {
+                - m_nom : String
+                - m_type : String
+                - m_porteeAttaque : Integer
+                - m_degatsAttaque : Integer
+                - m_pointsDeVie : Integer
+                - m_vitesse : Integer
+                - m_force : Integer
+                - m_dexterite : Integer
+                - m_classeArmure : Integer
+                - m_initiative : Integer
+                - m_x : Integer
+                - m_y : Integer
+
+                + <<create>> Monstre(m_nom: String, m_type: String, m_porteeAttaque: Integer, m_degatsAttaque: Integer,
+                          m_pointsDeVie: Integer, m_vitesse: Integer, m_force: Integer,
+                          m_dexterite: Integer, m_classeArmure: Integer, m_initiative: Integer)
+                + getAffichage() : String
+                + getX() : Integer
+                + getY() : Integer
+                + setPosition(x: Integer, y: Integer)
+                + getNom() : String
+                + getForce() : Integer
+                + getDexterite() : Integer
+                + getClasseArmure() : Integer
+                + getPointsDeVie() : Integer
+                + getPorteeAttaque() : Integer
+                + getDegatsAttaque() : Integer
+                + subirDegats(degats: Integer)
+                + setInitiative(initiative: Integer)
+                + getInitiative() : Integer
+                + getType() : String
+                + estMort() : Boolean
+                + getVitesse() : Integer
+                + getNomType() : String
+                + toString() : String
+            }
+
+            class Dragon extends affichable.combattants.monstres.Monstre {
+                + <<create>> Dragon(m_nom: String)
+                + getAffichage() : String
+            }
+
+            class Gobelin extends affichable.combattants.monstres.Monstre {
+                + <<create>> Gobelin(m_nom: String)
+                + getAffichage() : String
+            }
+        }
+
+        package personnages {
+
+            abstract class Personnage <<abstract>> implements affichable.combattants.Combattants{
+                 - m_nom : String
+                 - m_race : Race
+                 - m_pointsDeVie : Integer
+                 - m_force : Integer
+                 - m_dexterite : Integer
+                 - m_vitesse : Integer
+                 - m_initiative : Integer
+                 - m_x : Integer
+                 - m_y : Integer
+
+                + <<create>> Personnage(m_nom: String, m_race: Race, m_pointsDeVie: Integer)
+                + {abstract} equiperDeBase()
+                + equiper(e: Equipement)
+                + ajouterEquipement(e : Equipement)
+                + getAffichage() : String
+                + estMort() : Boolean
+                + getX() : Integer
+                + getY() : Integer
+                + setPosition(x: Integer, y: Integer)
+                + getNom() : String
+                + getForce() : Integer
+                + getDexterite() : Integer
+                + getClasseArmure() : Integer
+                + getPointsDeVie() : Integer
+                + getPorteeAttaque() : Integer
+                + getDegatsAttaque() : Integer
+                + subirDegats(degats: Integer)
+                + setInitiative(initiative: Integer)
+                + getInitiative() : Integer
+                + getType() : String
+                + getArmeEquipee() : Arme
+                + getVitesse() : Integer
+                + getEquipement() : Equipement[*]
+                + initialiserCaracteristiques()
+                + toString() : String
+                + setPv(pv: Integer)
+                + {abstract} getRace(): String
+
+            }
+
+            class Clerc extends affichable.combattants.personnages.Personnage {
+                + <<create>> Clerc(m_nom: String, m_race: Race)
+                + equiperDeBase()
+                + getRace(): String
+            }
+
+            class Guerrier extends affichable.combattants.personnages.Personnage {
+                + <<create>> Guerrier(m_nom: String, m_race: Race)
+                + equiperDeBase()
+                + getRace(): String
+            }
+
+            class Magicien extends affichable.combattants.personnages.Personnage {
+                + <<create>> Magicien(m_nom: String, m_race: Race)
+                + equiperDeBase()
+                + getRace(): String
+            }
+
+            class Roublard extends affichable.combattants.personnages.Personnage {
+                + <<create>> Roublard(m_nom: String, m_race: Race)
+                + equiperDeBase()
+            }
+
+            enum Race <<enumerate>> {
+                HUMAIN
+                NAIN
+                ELFE
+                HALFELIN
+            }
+        }
+        interface Combattants extends affichable.Affichable{
+                + getNom() : String
+                + getForce() : Integer
+                + getDexterite() : Integer
+                + getClasseArmure() : Integer
+                + getPointsDeVie() : Integer
+                + getPorteeAttaque() : Integer
+                + getDegatsAttaque() : Integer
+                + subirDegats(degats : Integer)
+                + setInitiative(initiative : Integer)
+                + getInitiative() : Integer
+                + estMort() : Boolean
+                + getVitesse() :Integer
+                + toString(): String
+                + setPv(pv: Integer)
+        }
+
+    }
+
+    package equipements {
+        abstract class Equipement <<abstract>> implements affichable.Affichable{
+            - m_nom : String
+            - m_x : Integer
+            - m_y : Integer
+
+            + <<create>> Equipement(m_nom: String)
+            + getNom() : String
+            + {abstract} getTypeEquipement() : String
+            + toString() : String
+            + setPosition(x : Integer, y : Integer)
+            + getX() : Integer
+            + getY() : Integer
+            + getAffichage() : String
+            + getType() : String
+            + getModificateurVitesse() : Integer
+        }
+
+        class Armure extends affichable.equipements.Equipement {
+            - m_classeArmure : Integer
+            - m_estLourde : Boolean
+
+            + <<create>> Armure(m_nom: String)
+            + getClasseArmure() : Integer
+            + estLourde() : Boolean
+            + getModificateurVitesse() : Integer
+            + getTypeEquipement() : String
+            + toString() : String
+            + getAffichage() : String
+        }
+
+        class Arme extends affichable.equipements.Equipement {
+            - m_degats : String
+            - m_portee : Integer
+            - m_estArmeDeGuerre : Boolean
+            - m_estDistance : Boolean
+            - m_bonusSort: Integer
+
+            + <<create>> Arme(m_nom: String)
+            + getDegats() : Integer
+            + getPortee() : Integer
+            + estArmeDeGuerre() : Boolean
+            + estDistance() : Boolean
+            + getModificateurVitesse() : Integer
+            + calculerDegats() : Integer
+            + getTypeEquipement : String
+            + toString() : String
+            + ajouterBonus(bonus: Integer)
+        }
+    }
+
+    package sorts {
+
+        class Sort {
+            - m_nom: String
+            + <<create>> Sort(nom: String)
+            + getNom(): String
+            + {abstract} lancer(lanceur: Personnage, cibles Combattants[*])
+        }
+        class ArmeMagique extends affichable.sorts.Sort {
+            + <<create>> ArmeMagique(armeCible: Arme)
+            + lancer(lanceur: Personnage, cibles Combattants[*])
+        }
+
+        class BoogieWoogie extends affichable.sorts.Sort {
+            + <<create>> BoogieWoogie()
+            + lancer(lanceur: Personnage, cibles Combattants[*])
+        }
+
+        class Guerison extends affichable.sorts.Sort {
+            + <<create>> Guerison()
+            + lancer(lanceur: Personnage, cibles Combattants[*])
+        }
+
+
+
+
+
+    }
+
+}
+
+package affichage {
+
+    class AffichageEquipement {
+        + <<create>> AffichageEquipement(donjon : Donjon, carte : Carte)
+        + afficherPlacerArme()
+        + afficherPlacerArmure()
+        - choisirArme() : Arme
+        - choisirArmure() : Armure
+    }
+
+    class AffichageCarte {
+        <<create>> AffichageCarte (scanner : Scanner)
+        + afficherMap() : Donjon
+        + genereationAutomatique() : Boolean
+    }
+
+    class AffichageMonstre {
+        + <<create>> AffichageMonstre (donjon : Donjon, carte : Carte)
+        + creerMonstres() : Monstre[*]
+        + afficherPlacerMonstres(m: Monstre)
+        - ajouterDragon() : Monstre
+        - ajouterGobelin() : Monstre
+        - ajouterNouveauMonstre() : Monstre
+        + afficherMenuMonstre()
+        - afficherFiche(monstre: Monstre)
+    }
+
+    class AffichagePartie {
+        + «create» AffichagePartie(donjon: Donjon, carte: Carte, personnages: Personnage[*], monstres: Monstres[*])
+        + demarrerPartie()
+        - jouerTour(combattant: Combattants, gestionTour: GestionTour)
+        - lireEntier(message: String) : Integer
+        - afficherMenu(actions: Integer, (combattant: Combattants))
+        - ramasserEquipement(perso: Personnage, gestionTour: GestionTour)
+        - choisirCible(gestionTour: GestionTour, attaquant: Combattants, scanner: Scanner) : Combattants
+        - calculerPortee(attaquant: Combattants) : Integer
+        - verifierFinPartie(gestionTour: GestionTour) : Boolean
+        - voirContenuCase()
+        - getGagnant() : Boolean
+        - afficherDetails()
+        - afficherDetailsAffichable(a: Affichable)
+        - ajouterCommentaire()
+        - deplacerEntite()
+        - choisirEntite() : Combattants
+        - demanderObstacle()
+        - infligerDegats(combattants: Combattants)
+        - lancerSort(perso: Personnage, (gestionTour: GestionTour)
+
+    }
+
+    class AffichagePersonnage {
+        - {static} m_numeroJoueur : Integer
+
+        + <<create>> AffichagePersonnage(donjon : Donjon, carte : Carte)
+        + afficher() : Personnage[*]
+        + afficherPlacerPersonnage(p : Personnage)
+        - choisirRace() : Race
+        - choisirClasse(nom: String, race: Race) : Personnage
+        - choisirEtEquiperArme(personnage: Personnage, armes: Equipement[*])
+        - choisirEtEquiperArmure(personnage: Personnage, armures: Equipement[*])
+    }
+
+     class AfficherObstacle {
+        + <<create>> AfficherObstacle( donjon : Donjon, carte : Carte)
+        + affichePlacerObstacle()
+        - demanderCoordonnee(type: String, max: Integer) : Integer
+     }
+}
+
+package jeu{
+    package carte{
+        class Carte {
+            - m_hauteur : Integer
+            - m_largeur : Integer
+
+            + <<create>> Carte(hauteur : Integer, largeur : Integer)
+            + dansLimites(x : Integer, y : Integer) : Integer
+            + placerObstacle(x : Integer, y : Integer) : Boolean
+            + ajouterAffichable(a : Affichable) : Boolean
+            + viderCase(x : Integer, y : Integer)
+            + afficher()
+            + getHauteur() : Integer
+            + getLargeur() : Integer
+            + getCase(x : Integer, y : Integer) : Case
+        }
+
+        class Case {
+            - m_obstacle : Boolean
+
+            + <<create>> Case()
+            + estLibre() : Boolean
+            + placerObstacle()
+            + placerContenu(a : Affichable)
+            + placerNonVisible(a : Affichable)
+            + vider()
+            + getAffichage() : String
+            + getContenu() : Affichable
+            + getNonVisible() : Affichable
+            + estObstacle() : Boolean
+            + retirerCombattant()
+        }
+    }
+    class Donjon {
+        + <<create>> Donjon(hauteur : Integer, largeur : Integer)
+        - trouverCaseLibre() : Integer[]
+        + miseEnPlaceAleatoire(personnages : Personnage[*])
+        + ajouterEntite(a : Affichable) : Boolean
+        + afficher()
+        + getCarte() : Carte
+        + getEntites() : Affichable[*]
+    }
+
+    class GestionTour {
+        - m_indexActuel : Integer
+
+        + <<create>> GestionTour(combattants:Combattants[*], carte: Carte, scanner: Scanner)
+        - genererInitiative()
+        - trierParInitiative()
+        + afficherCasesAccessibles(combattant: Combattants, distance: Integer)
+        + validerCoordonnees(x: Integer, y: Integer, cases: Integer[*]) : Boolean
+        - gererDeplacementVersCaseEquipement(combattant: Combattants, xDepart: Integer, yDepart: Integer, xArrivee: Integer, yArrivee: Integer, equipement: Equipement)
+        - effectuerDeplacementSimple(combattant: Combattants, xDepart: Integer, yDepart: Integer, xArrivee: Integer, yArrivee: Integer)
+        + seDeplacer(combattant: Combattants)
+        - demanderCoordonnees(casesAccessibles: int[*]) : int[*]
+        - coordonneesToString(ligne: Integer, colonne: Integer) : String
+        - convertirSaisieEnCoordonnees(saisie: String) : int[*]
+        + attaquer(attaquant: Combattants, cible: Combattants)
+        + ramasserEquipement(personnage: Personnage, equipement: Equipement)
+        + equiper(personnage: Personnage)
+        + getCombattants()
+        + getCombattantActuel() : Combattants
+        + passerAuProchainTour()
+        + retirerCombattant(c: Combattants)
+    }
+
+    class MiseEnPlaceDonjon {
+        +<<create>> MiseEnPlaceDonjon(donjon : Donjon, personnages : Personnage[*], monstres :Monstre[*], carte : Carte)
+        + initialiserDeroulement(personnages : Personnage[*]) : Boolean
+        + placerPersonnages()
+        + placerMonstres()
+        + generationComplete()
+    }
+}
+
+package main{
+    class Main {
+
+    }
+}
+
+
+Personnage .>Race : <<use>>
+Personnage o--> "0..*\n - m_equipements" Equipement : a pour équipements >
+Personnage o--> "0..1\n - m_armeEquipee" Arme : a pour arme équipée
+Personnage o--> "0..1\n - m_armureEquipee" Armure : a pour armure équipée
+
+AffichageCarte ..> Donjon : <<instanciate>>
+
+AffichageEquipement *--> "1\n- m_donjon" Donjon : Equipements du donjon >
+AffichageEquipement *--> "1\n- m_carte" Carte : Equipement de la carte >
+AffichageEquipement ..> Equipement : <<instanciate>>
+
+AffichageMonstre *--> "1\n- m_donjon" Donjon : Monstres du donjon >
+AffichageMonstre *--> "1\n- m_carte" Carte : Monstres de la carte >
+AffichageMonstre ..> Monstre : <<instanciate>>
+
+AffichagePartie *--> "1\n- m_donjon" Donjon
+AffichagePartie *--> "1\n- m_carte" Carte
+AffichagePartie *--> "1..*\n- m_personnages" Personnage : a pour joueurs >
+AffichagePartie *--> "1..*\n- m_monstres" Monstre : a pour monsytres >
+AffichagePartie ..> GestionTour : <<instanciate>>
+
+AffichagePersonnage *--> "1\n- m_donjon" Donjon
+AffichagePersonnage *--> "1\n- m_carte" Carte
+AffichagePersonnage ..> Personnage : <<instantiate>>
+
+AfficherObstacle *--> "1\n- m_donjon" Donjon
+AfficherObstacle *--> "1\n- m_carte" Carte
+
+Carte *--> "1\n- m_grille" Case
+Carte *--> "1\n- m_nonVisible" Affichable
+
+Case *--> "1\n- m_contenu" affichable
+Case *--> "1\n- m_nonVisible" affichable
+
+Donjon *--> "1\n- m_carte" Carte
+Donjon *--> "1\n- m_entites" affichable
+Donjon ..> Case : <<uses>>
+
+GestionTour *--> "1\n- m_combattants" combattants
+GestionTour *--> "1\n- m_carte" Carte
+
+
+MiseEnPlaceDonjon *--> "1\n- m_donjon" Donjon
+MiseEnPlaceDonjon *--> "1\n- m_carte" Carte
+MiseEnPlaceDonjon *--> "1\n- m_personnages" Personnage
+MiseEnPlaceDonjon *--> "1\n- m_monstres" Monstre
+MiseEnPlaceDonjon ..> affichable.combattants : <<uses>>
+MiseEnPlaceDonjon ..> Carte : <<uses>>
+
+affichable.sorts o--> "0..1\n - m_armeCible" Arme : a pour cible
+affichable.sorts *--> Combattants : <<uses>>
+
+
+
+
+Main .> affichage : <<use>>
+
+
+@enduml

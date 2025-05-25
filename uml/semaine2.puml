@@ -1,5 +1,4 @@
 @startuml
-'https://plantuml.com/class-diagram
 skinparam classAttributeIconSize 0
 skinparam classFontStyle Bold
 skinparam style strictuml

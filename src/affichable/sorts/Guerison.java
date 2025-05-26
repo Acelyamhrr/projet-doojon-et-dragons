@@ -15,8 +15,10 @@ public class Guerison extends Sort{
 
     @Override
     public void lancer(Personnage lanceur, ArrayList<Combattants> cibles) {
-
-        if (cibles.size() != 1 || !cibles.get(0).getType().equals("p")) return;
+        if (!cibles.get(0).getType().equals("p")) {
+            System.out.println("La guérison ne peut être lancée que sur un personnage.");
+            return;
+        }
 
         Personnage cible = (Personnage) cibles.get(0);
 

@@ -119,6 +119,9 @@ public class AffichagePartie {
                             lancerSort(perso, gestionTour);
                             actionsRestantes--;
                         }
+                        else {
+                            gestionTour.passerAuProchainTour();
+                        }
                     } else {
                         gestionTour.passerAuProchainTour();
                         return;
@@ -148,12 +151,14 @@ public class AffichagePartie {
     private void lancerSort(Personnage perso, GestionTour gestionTour) {
         System.out.println("Liste des sorts disponibles :");
 
-        String[] sortDispo = {};
-        if (perso.getRace().equals("Clerc")) {
+        String[] sortDispo;
+        String classe = perso.getRace().trim();
+        if (classe.equalsIgnoreCase("Clerc")) {
             sortDispo = new String[]{"Guerison"};
-        }
-        if (perso.getRace().equals("Magicien")) {
+        } else if (classe.equalsIgnoreCase("Magicien")) {
             sortDispo = new String[]{"Guerison", "BoogieWoogie", "ArmeMagique"};
+        } else {
+            sortDispo = new String[0];
         }
 
         System.out.println("Choisissez un sort à lancer :");
@@ -161,7 +166,21 @@ public class AffichagePartie {
             System.out.println((i+1) + ". " + sortDispo[i]);
         }
         System.out.print("Votre choix : ");
-        int choix = m_scanner.nextInt();
+
+        int choix;
+        try {
+            choix = m_scanner.nextInt();
+            m_scanner.nextLine(); // Consommer la fin de ligne
+        } catch (Exception e) {
+            System.out.println("Entrée invalide, veuillez entrer un nombre.");
+            m_scanner.nextLine(); // nettoyer l'entrée incorrecte
+            return;
+        }
+
+        if (choix < 1 || choix > sortDispo.length) {
+            System.out.println("Choix de sort invalide.");
+            return;
+        }
 
         String sortChoisi = sortDispo[choix - 1];
         System.out.println("Vous lancez le sort : " + sortChoisi);
@@ -170,41 +189,73 @@ public class AffichagePartie {
             case "Guerison" -> {
                 System.out.println("Choisissez une cible à soigner :");
 
-                ArrayList<Combattants> cible = new ArrayList<>();
-                cible.add(choisirCible(gestionTour, perso, m_scanner));
-                if (!cible.isEmpty()) {
-                    Sort guerison = new Guerison();
-                    guerison.lancer(perso, cible);
+                ArrayList<Combattants> cibles = new ArrayList<>();
+                for (Combattants c : gestionTour.getCombattants()) {
+                    if (c.getType().equals("p") && !c.estMort()) cibles.add(c);
                 }
-
+                if (cibles.isEmpty()) {
+                    System.out.println("Aucune cible disponible !");
+                    return;
+                }
+                for (int i = 0; i < cibles.size(); i++) {
+                    System.out.println((i + 1) + ". " + cibles.get(i).getNom() + " (PV: " + cibles.get(i).getM_pointsDeVie() + ")");
+                }
+                int choixPerso = lireEntier("=>");
+                if (choixPerso < 1 || choixPerso > cibles.size()) {
+                    System.out.println("Choix invalide.");
+                    return;
+                }
+                ArrayList<Combattants> cible = new ArrayList<>();
+                cible.add(cibles.get(choixPerso - 1));
+                new Guerison().lancer(perso, cible);
             }
 
             case "BoogieWoogie" -> {
                 System.out.println("Choisissez deux cibles à échanger :");
 
-                ArrayList<Combattants> cibles = new ArrayList<>();
-                Combattants cible1 = choisirCible(gestionTour, perso, m_scanner);
-                Combattants cible2 = choisirCible(gestionTour, perso, m_scanner);
-
-                if (cible1 != null && cible2 != null && !cible1.equals(cible2)) {
-                    cibles.add(cible1);
-                    cibles.add(cible2);
-                    Sort boogieWoogie = new BoogieWoogie();
-                    boogieWoogie.lancer(perso, cibles);
-                } else {
-                    System.out.println("Deux cibles distinctes sont nécessaires pour Boogie Woogie.");
+                ArrayList<Combattants> vivants = new ArrayList<>();
+                for (Combattants c : gestionTour.getCombattants()) {
+                    if (!c.estMort()) vivants.add(c);
                 }
+                if (vivants.size() < 2) {
+                    System.out.println("Pas assez de cibles !");
+                    return;
+                }
+                for (int i = 0; i < vivants.size(); i++) {
+                    System.out.println((i + 1) + ". " + vivants.get(i).getNom());
+                }
+                int choix1 = lireEntier("Cible 1 =>");
+                int choix2 = lireEntier("Cible 2 =>");
+                if (choix1 < 1 || choix1 > vivants.size() || choix2 < 1 || choix2 > vivants.size() || choix1 == choix2) {
+                    System.out.println("Deux cibles distinctes sont nécessaires.");
+                    return;
+                }
+                ArrayList<Combattants> cibles = new ArrayList<>();
+                cibles.add(vivants.get(choix1 - 1));
+                cibles.add(vivants.get(choix2 - 1));
+                new BoogieWoogie().lancer(perso, cibles);
             }
 
             case "ArmeMagique" -> {
                 System.out.println("Choisissez un personnage cible pour Arme Magique :");
-                Combattants cibleTemp = choisirCible(gestionTour, perso, m_scanner);
-                if (cibleTemp == null || !cibleTemp.getType().equals("p")) {
-                    System.out.println("Cible invalide, ce sort ne peut être lancé que sur un personnage.");
-                    break;
-                }
 
-                Personnage cible = (Personnage) cibleTemp;
+                ArrayList<Combattants> persos = new ArrayList<>();
+                for (Combattants c : gestionTour.getCombattants()) {
+                    if (c.getType().equals("p") && !c.estMort()) persos.add(c);
+                }
+                if (persos.isEmpty()) {
+                    System.out.println("Aucune cible disponible !");
+                    return;
+                }
+                for (int i = 0; i < persos.size(); i++) {
+                    System.out.println((i + 1) + ". " + persos.get(i).getNom());
+                }
+                int choixArmeMag = lireEntier("=>");
+                if (choixArmeMag < 1 || choixArmeMag > persos.size()) {
+                    System.out.println("Choix invalide.");
+                    return;
+                }
+                Personnage cible = (Personnage) persos.get(choixArmeMag - 1);
 
                 ArrayList<Equipement> armesPossedees = new ArrayList<>();
                 for (Equipement eq : cible.getEquipements()) {
@@ -223,10 +274,14 @@ public class AffichagePartie {
                     System.out.println((i + 1) + " - " + armesPossedees.get(i).getNom());
                 }
 
-                int choixArme = -1;
-                if (m_scanner.hasNextInt()) {
+                int choixArme;
+                try {
                     choixArme = m_scanner.nextInt() - 1;
                     m_scanner.nextLine();
+                } catch (Exception e) {
+                    System.out.println("Entrée invalide, veuillez entrer un nombre.");
+                    m_scanner.nextLine();
+                    break;
                 }
 
                 if (choixArme < 0 || choixArme >= armesPossedees.size()) {
@@ -241,10 +296,9 @@ public class AffichagePartie {
                 cibleList.add(cible);
                 armeMagique.lancer(perso, cibleList);
             }
-
-
         }
     }
+
 
 
 
@@ -283,6 +337,9 @@ public class AffichagePartie {
             if (personnage.getRace().equals("Clerc") || personnage.getRace().equals("Magicien")) {
                 System.out.println("7. Lancer un sort");
                 System.out.println("8. Fin du tour");
+            }
+            else {
+                System.out.println("7. Fin du tour");
             }
         }
         else {
@@ -543,7 +600,6 @@ public class AffichagePartie {
             }
             default -> System.out.println("Type inconnu : " + type);
         }
-
     }
 
     private void ajouterCommentaire() {
@@ -639,5 +695,9 @@ public class AffichagePartie {
     }
 
 
+    // TO DO
+    // faire en sorte que les actions restabtes soient décrémentées que si l'action est réussie.
+    // décomposer lancerSort
+    // revoir les classes. Classe affichage ne doit pas faire autre chose que l'affichage.
 }
 

@@ -243,11 +243,6 @@ package affichable{
             + <<create>> Guerison()
             + lancer(lanceur: Personnage, cibles Combattants[*])
         }
-
-
-
-
-
     }
 
 }

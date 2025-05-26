@@ -152,8 +152,8 @@ public class AffichagePersonnage {
 
                 switch (choix) {
                     case 1 -> personnage = new Guerrier(nom, race);
-                    case 2 -> personnage = new Magicien(nom, race);
-                    case 3 -> personnage = new Clerc(nom, race);
+                    case 2 -> personnage = new Clerc(nom, race);
+                    case 3 -> personnage = new Magicien(nom, race);
                     case 4 -> personnage = new Roublard(nom, race);
                     default -> System.out.println("Veuillez entrer un nombre entre 1 et 4. ");
                 }

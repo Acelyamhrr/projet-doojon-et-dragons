@@ -226,6 +226,28 @@ public class GestionTour {
         }
     }
 
+    public void echangerPositions(Combattants c1, Combattants c2) {
+        int x1 = c1.getM_x();
+        int y1 = c1.getM_y();
+        int x2 = c2.getM_x();
+        int y2 = c2.getM_y();
+
+        // Retirer les deux combattants de leurs cases
+        m_carte.getCase(x1, y1).retirerCombattant();
+        m_carte.getCase(x2, y2).retirerCombattant();
+
+        // Échanger les positions
+        c1.setPosition(x2, y2);
+        c2.setPosition(x1, y1);
+
+        // Réafficher les combattants aux nouvelles positions
+        m_carte.ajouterAffichable(c1);
+        m_carte.ajouterAffichable(c2);
+
+        System.out.println("Échange de positions entre " + c1.getNom() + " et " + c2.getNom());
+    }
+
+
     private int[] demanderCoordonnees(ArrayList<int[]> casesAccssibles) {
         while (true) {
             try {

@@ -63,7 +63,8 @@ public class AffichagePartie {
 
     /**
      * Gère les actions possibles pendant le tour d'un combattant.
-     * @param combattant Le combattant jouant le tour.
+     *
+     * @param combattant  Le combattant jouant le tour.
      * @param gestionTour La classe de gestion des tours.
      */
     private void jouerTour(Combattants combattant, GestionTour gestionTour) {
@@ -118,8 +119,7 @@ public class AffichagePartie {
                             // Lancer un sort
                             lancerSort(perso, gestionTour);
                             actionsRestantes--;
-                        }
-                        else {
+                        } else {
                             gestionTour.passerAuProchainTour();
                         }
                     } else {
@@ -163,7 +163,7 @@ public class AffichagePartie {
 
         System.out.println("Choisissez un sort à lancer :");
         for (int i = 0; i < sortDispo.length; i++) {
-            System.out.println((i+1) + ". " + sortDispo[i]);
+            System.out.println((i + 1) + ". " + sortDispo[i]);
         }
         System.out.print("Votre choix : ");
 
@@ -233,7 +233,7 @@ public class AffichagePartie {
                 ArrayList<Combattants> cibles = new ArrayList<>();
                 cibles.add(vivants.get(choix1 - 1));
                 cibles.add(vivants.get(choix2 - 1));
-                new BoogieWoogie().lancer(perso, cibles);
+                new BoogieWoogie(gestionTour).lancer(perso, cibles);
             }
 
             case "ArmeMagique" -> {
@@ -300,10 +300,9 @@ public class AffichagePartie {
     }
 
 
-
-
     /**
      * Gerer les erreurs lors des lectures des entiers
+     *
      * @param message
      * @return
      */
@@ -322,6 +321,7 @@ public class AffichagePartie {
 
     /**
      * Affiche le menu des actions dispo pour le joueur.
+     *
      * @param actions Nombre d'actions qui reste pour le joueur.
      */
     private void afficherMenu(int actions, Combattants combattant) {
@@ -337,12 +337,10 @@ public class AffichagePartie {
             if (personnage.getRace().equals("Clerc") || personnage.getRace().equals("Magicien")) {
                 System.out.println("7. Lancer un sort");
                 System.out.println("8. Fin du tour");
-            }
-            else {
+            } else {
                 System.out.println("7. Fin du tour");
             }
-        }
-        else {
+        } else {
             System.out.println("7. Fin du tour");
         }
 
@@ -350,29 +348,30 @@ public class AffichagePartie {
 
     /**
      * Permet à un perso de ramasser un équipement présent sur sa case.
-     * @param perso Le perso actif
+     *
+     * @param perso       Le perso actif
      * @param gestionTour Gestion du tour
      */
-    private void ramasserEquipement(Personnage perso, GestionTour gestionTour ) {
+    private void ramasserEquipement(Personnage perso, GestionTour gestionTour) {
         int x = perso.getM_x();
         int y = perso.getM_y();
-        Case c = m_carte.getCase(x,y);
+        Case c = m_carte.getCase(x, y);
         Affichable contenu = c.getContenu();
 
         if (contenu != null && contenu.getType().equals("eq")) {
             Equipement e = (Equipement) contenu;
             gestionTour.ramasserEquipement(perso, e);
-            m_carte.viderCase(x,y);
-        }
-        else {
+            m_carte.viderCase(x, y);
+        } else {
             gestionTour.ramasserEquipement(perso, null);
         }
     }
 
     /**
      * Affiche les ennemis à portée et permet de sélectionner une cible pour l'attaque
+     *
      * @param gestionTour Gestion du tour
-     * @param attaquant Qui est en train d'attaquer
+     * @param attaquant   Qui est en train d'attaquer
      * @param scanner
      * @return Cible choisie, ou null si pas de cible valide.
      */
@@ -428,6 +427,7 @@ public class AffichagePartie {
 
     /**
      * Calcule la portée d'attaque du combattant par rapport aux types ...
+     *
      * @param attaquant Celui qui attaque
      * @return Portee max de son attaque
      */
@@ -442,6 +442,7 @@ public class AffichagePartie {
 
     /**
      * Vérifie si la partie est finis
+     *
      * @param gestionTour Gestion de la partie
      * @return true si la partie est finis, sinon false.
      */
@@ -490,7 +491,7 @@ public class AffichagePartie {
             System.out.println("COORDONNÉES HORS LIMITES. Veuillez réessayer.");
         }
 
-        Case c = m_carte.getCase(x-1, y-1);
+        Case c = m_carte.getCase(x - 1, y - 1);
         System.out.println("Contenu de la case (" + x + "," + y + ") :");
 
 
@@ -514,6 +515,7 @@ public class AffichagePartie {
 
     /**
      * pour savoir si ce sont les persos qui ont remportés la partie.
+     *
      * @return true si victoire des personnages, false sinon.
      */
     public boolean getGagnant() {
@@ -571,7 +573,7 @@ public class AffichagePartie {
 
     }
 
-    private void afficherDetails(){
+    private void afficherDetails() {
         System.out.println("\n--------------------------- Liste des details de la map ---------------------------");
         System.out.println("# = arme");
         System.out.println("@ = armure");
@@ -612,24 +614,24 @@ public class AffichagePartie {
         }
     }
 
-    private void deplacerEntité(){
+    private void deplacerEntité() {
 
         System.out.println("");
         System.out.println("Souhaitez vous déplacer une personnage o/n");
         String reponse = m_scanner.nextLine().trim().toLowerCase();
-        if (reponse.equals("o")){
-              ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
-              tousLesCombattants.addAll(m_personnages);
-              tousLesCombattants.addAll(m_monstres);
-              GestionTour gestionTour = new GestionTour(tousLesCombattants, m_carte, m_scanner);
+        if (reponse.equals("o")) {
+            ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
+            tousLesCombattants.addAll(m_personnages);
+            tousLesCombattants.addAll(m_monstres);
+            GestionTour gestionTour = new GestionTour(tousLesCombattants, m_carte, m_scanner);
 
-              gestionTour.seDeplacer(choisirEntité());
+            gestionTour.seDeplacer(choisirEntité());
 
         }
 
     }
 
-    private Combattants choisirEntité(){
+    private Combattants choisirEntité() {
         ArrayList<Combattants> tousLesCombattants = new ArrayList<>();
         tousLesCombattants.addAll(m_personnages);
         tousLesCombattants.addAll(m_monstres);
@@ -657,20 +659,20 @@ public class AffichagePartie {
         return tousLesCombattants.get(choix - 1);
     }
 
-    private void demanderObstacle(){
+    private void demanderObstacle() {
         System.out.println("Souhaitez vous placer un obstacle ? (o/n) ");
         String reponse = m_scanner.nextLine().trim().toLowerCase();
-        if (reponse.equals("o")){
-           AfficherObstacle afficherObstacle = new AfficherObstacle(m_scanner, m_donjon, m_carte);
-           afficherObstacle.affichePlacerObstacle();
+        if (reponse.equals("o")) {
+            AfficherObstacle afficherObstacle = new AfficherObstacle(m_scanner, m_donjon, m_carte);
+            afficherObstacle.affichePlacerObstacle();
         }
     }
 
-     private void infligerDegats(Combattants combattants) {
+    private void infligerDegats(Combattants combattants) {
         System.out.println("Souhaitez-vous infliger des dégâts à : " + combattants.getNom() + " ? (o/n)");
         String reponse = m_scanner.nextLine().trim().toLowerCase();
         if (reponse.equals("o")) {
-            while (true){
+            while (true) {
                 try {
                     System.out.print("Entrez le nombre de dés : ");
                     int nbDes = Integer.parseInt(m_scanner.nextLine());
@@ -689,7 +691,7 @@ public class AffichagePartie {
                     System.out.println("Erreur : veuillez entrer uniquement des nombres valides.");
                 }
             }
-        }else {
+        } else {
             System.out.println("Aucun dégât infligé à " + combattants.getNom() + ".");
         }
     }
@@ -700,4 +702,3 @@ public class AffichagePartie {
     // décomposer lancerSort
     // revoir les classes. Classe affichage ne doit pas faire autre chose que l'affichage.
 }
-

@@ -197,7 +197,8 @@ public class GestionTour {
      *
      * @param combattant
      */
-    public void seDeplacer(Combattants combattant) {
+    public Boolean seDeplacer(Combattants combattant) {
+        Boolean ok = false;
         try {
             int distanceMax = combattant.getM_vitesse() / 3;
             int x = combattant.getM_x();
@@ -207,7 +208,7 @@ public class GestionTour {
 
             if (casesAccessibles.isEmpty()) {
                 System.out.println("Aucune case accessible !");
-                return;
+                return ok;
             }
 
             int[] destination = demanderCoordonnees(casesAccessibles);
@@ -220,10 +221,13 @@ public class GestionTour {
             } else {
                 effectuerDeplacementSimple(combattant, x, y, ligne, colonne);
             }
+            ok = true;
         }
         catch (Exception e) {
             System.out.println("Erreur lors du déplacement : " + e.getMessage());
+            ok = false;
         }
+        return ok;
     }
 
     public void echangerPositions(Combattants c1, Combattants c2) {
@@ -305,7 +309,8 @@ public class GestionTour {
      * @param attaquant
      * @param cible
      */
-    public void attaquer(Combattants attaquant, Combattants cible) {
+    public Boolean attaquer(Combattants attaquant, Combattants cible) {
+        Boolean ok = false;
         try {
             System.out.println("=== ATTAQUE ===");
 
@@ -332,7 +337,7 @@ public class GestionTour {
 
                 if (p.getArmeEquipee() == null) {
                     System.out.println(p.getNom() + " n'a pas d'arme équipée et ne peut dont pas attaquer!");
-                    return;
+                    return ok;
                 }
 
                 degat = p.getArmeEquipee().calculerDegats();
@@ -344,6 +349,7 @@ public class GestionTour {
             if (totalAttaque >= classeArmure) {
                 cible.subirDegats(degat);
                 System.out.println("L'attaque réussit ! " + cible.getNom() + " perd " + degat + " pv.");
+                ok = true;
 
                 if (cible.estMort()) {
                     retirerCombattant(cible);
@@ -357,6 +363,7 @@ public class GestionTour {
         catch (Exception e) {
             System.out.println("Erreur lors de l'attaque : " + e.getMessage());
         }
+        return ok;
     }
 
     /**
@@ -364,10 +371,12 @@ public class GestionTour {
      * @param personnage
      * @param equipement
      */
-    public void ramasserEquipement(Personnage personnage, Equipement equipement) {
+    public Boolean ramasserEquipement(Personnage personnage, Equipement equipement) {
+        Boolean ok = false;
         try {
             if (equipement != null) {
                 personnage.ajouterEquipement(equipement);
+                ok = true;
                 System.out.println(personnage.getNom() + " a ramassé : " + equipement.getNom());
             } else {
                 System.out.println("Aucun équipement à ramasser ici.");
@@ -376,13 +385,15 @@ public class GestionTour {
         catch (Exception e) {
             System.out.println("Erreur lors du ramassage d'équipement : " + e.getMessage());
         }
+        return ok;
     }
 
     /**
      * equiper un equipement depuis l'inventaire
      * @param personnage
      */
-    public void equiper(Personnage personnage) {
+    public Boolean equiper(Personnage personnage) {
+        Boolean ok = false;
         try {
             System.out.println("Choisissez un équipement à équiper pour " + personnage.getNom() + ":");
 
@@ -413,10 +424,12 @@ public class GestionTour {
             personnage.equiper(e);
             System.out.println(personnage.getNom() + " a équipé " + e.getNom());
             System.out.println("Nouvelle vitesse : " + personnage.getM_vitesse());
+            ok = true;
         }
         catch (Exception e) {
             System.out.println("Erreur lors de l'équipement : " + e.getMessage());
         }
+        return ok;
 
 
     }

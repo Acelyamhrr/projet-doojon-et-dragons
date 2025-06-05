@@ -1,5 +1,7 @@
 package affichable.combattants.monstres;
 import affichable.combattants.Combattants;
+import affichable.equipements.Equipement;
+import jeu.carte.Carte;
 
 public class Monstre implements Combattants {
     private String m_nom;
@@ -155,6 +157,15 @@ public class Monstre implements Combattants {
     @Override
     public void setPv(int pv) {
         m_pointsDeVie += pv;
+    }
+
+
+    public void deplacerAvecEquipement(Carte carte, int xDepart, int yDepart, int xArrivee, int yArrivee, Equipement equipement) {
+        carte.getCase(xDepart, yDepart).retirerCombattant();
+        setPosition(xArrivee, yArrivee);
+        carte.ajouterAffichable(this);
+        carte.ajouterAffichable(equipement);
+        System.out.println("Seuls les personnages peuvent équiper des objets.");
     }
 
 

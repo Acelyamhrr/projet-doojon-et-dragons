@@ -2,9 +2,13 @@ package jeu;
 
 import affichable.Affichable;
 import affichable.combattants.Combattants;
+import affichable.equipements.Arme;
 import affichable.equipements.Equipement;
 import affichable.combattants.monstres.Monstre;
 import affichable.combattants.personnages.Personnage;
+import affichable.sorts.ArmeMagique;
+import affichable.sorts.BoogieWoogie;
+import affichable.sorts.Guerison;
 import jeu.carte.Carte;
 import jeu.carte.Case;
 
@@ -129,51 +133,12 @@ public class GestionTour {
     private void gererDeplacementVersCaseEquipement(Combattants combattant, int x, int y, int ligne, int colonne, Equipement equipement) {
         try {
             if (combattant.getType().equals("p")) {
-                Personnage p = (Personnage) combattant;
-
-                System.out.println("La case contient un équipement : " + equipement.getAffichage());
-
-
-                String reponse = "";
-                while (true) {
-                    try {
-                        System.out.print("Voulez-vous l'équiper ? (o/n) : ");
-                        reponse = m_scanner.next();
-                        if (reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("n")) {
-                            break;
-                        } else {
-                            System.out.println("Veuillez répondre par 'o' ou 'n'.");
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Erreur de saisie.");
-                        m_scanner.nextLine();
-                    }
-                }
-
-                // On déplace le personnage quoi qu’il arrive
-                m_carte.getCase(x, y).retirerCombattant();
-                p.setPosition(ligne, colonne);
-                m_carte.ajouterAffichable(p);
-
-                if (reponse.equalsIgnoreCase("o")) {
-                    p.ajouterEquipement(equipement);
-                    p.equiper(equipement);
-                    System.out.println(p.getNom() + " a équipé " + equipement.getNom());
-                } else {
-                    m_carte.ajouterAffichable(equipement);
-                }
-
+                ((Personnage) combattant).deplacerEtGererEquipement(m_carte, x, y, ligne, colonne, equipement, m_scanner);
             } else {
-                Monstre m = (Monstre) combattant;
-                m_carte.getCase(x, y).retirerCombattant();
-                m.setPosition(ligne, colonne);
-                m_carte.ajouterAffichable(m);
-                m_carte.ajouterAffichable(equipement);
-                System.out.println("Seuls les personnages peuvent équiper des objets.");
+                ((Monstre) combattant).deplacerAvecEquipement(m_carte, x, y, ligne, colonne, equipement);
             }
             System.out.println(combattant.getNom() + " s'est déplacé en (" + (ligne + 1) + ", " + (colonne + 1) + ")");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("Erreur lors du déplacement vers une case avec équipement : " + e.getMessage());
         }
     }
@@ -464,6 +429,71 @@ public class GestionTour {
         m_combattants.remove(c);
     }
 
+
+    public boolean traiterSort(String sort, Personnage lanceur, int[] indicesCibles, Scanner scanner) {
+        ArrayList<Combattants> cibles = lanceur.getCiblesPourSort(sort, getCombattants());
+
+        if (sort.equals("Guerison")) {
+            Combattants cible = cibles.get(indicesCibles[0]);
+            ArrayList<Combattants> liste = new ArrayList<>();
+            liste.add(cible);
+            new Guerison().lancer(lanceur, liste);
+            return true;
+        }
+
+        if (sort.equals("BoogieWoogie")) {
+            Combattants c1 = cibles.get(indicesCibles[0]);
+            Combattants c2 = cibles.get(indicesCibles[1]);
+            ArrayList<Combattants> liste = new ArrayList<>();
+            liste.add(c1);
+            liste.add(c2);
+            new BoogieWoogie(this).lancer(lanceur, liste);
+            return true;
+        }
+
+        if (sort.equals("ArmeMagique")) {
+            Personnage cible = (Personnage) cibles.get(indicesCibles[0]);
+            ArrayList<Equipement> armes = new ArrayList<>();
+            for (Equipement e : cible.getEquipements()) {
+                if (e.getTypeEquipement().equals("Arme")) {
+                    armes.add(e);
+                }
+            }
+
+            if (armes.isEmpty()) {
+                System.out.println(cible.getNom() + " ne possède aucune arme.");
+                return false;
+            }
+
+            System.out.println("Choisissez une arme parmi :");
+            for (int i = 0; i < armes.size(); i++) {
+                System.out.println((i + 1) + ". " + armes.get(i).getNom());
+            }
+
+            int choixArme;
+            try {
+                choixArme = scanner.nextInt() - 1;
+                scanner.nextLine();
+            } catch (Exception e) {
+                System.out.println("Entrée invalide.");
+                scanner.nextLine();
+                return false;
+            }
+
+            if (choixArme < 0 || choixArme >= armes.size()) {
+                System.out.println("Choix d'arme invalide.");
+                return false;
+            }
+
+            Arme armeChoisie = (Arme) armes.get(choixArme);
+            ArrayList<Combattants> liste = new ArrayList<>();
+            liste.add(cible);
+            new ArmeMagique(armeChoisie).lancer(lanceur, liste);
+            return true;
+        }
+
+        return false;
+    }
 
 }
 

@@ -4,9 +4,11 @@ import affichable.combattants.Combattants;
 import affichable.equipements.Arme;
 import affichable.equipements.Armure;
 import affichable.equipements.Equipement;
+import jeu.carte.Carte;
 
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Scanner;
 
 public abstract class Personnage implements Combattants {
     private StringBuilder txtCaracteristiques = new StringBuilder();
@@ -310,4 +312,67 @@ public abstract class Personnage implements Combattants {
     public void setPv(int pv) {
         this.m_pointsDeVie += pv;
     }
+
+    public void deplacerEtGererEquipement(Carte carte, int xDepart, int yDepart, int xArrivee, int yArrivee, Equipement equipement, Scanner scanner) {
+        carte.getCase(xDepart, yDepart).retirerCombattant();
+        setPosition(xArrivee, yArrivee);
+        carte.ajouterAffichable(this);
+
+        System.out.println("La case contient un équipement : " + equipement.getAffichage());
+        String reponse = "";
+        while (true) {
+            try {
+                System.out.print("Voulez-vous l'équiper ? (o/n) : ");
+                reponse = scanner.next();
+                if (reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("n")) {
+                    break;
+                } else {
+                    System.out.println("Veuillez répondre par 'o' ou 'n'.");
+                }
+            } catch (Exception e) {
+                System.out.println("Erreur de saisie.");
+                scanner.nextLine();
+            }
+        }
+        if (reponse.equalsIgnoreCase("o")) {
+            ajouterEquipement(equipement);
+            equiper(equipement);
+            System.out.println(getNom() + " a équipé " + equipement.getNom());
+        } else {
+            carte.ajouterAffichable(equipement);
+        }
+    }
+
+    public String[] getSortsDisponibles() {
+        String classe = getRace().trim();
+        if (classe.equals("Clerc")) {
+            return new String[]{"Guerison"};
+        }
+        else if (classe.equals("Magicien")) {
+            return new String[]{"Guerison", "BoogieWoogie", "ArmeMagique"};
+        }
+        return new String[]{};
+    }
+
+    public ArrayList<Combattants> getCiblesPourSort(String sort, ArrayList<Combattants> combattants) {
+        ArrayList<Combattants> cibles = new ArrayList<>();
+
+        switch (sort) {
+            case "Guerison", "ArmeMagique" -> {
+                for (Combattants c : combattants) {
+                    if (c.getType().equals("p") && !c.estMort()) {
+                        cibles.add(c);
+                    }
+                }
+            }
+            case "BoogieWoogie" -> {
+                for (Combattants c : combattants) {
+                    if (!c.estMort()) cibles.add(c);
+                }
+            }
+        }
+        return cibles;
+    }
+
+
 }

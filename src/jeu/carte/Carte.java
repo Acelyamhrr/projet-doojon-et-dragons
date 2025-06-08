@@ -47,8 +47,8 @@ public class Carte {
      * @param a
      */
     public boolean ajouterAffichable(Affichable a) {
-        int x = a.getM_x();
-        int y = a.getM_y();
+        int x = a.get_x();
+        int y = a.get_y();
         if (!dansLimites(x,y)) {
             return false;
         }

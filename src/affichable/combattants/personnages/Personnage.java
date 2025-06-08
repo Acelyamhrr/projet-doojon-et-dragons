@@ -1,36 +1,26 @@
 package affichable.combattants.personnages;
 
+import affichable.Affichable;
 import affichable.combattants.Combattants;
 import affichable.equipements.Arme;
 import affichable.equipements.Armure;
 import affichable.equipements.Equipement;
 import jeu.carte.Carte;
+import jeu.carte.Case;
 
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-public abstract class Personnage implements Combattants {
+public abstract class Personnage extends Combattants {
     private StringBuilder txtCaracteristiques = new StringBuilder();
-
-
-    private String m_nom;
     private Race m_race;
-    private int m_pointsDeVie;
-    private int m_force;
-    private int m_dexterite;
-    private int m_vitesse;
-    private int m_initiative;
     private ArrayList<Equipement> m_equipements;
     private Arme m_armeEquipee;
     private Armure m_armureEquipee;
 
-
-
-    private int m_x, m_y;
-
     public Personnage(String nom, Race race, int pointsDeVie) {
-        this.m_nom = nom;
+        super(nom); // Appel du constructeur simplifié de Combattants
         this.m_race = race;
         this.initialiserCaracteristiques();
         this.m_equipements = new ArrayList<>();
@@ -42,7 +32,7 @@ public abstract class Personnage implements Combattants {
         m_equipements.add(equipement);
     }
 
-    // méthode pour intit les caractéristiques du pero
+    // méthode pour init les caractéristiques du perso
     public void initialiserCaracteristiques() {
         txtCaracteristiques.append("Calcul des caractéristiques :\n");
 
@@ -174,9 +164,7 @@ public abstract class Personnage implements Combattants {
         else {
             System.out.println("Cet équipement n'est pas compatible.");
         }
-
     }
-
 
     @Override
     public String getAffichage() {
@@ -186,46 +174,9 @@ public abstract class Personnage implements Combattants {
         return m_nom.substring(0, 3).toUpperCase();
     }
 
+    // Override des méthodes spécifiques aux personnages
     @Override
-    public boolean estMort() {
-        if (m_pointsDeVie <= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public int getM_x() {
-        return m_x;
-    }
-
-    @Override
-    public int getM_y() {
-        return m_y;
-    }
-
-    public void setPosition(int x, int y) {
-        this.m_x = x;
-        this.m_y = y;
-    }
-
-    @Override
-    public String getNom() {
-        return m_nom;
-    }
-
-    @Override
-    public int getM_force() {
-        return m_force;
-    }
-
-    @Override
-    public int getM_dexterite() {
-        return m_dexterite;
-    }
-
-    @Override
-    public int getM_classeArmure() {
+    public int get_classeArmure() {
         if (m_armureEquipee != null) {
             return m_armureEquipee.getClasseArmure();
         }
@@ -233,22 +184,16 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public int getM_pointsDeVie() {
-        return m_pointsDeVie;
-    }
-
-    @Override
-    public int getM_porteeAttaque() {
+    public int get_porteeAttaque() {
         if (m_armeEquipee == null) {
             System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
             return 0;
         }
-
         return m_armeEquipee.getPortee();
     }
 
     @Override
-    public int getM_degatsAttaque() {
+    public int get_degatsAttaque() {
         if (m_armeEquipee == null) {
             System.out.println(m_nom + " n'a pas d'arme équipée et ne peut pas attaquer !");
             return 0;  // Si pas d'arme, pas d'attaque
@@ -270,25 +215,6 @@ public abstract class Personnage implements Combattants {
     }
 
     @Override
-    public void subirDegats(int degats) {
-        m_pointsDeVie -= degats;
-        if (m_pointsDeVie <= 0) {
-            System.out.println(m_nom + " est **vaincu** !");
-        }
-        System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + m_pointsDeVie);
-    }
-
-    @Override
-    public void setM_initiative(int m_initiative) {
-        this.m_initiative = m_initiative;
-    }
-
-    @Override
-    public int getM_initiative() {
-        return m_initiative;
-    }
-
-    @Override
     public String getType() {
         return "p";
     }
@@ -297,47 +223,20 @@ public abstract class Personnage implements Combattants {
         return m_armeEquipee;
     }
 
-    @Override
-    public int getM_vitesse() {
-        return m_vitesse;
-    }
-
     public ArrayList<Equipement> getEquipements() {
         return m_equipements;
     }
 
     public abstract String getRace();
 
-    @Override
-    public void setPv(int pv) {
-        this.m_pointsDeVie += pv;
-    }
-
-    public void deplacerEtGererEquipement(Carte carte, int xDepart, int yDepart, int xArrivee, int yArrivee, Equipement equipement, Scanner scanner) {
+    public void deplacerEtGererEquipement(Carte carte, int xDepart, int yDepart, int xArrivee, int yArrivee, Equipement equipement, boolean veutEquiper) {
         carte.getCase(xDepart, yDepart).retirerCombattant();
         setPosition(xArrivee, yArrivee);
         carte.ajouterAffichable(this);
 
-        System.out.println("La case contient un équipement : " + equipement.getAffichage());
-        String reponse = "";
-        while (true) {
-            try {
-                System.out.print("Voulez-vous l'équiper ? (o/n) : ");
-                reponse = scanner.next();
-                if (reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("n")) {
-                    break;
-                } else {
-                    System.out.println("Veuillez répondre par 'o' ou 'n'.");
-                }
-            } catch (Exception e) {
-                System.out.println("Erreur de saisie.");
-                scanner.nextLine();
-            }
-        }
-        if (reponse.equalsIgnoreCase("o")) {
+        if (veutEquiper) {
             ajouterEquipement(equipement);
             equiper(equipement);
-            System.out.println(getNom() + " a équipé " + equipement.getNom());
         } else {
             carte.ajouterAffichable(equipement);
         }
@@ -374,5 +273,41 @@ public abstract class Personnage implements Combattants {
         return cibles;
     }
 
+
+
+
+
+
+    @Override
+    public void seDeplacer(Carte carte, int ligne, int colonne, boolean veutEquiper) {
+        Case destination = carte.getCase(ligne, colonne);
+        Affichable contenu = destination.getContenu();
+
+        if (contenu == null) {
+            deplacerVers(carte, ligne, colonne);
+        }
+        else if (contenu.getType().equals("eq")) {
+            Equipement equipement = (Equipement) contenu;
+            deplacerEtGererEquipement(carte, m_x, m_y, ligne, colonne, equipement, veutEquiper);
+        } else {
+            System.out.println("La case est occupée.");
+        }
+    }
+
+
+
+    public void reinitialiser() {
+        String classe = getRace().toLowerCase();
+
+        switch (classe) {
+            case "guerrier" -> this.m_pointsDeVie = 100;
+            case "voleur" -> this.m_pointsDeVie = 80;
+            case "clerc" -> this.m_pointsDeVie = 90;
+            case "magicien" -> this.m_pointsDeVie = 70;
+            default -> this.m_pointsDeVie = 85; // Valeur par défaut
+        }
+
+        initialiserCaracteristiques();
+    }
 
 }

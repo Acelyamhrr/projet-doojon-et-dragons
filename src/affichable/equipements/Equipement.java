@@ -27,11 +27,11 @@ public abstract class Equipement implements Affichable {
         this.y = y;
     }
 
-    public int getM_x() {
+    public int get_x() {
         return x;
     }
 
-    public int getM_y() {
+    public int get_y() {
         return y;
     }
 

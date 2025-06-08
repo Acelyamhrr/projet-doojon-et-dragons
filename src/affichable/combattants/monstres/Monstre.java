@@ -1,35 +1,17 @@
 package affichable.combattants.monstres;
+import affichable.Affichable;
 import affichable.combattants.Combattants;
 import affichable.equipements.Equipement;
 import jeu.carte.Carte;
+import jeu.carte.Case;
 
-public class Monstre implements Combattants {
-    private String m_nom;
-    private int m_porteeAttaque;
-    private int m_degatsAttaque;
-    private int m_pointsDeVie;
-    private int m_vitesse;
-    private int m_force;
-    private int m_dexterite;
-    private int m_classeArmure;
-    private int m_initiative;
+public class Monstre extends Combattants {
     private String m_type;
-
-    private int x, y;
-
 
     public Monstre(String nom, String type, int porteeAttaque, int degatsAttaque,
                    int pointsDeVie, int vitesse, int force, int dexterite, int classeArmure, int initiative) {
-        this.m_nom = nom;
+        super(nom, force, dexterite, classeArmure, pointsDeVie, porteeAttaque, degatsAttaque, vitesse, initiative);
         this.m_type = type;
-        this.m_porteeAttaque = porteeAttaque;
-        this.m_degatsAttaque = degatsAttaque;
-        this.m_pointsDeVie = pointsDeVie;
-        this.m_vitesse = vitesse;
-        this.m_force = force;
-        this.m_dexterite = dexterite;
-        this.m_classeArmure = classeArmure;
-        this.m_initiative = initiative;
     }
 
     public String getNomType() {
@@ -42,93 +24,8 @@ public class Monstre implements Combattants {
     }
 
     @Override
-    public int getM_x() {
-        return x;
-    }
-
-    @Override
-    public int getM_y() {
-        return y;
-    }
-
-    public void setPosition(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-
-
-    @Override
-    public String getNom() {
-        return m_nom;
-    }
-
-    @Override
-    public int getM_force() {
-        return m_force;
-    }
-
-    @Override
-    public int getM_dexterite() {
-        return m_dexterite;
-    }
-
-    @Override
-    public int getM_classeArmure() {
-        return m_classeArmure;
-    }
-
-    @Override
-    public int getM_pointsDeVie() {
-        return m_pointsDeVie;
-    }
-
-
-    @Override
-    public int getM_porteeAttaque() {
-        return m_porteeAttaque;
-    }
-
-    @Override
-    public int getM_degatsAttaque() {
-        return m_degatsAttaque;
-    }
-
-    @Override
-    public void subirDegats(int degats) {
-        m_pointsDeVie -= degats;
-        if (m_pointsDeVie <= 0) {
-            m_pointsDeVie = 0;
-            System.out.println(m_nom + " est **vaincu** !");
-        }
-        System.out.println(m_nom + " a subi " + degats + " points de dégâts.\nPoints de vie restants : " + m_pointsDeVie);
-    }
-
-    @Override
-    public void setM_initiative(int m_initiative) {
-        this.m_initiative = m_initiative;
-    }
-
-    @Override
-    public int getM_initiative() {
-        return m_initiative;
-    }
-
-    @Override
     public String getType() {
         return "m";
-    }
-
-    @Override
-    public boolean estMort() {
-        if (m_pointsDeVie <= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public int getM_vitesse() {
-        return m_vitesse;
     }
 
     @Override
@@ -138,27 +35,21 @@ public class Monstre implements Combattants {
         sb.append("=== FICHE DU MONSTRE ===\n");
         sb.append("Nom     : ").append(getNom()).append("\n");
         sb.append("Type    : ").append(getNomType()).append("\n");
-        sb.append("PV      : ").append(getM_pointsDeVie()).append("\n");
+        sb.append("PV      : ").append(get_pointsDeVie()).append("\n");
 
         sb.append("\n>>> Caractéristiques\n");
-        sb.append("Force     : ").append(getM_force()).append("\n");
-        sb.append("Dextérité : ").append(getM_dexterite()).append("\n");
-        sb.append("Vitesse   : ").append(getM_vitesse()).append("\n");
-        sb.append("Classe d'Armure : ").append(getM_classeArmure()).append("\n");
+        sb.append("Force     : ").append(get_force()).append("\n");
+        sb.append("Dextérité : ").append(get_dexterite()).append("\n");
+        sb.append("Vitesse   : ").append(get_vitesse()).append("\n");
+        sb.append("Classe d'Armure : ").append(get_classeArmure()).append("\n");
 
         sb.append("\n>>> Capacités de Combat\n");
-        sb.append("Portée d'Attaque : ").append(getM_porteeAttaque()).append("\n");
-        sb.append("Dégâts d'Attaque : ").append(getM_degatsAttaque()).append("\n");
+        sb.append("Portée d'Attaque : ").append(get_porteeAttaque()).append("\n");
+        sb.append("Dégâts d'Attaque : ").append(get_degatsAttaque()).append("\n");
 
         sb.append("========================\n");
         return sb.toString();
     }
-
-    @Override
-    public void setPv(int pv) {
-        m_pointsDeVie += pv;
-    }
-
 
     public void deplacerAvecEquipement(Carte carte, int xDepart, int yDepart, int xArrivee, int yArrivee, Equipement equipement) {
         carte.getCase(xDepart, yDepart).retirerCombattant();
@@ -168,5 +59,27 @@ public class Monstre implements Combattants {
         System.out.println("Seuls les personnages peuvent équiper des objets.");
     }
 
+
+
+
+
+
+
+
+    @Override
+    public void seDeplacer(Carte carte, int ligne, int colonne, boolean veutEquiper) {
+        Case destination = carte.getCase(ligne, colonne);
+        Affichable contenu = destination.getContenu();
+
+        if (contenu == null) {
+            deplacerVers(carte, ligne, colonne);
+        }
+        else if (contenu.getType().equals("eq")) {
+            Equipement equipement = (Equipement) contenu;
+            deplacerAvecEquipement(carte, m_x, m_y, ligne, colonne, equipement);
+        } else {
+            System.out.println("La case (" + (ligne + 1) + ", " + (colonne + 1) + ") est occupée par " + contenu.getAffichage() + ". Déplacement impossible.");
+        }
+    }
 
 }

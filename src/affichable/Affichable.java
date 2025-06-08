@@ -6,8 +6,8 @@ package affichable;
 public interface Affichable {
 
     String getAffichage();      // ce qui sera affiché à l'écran ("Alt", "X" ...)
-    int getM_x();     // ligne
-    int getM_y();     // colonne
+    int get_x();     // ligne
+    int get_y();     // colonne
     void setPosition(int x, int y); // position sur la carte
     String getType();
 }

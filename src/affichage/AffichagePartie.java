@@ -388,7 +388,7 @@ public class AffichagePartie {
 
         Arme armeChoisie = null;
         if (sortChoisi.equals("ArmeMagique")) {
-            Personnage cible = (Personnage) cibles.getFirst();
+            Personnage cible = (Personnage) cibles.get(0);
             armeChoisie = choisirArmeParmi(cible.getEquipements());
             if (armeChoisie == null) return false;
         }
@@ -526,12 +526,6 @@ public class AffichagePartie {
             default -> System.out.println("Type inconnu : " + type);
         }
     }
-
-
-
-
-
-
 
     private void afficherFiche(ArrayList<Combattants> combattants) {
         while (true) {
